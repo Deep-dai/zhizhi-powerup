@@ -3,17 +3,15 @@
 .album-editions a span{font-size:10px;letter-spacing:.08em}
 .album-editions [aria-current=page]{background:#fffdf9;color:#574466;box-shadow:0 2px 6px #51375612}
 #pokemonEdition{--pk-ink:#34433e;--pk-muted:#51635b;--pk-line:#dbdfd4;color:var(--pk-ink);padding-bottom:16px}
-.pokemon-hero{margin:22px 0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;overflow:hidden;border:1px solid #dce1d5;border-radius:24px;background:#edf1e5}
-.pokemon-hero-copy{padding:32px clamp(22px,4vw,54px)}
-.pokemon-hero h1{font:700 clamp(27px,4.7vw,57px)/1.2 var(--serif);color:#354d43;margin:0 0 16px}
-.pokemon-hero .eyebrow,.pokemon-section-heading .eyebrow{color:#55735f}
-.pokemon-hero-copy p:not(.eyebrow){color:var(--pk-muted);line-height:1.8;margin-bottom:18px}
-.pokemon-hero-copy .primary{display:inline-flex;align-items:center;background:#4d6757;text-decoration:none}
-.pokemon-hero-scene{position:relative;align-self:stretch}
-.pokemon-landscape{display:block;width:100%;height:100%;max-height:370px;object-fit:cover}
-.pokemon-hero-friends{position:absolute;inset:auto 7% 5%;display:flex;align-items:end;justify-content:center;gap:3%}
-.pokemon-hero-friends .pokemon-art{width:22%;background:none;filter:drop-shadow(0 3px 1px #2d341b55)}
-.pokemon-hero-friends .pokemon-art:nth-child(even){transform:translateY(-13%)}
+.pokemon-hero{margin:22px 0;display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid #dce1d5;border-radius:24px;background:#edf1e5}
+.pokemon-hero-copy{padding:22px clamp(18px,3.2vw,36px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #dbe3d5}
+.pokemon-hero h1{font:700 clamp(26px,3.6vw,40px)/1.18 var(--serif);color:#354d43;margin:2px 0 6px}
+.pokemon-hero .eyebrow,.pokemon-section-heading .eyebrow{color:#55735f;margin:0}
+.pokemon-hero-copy p:not(.eyebrow){color:var(--pk-muted);line-height:1.65;margin:0;max-width:56ch}
+.pokemon-hero-copy .primary{display:inline-flex;align-items:center;background:#4d6757;text-decoration:none;flex:none}
+.pokemon-hero-scene{position:relative}
+.pokemon-landscape{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.pokemon-hero-friends{position:absolute;inset:0;pointer-events:none}
 .pokemon-pocket,.eevee-pending{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fffdf7;border:1px solid var(--pk-line);border-radius:18px;padding:16px 20px}
 .pokemon-pocket strong,.eevee-pending strong{font-size:16px}
 .pokemon-pocket p,.eevee-pending p{margin:3px 0 0;color:var(--pk-muted);font-size:13px}
@@ -87,9 +85,8 @@
 #pokemonEdition .quiet-banner{margin-top:24px}
 @media(max-width:760px){
  .album-editions{margin-top:13px}
- .pokemon-hero{grid-template-columns:1fr;margin-top:14px}
- .pokemon-hero-copy{padding:20px}
- .pokemon-landscape{max-height:165px}
+ .pokemon-hero{margin-top:14px}
+ .pokemon-hero-copy{padding:16px 18px;gap:12px}
  .pokemon-pocket{display:grid;padding:12px}
  .pokemon-starters{grid-template-columns:1fr;gap:8px}
  .pokemon-starter{flex-direction:row;justify-content:start;text-align:left;padding:6px 10px}
@@ -127,21 +124,38 @@
  .pokemon-exchange{align-items:flex-start;flex-direction:column}
  .pokemon-exchange button{width:100%}
 }
-.pokemon-map{min-width:0;align-self:stretch;scroll-margin-top:68px;padding:12px;background:#e2ebdf}
-.pokemon-map-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3px 8px}
-.pokemon-map-heading h2{font:700 clamp(15px,2.3vw,22px)/1.3 var(--serif);margin:0;color:#354d43}
-.pokemon-map-heading span{border:1px solid #c7d8c8;border-radius:20px;padding:3px 8px;background:#f7faf2;font-size:11px;white-space:nowrap}
-.pokemon-map .pokemon-hero-scene{aspect-ratio:1.6;overflow:hidden;border-radius:15px}
+.pokemon-map{min-width:0;align-self:stretch;scroll-margin-top:68px;padding:14px clamp(12px,2vw,20px) 16px;background:#e2ebdf}
+.pokemon-map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 2px 10px}
+.pokemon-map-title-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pokemon-map-heading h2{font:700 clamp(17px,2.2vw,23px)/1.3 var(--serif);margin:0;color:#354d43}
+.pokemon-map-title-group>span{border:1px solid #c7d8c8;border-radius:20px;padding:3px 10px;background:#f7faf2;font-size:11.5px;font-weight:650;color:#3c5848;white-space:nowrap}
+.pokemon-map-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pokemon-map-tool,.pokemon-map-toggle{min-height:38px;padding:6px 11px;border:1px solid #b3c8b6;border-radius:10px;background:#f7faf2;color:#354d43;font-size:12px;font-weight:700;white-space:nowrap}
+.pokemon-map-tool:hover,.pokemon-map-toggle:hover{background:#fdfef9;border-color:#8eab94}
+.pokemon-map-tool[aria-pressed="true"]{background:#3f634f;border-color:#3f634f;color:#fff}
+.pokemon-biome-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 10px}
+.pokemon-biome-bar::-webkit-scrollbar{display:none}
+.pokemon-biome-pill{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 12px;border:1px solid #c4d5c4;border-radius:999px;background:#f5f9f0;color:#3b5446;font-size:12px;font-weight:650;white-space:nowrap;flex:none;transition:background .15s,border-color .15s,color .15s}
+.pokemon-biome-pill:hover{background:#fffef9;border-color:#93b099}
+.pokemon-biome-pill.is-active{background:#dcebd9;border-color:#688f74;color:#234231;font-weight:750;box-shadow:0 2px 6px #2d4d3a17}
+.pokemon-biome-pill small{background:#ffffffcc;color:#2f523e;border-radius:99px;padding:0 6px;font-size:10.5px;font-weight:750}
+.pokemon-map-viewport{position:relative;overflow-x:auto;overflow-y:hidden;border-radius:16px;border:1px solid #c4d4c2;background:#cfe0d2;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9ab49e #dce7da;cursor:grab}
+.pokemon-map-viewport[data-panning="true"]{cursor:grabbing}
+.pokemon-map .pokemon-hero-scene{height:clamp(250px,38vw,420px);aspect-ratio:4.877;width:auto;min-width:100%;position:relative;overflow:hidden}
+.pokemon-map[data-view="overview"] .pokemon-map-viewport{overflow-x:hidden;cursor:default}
+.pokemon-map[data-view="overview"] .pokemon-hero-scene{width:100%;height:auto;aspect-ratio:4.877}
 .pokemon-map .pokemon-landscape{width:100%;height:100%;max-height:none;position:absolute;inset:0;object-fit:cover}
-.pokemon-map-message{min-height:30px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 3px 0;color:#3e5748;font-size:12px}
+.pokemon-map-message{min-height:30px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:9px 3px 0;color:#3e5748;font-size:12.5px}
 .pokemon-map-markers{position:absolute;inset:0;pointer-events:none}
 .pokemon-hero-friends[hidden]{display:none}
-.pokemon-map-marker{position:absolute;left:var(--map-x);top:var(--map-y);z-index:1;transform:translate(-50%,-50%);width:clamp(44px,14%,86px);display:grid;justify-items:center;align-content:center;gap:2px;padding:0;background:none;pointer-events:auto}
-.pokemon-map-marker:is(:hover,:focus-visible,[data-movement]){z-index:2}
+.pokemon-map-marker{position:absolute;left:var(--map-x);top:var(--map-y);z-index:1;transform:translate(-50%,-50%);width:clamp(18px,4.6%,96px);min-height:0;display:grid;grid-template-columns:100%;justify-items:center;align-content:center;gap:2px;padding:0;background:none;pointer-events:auto}
+.pokemon-map-marker:is(:hover,:focus-visible,[data-movement],[data-greeted="true"]){z-index:4}
 .pokemon-map-marker:focus-visible{outline:2px solid #fff8d1;outline-offset:3px;border-radius:12px}
 .pokemon-map-figure{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1}
-.pokemon-map-figure .pokemon-art{grid-area:1/1;width:100%;background:none;filter:drop-shadow(0 3px 1px #29392166)}
-.pokemon-map-name{position:relative;padding:2px 5px;border-radius:20px;background:#fffcf1;color:#34433e;box-shadow:0 1px 4px #27332b4f;font-weight:700;font-size:clamp(9px,1.3vw,12px);line-height:1.25;white-space:nowrap}
+.pokemon-map-figure .pokemon-art{grid-area:1/1;width:100%;background:none;filter:drop-shadow(0 3px 2px #21301b66)}
+.pokemon-map-name{position:relative;padding:2px 6px;border-radius:20px;background:#fffcf1f2;color:#34433e;box-shadow:0 1px 5px #27332b4f;font-weight:700;font-size:clamp(8.5px,1.1vw,12px);line-height:1.25;white-space:nowrap;transition:opacity .16s ease,transform .16s ease}
+.pokemon-map[data-labels="auto"] .pokemon-map-marker:not(:hover):not(:focus-visible):not([data-greeted="true"]):not([data-dragging]):not([data-movement]) .pokemon-map-name,
+.pokemon-map[data-labels="auto"] .pokemon-preview-friend:not(:hover):not(:focus-visible):not([data-play]) .pokemon-map-name{opacity:0;transform:translateY(3px);pointer-events:none}
 .pokemon-map-marker[data-movement] .pokemon-map-name{background:#fff2ac}
 .pokemon-map-marker[data-movement="evolving"]{z-index:8}
 .pokemon-map-marker[data-movement="preparing"] .pokemon-map-after{opacity:0}
@@ -210,12 +224,11 @@
 @keyframes map-glow{0%{opacity:0;transform:scale(.38)}45%{opacity:1}100%{opacity:0;transform:scale(1.65)}}
 
 /* --- 3. 伙伴地图「微生态呼吸感」与轻点欢跳互动 --- */
-.pokemon-preview-friend{position:relative;width:22%;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;transform-origin:50% 92%}
-.pokemon-preview-friend .pokemon-art{width:100%!important;background:none;filter:drop-shadow(0 3px 1px #2d341b55)}
-.pokemon-preview-friend:nth-child(even){margin-bottom:5%}
+.pokemon-preview-friend{position:absolute;left:var(--map-x,10%);top:var(--map-y,75%);transform:translate(-50%,-50%);width:clamp(18px,4.6%,92px);min-height:0;padding:0;border:0;background:none;cursor:pointer;display:grid;grid-template-columns:100%;justify-items:center;align-content:center;gap:2px;pointer-events:auto;transform-origin:50% 92%}
+.pokemon-preview-friend .pokemon-art{width:100%!important;background:none;filter:drop-shadow(0 3px 2px #24301b66)}
 @media(prefers-reduced-motion:no-preference){
  .pokemon-map-marker:not([data-movement]):not([data-dragging]) .pokemon-map-figure>.pokemon-art,
- .pokemon-preview-friend:not([data-play]) .pokemon-art{
+ .pokemon-preview-friend:not([data-play]) .pokemon-map-figure>.pokemon-art{
   transform-origin:50% 92%;
   animation:pokemon-map-breath var(--breath-duration,3.4s) ease-in-out var(--breath-delay,0s) infinite;
  }
@@ -225,10 +238,10 @@
  50%{transform:translateY(-3.6%) scale(1.03,.972)}
 }
 .pokemon-map-marker[data-greeted="true"]{z-index:4}
-.pokemon-map-marker[data-greeted="true"] .pokemon-map-name{background:#fff3b8;outline:1.5px solid #d7b24c}
-.pokemon-map-marker[data-play="hop"] .pokemon-map-figure,.pokemon-preview-friend[data-play="hop"] .pokemon-art{transform-origin:50% 92%;animation:pokemon-happy-hop 760ms cubic-bezier(.25,.85,.35,1) both}
-.pokemon-map-marker[data-play="twirl"] .pokemon-map-figure,.pokemon-preview-friend[data-play="twirl"] .pokemon-art{transform-origin:50% 85%;animation:pokemon-happy-twirl 780ms cubic-bezier(.25,.85,.35,1) both}
-.pokemon-map-marker[data-play="wiggle"] .pokemon-map-figure,.pokemon-preview-friend[data-play="wiggle"] .pokemon-art{transform-origin:50% 90%;animation:pokemon-happy-wiggle 760ms ease-in-out both}
+.pokemon-map-marker[data-greeted="true"] .pokemon-map-name,.pokemon-preview-friend[data-play] .pokemon-map-name{background:#fff3b8;outline:1.5px solid #d7b24c}
+.pokemon-map-marker[data-play="hop"] .pokemon-map-figure,.pokemon-preview-friend[data-play="hop"] .pokemon-map-figure{transform-origin:50% 92%;animation:pokemon-happy-hop 760ms cubic-bezier(.25,.85,.35,1) both}
+.pokemon-map-marker[data-play="twirl"] .pokemon-map-figure,.pokemon-preview-friend[data-play="twirl"] .pokemon-map-figure{transform-origin:50% 85%;animation:pokemon-happy-twirl 780ms cubic-bezier(.25,.85,.35,1) both}
+.pokemon-map-marker[data-play="wiggle"] .pokemon-map-figure,.pokemon-preview-friend[data-play="wiggle"] .pokemon-map-figure{transform-origin:50% 90%;animation:pokemon-happy-wiggle 760ms ease-in-out both}
 
 @keyframes pokemon-happy-hop{
  0%{transform:scale(1.08,.9)}
@@ -268,54 +281,50 @@
 .pokemon-map-open-pill{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px;margin-left:4px;border-radius:999px;border:1px solid #9bbb9f;background:#fffdf6;color:#2f523e;font-size:11px;font-weight:700;vertical-align:middle;box-shadow:0 1px 4px #283f2e1f}
 .pokemon-map-open-pill:hover{background:#eef6ee}
 @media(max-width:760px){
- .pokemon-map .pokemon-hero-scene{aspect-ratio:1.24}
- .pokemon-map-marker{width:clamp(44px,14%,70px)}
+ .pokemon-map{padding:11px 10px 13px}
+ .pokemon-map-tool,.pokemon-map-toggle{min-height:34px;padding:5px 9px;font-size:11px}
+ .pokemon-biome-pill{min-height:31px;padding:4px 10px;font-size:11px}
+ .pokemon-map .pokemon-hero-scene{height:clamp(225px,56vw,300px)}
 }
 @media(prefers-reduced-motion:reduce){
  .pokemon-map-marker[data-movement] .pokemon-art,.pokemon-map-marker[data-movement] .pokemon-map-figure:after{animation:none}
 }
-.pokemon-map-drag-hint{margin:3px 3px 0;color:#526a5a;font-size:11px}
-.pokemon-map-marker{left:clamp(10%,var(--map-x),90%);top:clamp(17%,var(--map-y),83%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pokemon-map-drag-hint{margin:4px 3px 0;color:#526a5a;font-size:11px}
+.pokemon-map-marker{left:clamp(3%,var(--map-x),97%);top:clamp(18%,var(--map-y),89%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .pokemon-map-marker img{pointer-events:none;-webkit-user-drag:none}
-.pokemon-map-marker[data-dragging]{z-index:3;cursor:grabbing}
+.pokemon-map-marker[data-dragging]{z-index:5;cursor:grabbing}
 .pokemon-map-marker[data-dragging] .pokemon-map-name{background:#fff2ac}
 @supports(width:1cqw){
  .pokemon-map .pokemon-hero-scene{container-type:inline-size}
+ .pokemon-map-marker,.pokemon-preview-friend{
+  --marker-base:clamp(16px,4.6cqw,98px);
+ }
  .pokemon-map-marker{
-  --marker-base:clamp(44px,14cqw,86px);
-  --marker-inset-x:calc(var(--marker-size)/2 + 3px);
-  --marker-inset-y:calc(var(--marker-size)/2 + 13px);
+  --marker-inset-x:calc(var(--marker-size)/2 + 4px);
+  --marker-inset-y:calc(var(--marker-size)/2 + 12px);
   width:var(--marker-size);
   left:clamp(var(--marker-inset-x),var(--map-x),calc(100% - var(--marker-inset-x)));
   top:clamp(var(--marker-inset-y),var(--map-y),calc(100% - var(--marker-inset-y)));
  }
- @media(max-width:760px){.pokemon-map-marker{--marker-base:clamp(44px,14cqw,70px)}}
+ .pokemon-preview-friend{width:var(--marker-base)}
 }
 .pokemon-map-home{min-width:0;align-self:stretch;display:grid}
-.pokemon-map-controls{display:flex;align-items:center;gap:6px}
-.pokemon-map-toggle{min-height:44px;padding:6px 10px;border:1px solid #a9c0ac;border-radius:10px;background:#f7faf2;color:#354d43;font-size:12px;font-weight:700;white-space:nowrap}
-.pokemon-map-toggle:hover{background:#fdfef9}
-.pokemon-map-home .pokemon-hero-scene{cursor:zoom-in}
-.pokemon-map-dialog{width:min(1120px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:#e2ebdf;color:#34433e;box-shadow:0 14px 55px #20362944}
+.pokemon-map-dialog{width:min(1360px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:22px;background:#e2ebdf;color:#34433e;box-shadow:0 14px 55px #20362944}
 .pokemon-map-dialog::backdrop{background:#1d322a96}
-.pokemon-map-dialog .pokemon-map{padding:14px}
-.pokemon-map-dialog .pokemon-hero-scene{max-width:max(180px,calc(160dvh - 224px));margin-inline:auto}
-.pokemon-map-dialog .pokemon-map-marker{width:clamp(50px,14%,112px)}
-.pokemon-map-dialog .pokemon-map-name{font-size:clamp(10px,1.7vw,14px)}
+.pokemon-map-dialog .pokemon-map{padding:14px 18px}
+.pokemon-map-dialog .pokemon-hero-scene{height:clamp(290px,62dvh,590px)}
+.pokemon-map-dialog .pokemon-map[data-view="overview"] .pokemon-hero-scene{height:auto;width:100%}
+.pokemon-map-dialog .pokemon-map-name{font-size:clamp(10px,1.3vw,14px)}
 @supports(width:1cqw){
- .pokemon-map-dialog .pokemon-map-marker{--marker-base:clamp(50px,14cqw,112px);width:var(--marker-size)}
+ .pokemon-map-dialog .pokemon-map-marker{--marker-base:clamp(32px,4.8cqw,124px);width:var(--marker-size)}
+ .pokemon-map-dialog .pokemon-preview-friend{--marker-base:clamp(32px,4.8cqw,116px)}
 }
 @media(max-width:760px){
  .pokemon-map-dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
  .pokemon-map-dialog[open]{display:grid;align-items:center}
- .pokemon-map-dialog .pokemon-map{padding:10px 4px}
- .pokemon-map-dialog .pokemon-hero-scene{aspect-ratio:1;max-width:max(180px,calc(100dvh - 128px))}
- .pokemon-map-dialog .pokemon-map-marker{width:clamp(52px,16%,112px)}
-}
-@supports(width:1cqw){
- @media(max-width:760px){.pokemon-map-dialog .pokemon-map-marker{--marker-base:clamp(52px,16cqw,112px);width:var(--marker-size)}}
+ .pokemon-map-dialog .pokemon-map{padding:12px 8px}
+ .pokemon-map-dialog .pokemon-hero-scene{height:clamp(250px,54dvh,420px)}
 }
 
-.pokemon-map-marker{--marker-size:calc(var(--marker-base,60px) * var(--map-scale,1))}
+.pokemon-map-marker{--marker-size:calc(var(--marker-base,68px) * var(--map-scale,1))}
 .pokemon-map .pokemon-map-marker{width:var(--marker-size)}
-.pokemon-map .pokemon-hero-scene:has(.pokemon-map-marker){touch-action:none}

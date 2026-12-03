@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#f7f3ed"><title>枝枝的星光贴纸册</title>
   <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sticker-cache-sw.js').catch(()=>{});</script>
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="pokemon.css?v=10">
+  <link rel="stylesheet" href="pokemon.css?v=13">
 <link rel="stylesheet" href="../site-nav.css?v=7"><link rel="icon" href="../assets/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -35,27 +35,37 @@
     <div id="pokemonEdition" hidden>
       <section class="pokemon-hero" aria-labelledby="pokemonTitle">
         <div class="pokemon-hero-copy">
-          <p class="eyebrow">第二辑 · 伙伴探险册</p>
-          <h1 id="pokemonTitle">宝可梦专区</h1>
-          <p>学会 3 个词，认识一位新伙伴。<br>再陪它练一练，看它慢慢长大。</p>
+          <div>
+            <p class="eyebrow">第二辑 · 伙伴探险册</p>
+            <h1 id="pokemonTitle">宝可梦专区</h1>
+            <p>学会 3 个词，认识一位新伙伴。再陪它练一练，看它在连通六大生态的大世界里慢慢长大。</p>
+          </div>
           <a class="primary" id="pokemonHeroAction" href="#pokemon-collection">去看宝可梦 ↓</a>
         </div>
         <div id="pokemonMapHome" class="pokemon-map-home">
-          <section id="pokemon-map" class="pokemon-map" aria-labelledby="pokemonMapTitle">
+          <section id="pokemon-map" class="pokemon-map" data-view="roam" data-labels="auto" aria-labelledby="pokemonMapTitle">
             <header class="pokemon-map-heading">
-              <h2 id="pokemonMapTitle">我的伙伴地图</h2>
-              <div class="pokemon-map-controls">
+              <div class="pokemon-map-title-group">
+                <h2 id="pokemonMapTitle">我的伙伴大世界</h2>
                 <span id="pokemonMapCount"></span>
-                <button type="button" id="pokemonMapToggle" class="pokemon-map-toggle" aria-controls="pokemonMapDialog" aria-expanded="false">放大地图</button>
+              </div>
+              <div class="pokemon-map-controls">
+                <button type="button" id="pokemonMapViewToggle" class="pokemon-map-tool" aria-pressed="false">🔍 全景总览</button>
+                <button type="button" id="pokemonMapLabelToggle" class="pokemon-map-tool" aria-pressed="false">🏷️ 显示名字</button>
+                <button type="button" id="pokemonMapArrange" class="pokemon-map-tool" hidden>✨ 按属性归位</button>
+                <button type="button" id="pokemonMapToggle" class="pokemon-map-toggle" aria-controls="pokemonMapDialog" aria-expanded="false">⛶ 全屏地图</button>
               </div>
             </header>
-            <div class="pokemon-hero-scene">
-              <img class="pokemon-landscape" src="assets/pokemon/adventure.webp" width="900" height="600" alt="" decoding="async" loading="lazy">
-              <div id="pokemonHeroFriends" class="pokemon-hero-friends"></div>
-              <div id="pokemonMapMarkers" class="pokemon-map-markers"></div>
+            <nav id="pokemonMapBiomes" class="pokemon-biome-bar" aria-label="地图生态区快速跳转"></nav>
+            <div id="pokemonMapViewport" class="pokemon-map-viewport">
+              <div class="pokemon-hero-scene">
+                <img class="pokemon-landscape" src="assets/pokemon/panorama-world.webp" width="3200" height="656" alt="连通森花谷、珊瑚海湾、冰雪晶洞、炽阳火山、粉樱花林与星月秘境的宝可梦全景地图" decoding="async">
+                <div id="pokemonHeroFriends" class="pokemon-hero-friends"></div>
+                <div id="pokemonMapMarkers" class="pokemon-map-markers"></div>
+              </div>
             </div>
             <p id="pokemonMapMessage" class="pokemon-map-message" aria-live="polite"></p>
-            <p id="pokemonMapDragHint" class="pokemon-map-drag-hint" hidden>轻点伙伴开心跳跃，连点两次打开详情；单指拖动换位，双指调整大小。</p>
+            <p id="pokemonMapDragHint" class="pokemon-map-drag-hint" hidden>💡 小提示：左右滑动地面漫游不同地形；按住伙伴可跨区搬家（支持双指缩放大小），也可点「✨ 按属性归位」。</p>
           </section>
         </div>
       </section>
@@ -84,6 +94,6 @@
   <dialog id="pokemonMapDialog" class="pokemon-map-dialog" aria-labelledby="pokemonMapTitle"></dialog>
   <dialog id="pokemonDialog" class="sticker-dialog" aria-labelledby="pokemonDetailTitle"><button class="close-dialog" data-pk="close" aria-label="关闭宝可梦详情">×</button><div id="pokemonDetail"></div><p id="pokemonVoice" class="pokemon-voice" role="status"></p></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="../cloud-config.js"></script><script defer src="../vendor/supabase.js"></script><script defer src="../cloud-client.js?v=4"></script><script defer src="catalog.js?v=2"></script><script defer src="sticker-art.js?v=2"></script><script type="module" src="cloud-album.mjs?v=20"></script><script type="module" src="pokemon-album.mjs?v=18"></script><script type="module" src="../site-nav.mjs?v=9"></script>
+  <script defer src="../cloud-config.js"></script><script defer src="../vendor/supabase.js"></script><script defer src="../cloud-client.js?v=4"></script><script defer src="catalog.js?v=2"></script><script defer src="sticker-art.js?v=2"></script><script type="module" src="cloud-album.mjs?v=20"></script><script type="module" src="pokemon-album.mjs?v=20"></script><script type="module" src="../site-nav.mjs?v=9"></script>
 </body>
 </html>

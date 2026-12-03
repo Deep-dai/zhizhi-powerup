@@ -1,4 +1,4 @@
-import {renderPokemonMap,showPokemonMapMoment} from './pokemon-map.mjs?v=8';
+import {renderPokemonMap,showPokemonMapMoment} from './pokemon-map.mjs?v=10';
 import {eligibleStickers,stickerRewardState} from './sticker-rewards.mjs?v=1';
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
