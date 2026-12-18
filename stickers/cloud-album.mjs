@@ -1,5 +1,5 @@
 import {eligibleStickers} from './sticker-rewards.mjs?v=1';
-import {pokemonReward} from './pokemon-catalog.mjs?v=4';
+import {pokemonReward} from './pokemon-catalog.mjs?v=5';
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {sfx,playPeelAndStickCeremony,createStardustMarkup} from './sticker-fx.mjs?v=2';
 import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=1';

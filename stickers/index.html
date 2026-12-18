@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#f7f3ed"><title>枝枝的星光贴纸册</title>
   <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sticker-cache-sw.js').catch(()=>{});</script>
   <link rel="stylesheet" href="style.css?v=8">
-  <link rel="stylesheet" href="pokemon.css?v=14">
+  <link rel="stylesheet" href="pokemon.css?v=15">
 <link rel="stylesheet" href="../site-nav.css?v=7"><link rel="icon" href="../assets/brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -76,13 +76,26 @@
       <div id="pokemonExchange" data-wallet-only hidden></div>
       <div id="pokemonPocket"></div>
       <section id="pokemon-collection" class="pokemon-collection" aria-labelledby="starterTitle">
-        <div class="pokemon-section-heading"><div><p class="eyebrow">一起长大</p><h2 id="starterTitle">初代御三家</h2></div><p>领养 3 词 · 首次进化复习 3 词 · 终极进化复习 6 词</p></div>
+        <div class="pokemon-section-heading"><div><p class="eyebrow">一起长大 · 关都御三家</p><h2 id="starterTitle">初代御三家</h2></div><p>领养 3 词 · 首次进化复习 3 词 · 终极进化复习 6 词</p></div>
         <div id="pokemonStarters" class="pokemon-starters"></div>
       </section>
+      <section id="pokemon-ace-trios" class="pokemon-collection" aria-labelledby="aceTriosTitle">
+        <div class="pokemon-section-heading"><div><p class="eyebrow">破茧与翱翔 · 三阶养成</p><h2 id="aceTriosTitle">王牌三阶养成组</h2></div><p>领养 3 词 · 首次进化复习 3 词 · 终极进化复习 6 词</p></div>
+        <div id="pokemonAceTrios" class="pokemon-starters"></div>
+      </section>
+      <section id="pokemon-pikachu-family" class="pokemon-collection" aria-labelledby="pikachuTitle">
+        <div class="pokemon-section-heading"><div><p class="eyebrow">不进化亲密搭档 · 或雷之石进化</p><h2 id="pikachuTitle">皮卡丘特别企划</h2></div><p id="pikachuCount">已收集 0 / 3</p></div>
+        <div id="pokemonPikachu"></div>
+        <div id="pokemonPikachuForms" class="pokemon-forms pokemon-forms-3"></div>
+      </section>
       <section id="pokemon-eevee-family" class="pokemon-collection" aria-labelledby="eeveeTitle">
-        <div class="pokemon-section-heading"><div><p class="eyebrow">八个不同的方向</p><h2 id="eeveeTitle">伊布家族</h2></div><p id="eeveeCount">已收集 0 / 8</p></div>
+        <div class="pokemon-section-heading"><div><p class="eyebrow">不进化亲密搭档 · 加八种属性进化</p><h2 id="eeveeTitle">伊布家族</h2></div><p id="eeveeCount">已收集 0 / 9</p></div>
         <div id="pokemonEevee"></div>
-        <div id="pokemonForms" class="pokemon-forms"></div>
+        <div id="pokemonForms" class="pokemon-forms pokemon-forms-eevee"></div>
+      </section>
+      <section id="pokemon-classic-duos" class="pokemon-collection" aria-labelledby="classicDuosTitle">
+        <div class="pokemon-section-heading"><div><p class="eyebrow">初代 151 经典人气王</p><h2 id="classicDuosTitle">经典二阶成长组</h2></div><p id="duosCount">已收集 0 / 7 · 领养 3 词 · 复习 3 词进化</p></div>
+        <div id="pokemonClassicDuos" class="pokemon-duos"></div>
         <p class="pokemon-art-credit">角色图源 <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener noreferrer">PokéAPI 图库</a> · 家庭学习使用</p>
       </section>
     </div>
@@ -94,6 +107,6 @@
   <dialog id="pokemonMapDialog" class="pokemon-map-dialog" aria-labelledby="pokemonMapTitle"></dialog>
   <dialog id="pokemonDialog" class="sticker-dialog" aria-labelledby="pokemonDetailTitle"><button class="close-dialog" data-pk="close" aria-label="关闭宝可梦详情">×</button><div id="pokemonDetail"></div><p id="pokemonVoice" class="pokemon-voice" role="status"></p></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="../cloud-config.js"></script><script defer src="../vendor/supabase.js"></script><script defer src="../cloud-client.js?v=5"></script><script defer src="catalog.js?v=2"></script><script defer src="sticker-art.js?v=2"></script><script type="module" src="cloud-album.mjs?v=21"></script><script type="module" src="pokemon-album.mjs?v=21"></script><script type="module" src="../site-nav.mjs?v=9"></script>
+  <script defer src="../cloud-config.js"></script><script defer src="../vendor/supabase.js"></script><script defer src="../cloud-client.js?v=6"></script><script defer src="catalog.js?v=2"></script><script defer src="sticker-art.js?v=2"></script><script type="module" src="cloud-album.mjs?v=22"></script><script type="module" src="pokemon-album.mjs?v=22"></script><script type="module" src="../site-nav.mjs?v=9"></script>
 </body>
 </html>

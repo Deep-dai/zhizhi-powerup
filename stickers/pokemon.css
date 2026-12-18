@@ -47,7 +47,12 @@
 .pokemon-art img{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain;z-index:1}
 .eevee-pending .pokemon-art{width:70px}
 .eevee-pending>div{flex:1}
-.pokemon-forms,.pokemon-directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.pokemon-forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.pokemon-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pokemon-forms-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pokemon-forms-eevee{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+.pokemon-duos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pokemon-partner-tag{display:inline-block;margin:2px 0;padding:1px 7px;border-radius:999px;background:#fff3cd;border:1px solid #e6c667;color:#725511;font-size:10px;font-weight:700}
 .pokemon-form{display:grid;justify-items:center;text-align:center;align-content:start;padding:7px 6px 12px}
 .pokemon-form .pokemon-art{width:min(100%,94px)}
 .pokemon-form.uncollected{border-style:dashed}
@@ -90,12 +95,12 @@
  .pokemon-hero{margin-top:14px}
  .pokemon-hero-copy{padding:16px 18px;gap:12px}
  .pokemon-pocket{display:grid;padding:12px}
- .pokemon-starters{grid-template-columns:1fr;gap:8px}
+ .pokemon-starters,.pokemon-duos{grid-template-columns:1fr;gap:8px}
  .pokemon-starter{flex-direction:row;justify-content:start;text-align:left;padding:6px 10px}
  .pokemon-starter .pokemon-art{width:75px}
  .pokemon-card-copy{text-align:left}
  .pokemon-track{justify-content:start}
- .pokemon-forms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pokemon-forms,.pokemon-forms-3,.pokemon-forms-eevee{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pokemon-directions{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pokemon-section-heading{align-items:start;flex-direction:column;gap:3px}
  .eevee-pending{flex-wrap:wrap;padding:10px 12px;gap:8px}

@@ -1,4 +1,4 @@
-import {starters,eevee,evolutions,pokemonArt,pokemonForm} from './pokemon-catalog.mjs?v=4';
+import {starters,eevee,pikachu,evolutions,pokemonArt,pokemonForm} from './pokemon-catalog.mjs?v=5';
 import {sfx} from './sticker-fx.mjs?v=2';
 
 const cloud=window.PowerUpCloud;
@@ -30,15 +30,37 @@ const BIOMES=[
 ];
 
 const FORM_SPOTS={
- bulbasaur:[114,738,'森花谷'],ivysaur:[114,738,'森花谷'],venusaur:[114,738,'森花谷'],
- eevee:[154,808,'森花谷'],leafeon:[52,795,'森花谷'],
- squirtle:[216,742,'珊瑚海湾'],wartortle:[216,742,'珊瑚海湾'],blastoise:[216,742,'珊瑚海湾'],
- vaporeon:[292,792,'珊瑚海湾'],
- glaceon:[412,762,'冰雪晶洞'],
- charmander:[522,748,'炽阳火山'],charmeleon:[522,748,'炽阳火山'],charizard:[522,748,'炽阳火山'],
- flareon:[585,812,'炽阳火山'],jolteon:[644,736,'炽阳火山'],
- espeon:[710,804,'粉樱花林'],sylveon:[778,748,'粉樱花林'],
- umbreon:[902,768,'星月秘境']
+ // 1. 森花谷 (0..165)
+ leafeon:[44,808,'森花谷'],
+ caterpie:[76,692,'森花谷'],metapod:[76,692,'森花谷'],butterfree:[76,692,'森花谷'],
+ bulbasaur:[108,754,'森花谷'],ivysaur:[108,754,'森花谷'],venusaur:[108,754,'森花谷'],
+ eevee:[138,824,'森花谷'],partner_eevee:[138,824,'森花谷'],eevee_gmax:[138,824,'森花谷'],
+ pidgey:[152,688,'森花谷'],pidgeotto:[152,688,'森花谷'],pidgeot:[152,688,'森花谷'],
+ // 2. 珊瑚海湾 (165..340)
+ squirtle:[202,746,'珊瑚海湾'],wartortle:[202,746,'珊瑚海湾'],blastoise:[202,746,'珊瑚海湾'],
+ slowpoke:[246,822,'珊瑚海湾'],slowbro:[246,822,'珊瑚海湾'],
+ vaporeon:[286,784,'珊瑚海湾'],
+ magikarp:[324,720,'珊瑚海湾'],gyarados:[324,720,'珊瑚海湾'],
+ // 3. 冰雪晶洞与极光温泉岸 (340..485)
+ dratini:[368,772,'冰雪晶洞'],dragonair:[368,772,'冰雪晶洞'],dragonite:[368,772,'冰雪晶洞'],
+ glaceon:[420,748,'冰雪晶洞'],
+ vulpix:[468,796,'冰雪晶洞'],ninetales:[468,796,'冰雪晶洞'],
+ // 4. 炽阳火山与雷云金原 (485..665)
+ charmander:[512,732,'炽阳火山'],charmeleon:[512,732,'炽阳火山'],charizard:[512,732,'炽阳火山'],
+ flareon:[548,822,'炽阳火山'],
+ pikachu:[582,748,'炽阳火山'],pikachu_cap:[582,748,'炽阳火山'],pikachu_gmax:[582,748,'炽阳火山'],
+ growlithe:[612,824,'炽阳火山'],arcanine:[612,824,'炽阳火山'],
+ jolteon:[626,684,'炽阳火山'],
+ raichu:[652,750,'炽阳火山'],
+ // 5. 粉樱花林 (665..825)
+ ponyta:[684,816,'粉樱花林'],rapidash:[684,816,'粉樱花林'],
+ espeon:[724,742,'粉樱花林'],
+ pikachu_pop:[758,822,'粉樱花林'],
+ sylveon:[788,736,'粉樱花林'],
+ jigglypuff:[816,804,'粉樱花林'],wigglytuff:[816,804,'粉樱花林'],
+ // 6. 星月秘境 (825..1000)
+ clefairy:[868,748,'星月秘境'],clefable:[868,748,'星月秘境'],
+ umbreon:[928,774,'星月秘境']
 };
 
 const TONE_BIOME={
@@ -57,14 +79,14 @@ function biomeForX(x){
 function defaultSpotFor(claim,form,taken=[]){
  const base=FORM_SPOTS[form?.id];
  const biomeKey=TONE_BIOME[form?.tone]||'forest';
- const biome=BIOMES.find(b=>b.key===biomeKey)||BIOMES[0];
+ const biome=base?biomeForX(base[0]):(BIOMES.find(b=>b.key===biomeKey)||BIOMES[0]);
  let [x,y,habitat]=base?[base[0],base[1],base[2]]:[biome.center,760,biome.short];
  // Gently offset if another partner is already standing right on this spot (aspect-aware for 4.88:1 panorama)
- const offsets=[[0,0],[54,64],[-52,58],[56,-68],[-54,-64],[96,22],[-94,26],[34,88],[-36,-86]];
+ const offsets=[[0,0],[38,56],[-36,52],[40,-60],[-38,-56],[72,20],[-70,24],[26,82],[-28,-80]];
  for(const [dx,dy] of offsets){
-  const cx=Math.max(biome.min+26,Math.min(Math.min(974,biome.max-26),x+dx));
+  const cx=Math.max(biome.min+14,Math.min(Math.min(978,biome.max-14),x+dx));
   const cy=Math.max(585,Math.min(872,y+dy));
-  if(taken.every(([tx,ty])=>Math.hypot(cx-tx,(cy-ty)/4.2)>=44)){
+  if(taken.every(([tx,ty])=>Math.hypot(cx-tx,(cy-ty)/4.2)>=28)){
    x=cx;y=cy;break;
   }
  }
@@ -711,7 +733,7 @@ export function renderPokemonMap(snapshot){
    [starters[0].forms[0],92,745,'森花谷'],
    [starters[2].forms[0],246,760,'珊瑚海湾'],
    [evolutions.find(e=>e.id==='glaceon')||eevee,412,758,'冰雪晶洞'],
-   [starters[1].forms[0],566,755,'炽阳火山'],
+   [pikachu,575,755,'炽阳火山'],
    [evolutions.find(e=>e.id==='sylveon')||eevee,748,756,'粉樱花林'],
    [evolutions.find(e=>e.id==='umbreon')||eevee,904,765,'星月秘境']
   ];
@@ -734,7 +756,7 @@ export async function showPokemonMapMoment(claim,before=null){
  if(!marker)return;
  clearGreet();
  cancelMotion();
- const form=pokemonForm(claim);
+ const form=pokemonForm(claim,false);
  // If partner hasn't been custom-moved yet, place it in its new evolved habitat!
  if(claim.map_x==null){
   const others=[...markers.values()].filter(m=>m!==marker).map(m=>[Number(m.dataset.posX||0),Number(m.dataset.posY||0)]);
@@ -743,7 +765,10 @@ export async function showPokemonMapMoment(claim,before=null){
   updateBiomeButtons();
  }
  const habitat=biomeForX(Number(marker.dataset.posX||85)).short;
- const finished=before?`恭喜！${before.name}在${habitat}进化成${form.name}了！`:`${form.name}来到${habitat}啦！`;
+ const finished=!before?`${form.name}来到${habitat}啦！`
+  :form.partner?`恭喜！${before.name}在${habitat}与你结成「${form.name}」亲密搭档啦！`
+  :String(form.id).endsWith('_gmax')?`太棒了！${before.name}在${habitat}觉醒了「${form.name}」挚友纪念形态！`
+  :`恭喜！${before.name}在${habitat}进化成${form.name}了！`;
  if(!mapDialog.open)map.scrollIntoView({block:'nearest'});
  if(map.dataset.view==='overview')setViewMode('roam',false);
  ensureMarkerVisible(marker,true);

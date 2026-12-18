@@ -1,8 +1,12 @@
-import {renderPokemonMap,showPokemonMapMoment} from './pokemon-map.mjs?v=10';
+import {renderPokemonMap,showPokemonMapMoment} from './pokemon-map.mjs?v=11';
 import {eligibleStickers,stickerRewardState} from './sticker-rewards.mjs?v=1';
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
-import {starters,starterFor,eevee,evolutions,stageOf,pokemonForm,pokemonArt} from './pokemon-catalog.mjs?v=4';
+import {
+ starters,aceTrios,classicDuos,pikachu,pikachuBranches,eevee,evolutions,
+ TOTAL_POKEMON_SLOTS,lineFor,isEeveeSlot,isPikachuSlot,branchFor,isPartnerBranch,
+ formsForClaim,canUltimateTrain,stageOf,pokemonForm,pokemonArt
+} from './pokemon-catalog.mjs?v=5';
 import {playPeelAndStickCeremony} from './sticker-fx.mjs?v=2';
 import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=1';
 
@@ -14,20 +18,26 @@ const dialog=$('#pokemonDialog'),detail=$('#pokemonDetail'),voiceStatus=$('#poke
 const snapshot=()=>cloud.state().snapshot;
 const claims=()=>snapshot()?.pokemon_claims||[];
 const getClaim=id=>claims().find(c=>c.sticker_id===id);
-// The claim API uses 24 to start any new Eevee, but 24 is also the first owned Eevee.
-const eeveeClaimTarget=24;
-const newEevee='new-eevee';
-const pendingEevee=()=>claims().find(c=>c.sticker_id>=eeveeClaimTarget&&!c.eevee_form);
-const group=()=>snapshot()?.pending_groups[0];
+
+const eeveeClaimTarget=24,pikachuClaimTarget=33;
+const newEevee='new-eevee',newPikachu='new-pikachu';
+const pendingEevee=()=>claims().find(c=>isEeveeSlot(c.sticker_id)&&!c.eevee_form);
+const pendingPikachu=()=>claims().find(c=>isPikachuSlot(c.sticker_id)&&!c.eevee_form);
+
 const canWrite=()=>cloud.state().status==='connected'&&!cloud.state().busy;
 const button=(action,text,disabled=false,attrs='')=>`<button type="button" class="primary" data-pk="${action}" ${disabled?'disabled':''} ${attrs}>${text}</button>`;
-const stageNames=['初遇','首次进化','终极进化'];
+
 let opened=null,confirmation=null,detailSignature='',editionSignature='',lastFamily=snapshot()?.wallet.id;
 let latestClaimId=null;
 let voiceReady,audio=new Audio(),voiceToken=0,objectUrl;
 
+function stageLabelsFor(forms,partner=false){
+ if(partner)return ['初遇原版','亲密搭档','超极巨纪念'];
+ return forms.length===3?['初遇','首次进化','终极进化']:['初遇','进化形态'];
+}
+
 function setEdition(){
- const pokemon=['#pokemon','#pokemon-collection','#pokemon-owned','#pokemon-map','#pokemon-eevee-family'].includes(location.hash);
+ const pokemon=location.hash==='#pokemon'||location.hash.startsWith('#pokemon-');
  $('#starEdition').hidden=pokemon;
  $('#pokemonEdition').hidden=!pokemon;
  $('#editionStar').toggleAttribute('aria-current',!pokemon);
@@ -36,14 +46,45 @@ function setEdition(){
  if(pokemon)render();
  else $('#pokemonMapDialog').close();
 }
+
 function words(keys){
  return `<div class="pokemon-words">${keys.map(key=>{
   const w=byWord.get(key);
   return `<div class="pokemon-word"><b lang="en">${esc(w?.word||key)}</b><span>${esc(w?.zh||'家长已确认')}</span>${w?`<button type="button" class="pokemon-listen" data-pk="listen" data-key="${esc(key)}" aria-label="点读 ${esc(w.word)}">♪</button>`:''}</div>`;
  }).join('')}</div>`;
 }
+
+function renderLinearCards(lines){
+ return lines.map(s=>{
+  const c=getClaim(s.id),maxStage=s.forms.length-1,stage=Math.min(stageOf(c),maxStage);
+  const f=c?pokemonForm(c,true):s.forms[0];
+  const isTrio=s.forms.length===3;
+  const status=!c?'等待领养'
+   :isTrio
+    ?(c.final_at?'终极进化完成':c.final_word_keys?`综合复习 ${c.final_reviews.length} / 6`:c.upgraded_at?'可以继续培养':`复习 ${c.reviews.length} / 3`)
+    :(c.upgraded_at?'进化完成':`复习 ${c.reviews.length} / 3`);
+  return `<button type="button" class="pokemon-starter tone-${f.tone} ${c?'is-collected':'uncollected'}" data-pk="open" data-id="${s.id}">${pokemonArt(f)}<div class="pokemon-card-copy"><strong>${esc(f.name)}</strong>${c?'<span class="pokemon-owned-stamp">✓ 已收藏</span>':''}<span>${status}${c?.redeemed_entry_id?' · 已兑换':''}</span><ol class="pokemon-track">${s.forms.map((x,i)=>`<li class="${c&&i<=stage?'reached':''}">${esc(x.name)}</li>`).join('')}</ol></div></button>`;
+ }).join('');
+}
+
+function renderBranchGrid(branches,records){
+ return branches.map(f=>{
+  const c=records.find(x=>x.eevee_form===f.id);
+  const disp=c?pokemonForm(c,true):f;
+  const sub=!c?(f.badge||'待收集')
+   :c.final_at?(c.redeemed_entry_id?'👑 超极巨 · 已兑换':'👑 超极巨挚友达成')
+   :c.final_word_keys?`挚友特训 ${c.final_reviews.length} / 6`
+   :f.partner?(c.redeemed_entry_id?'✓ 亲密搭档 · 已兑换':'✓ 亲密搭档 · 可特训')
+   :(c.redeemed_entry_id?'✓ 已兑换':'✓ 已收藏');
+  return `<button type="button" class="pokemon-form tone-${disp.tone} ${c?'is-collected':'uncollected'}" data-pk="${c?'open':'preview'}" ${c?`data-id="${c.sticker_id}"`:`data-form="${f.id}"`}>${pokemonArt(disp)}${f.partner?'<span class="pokemon-partner-tag">♥ 不进化保留</span>':''}<strong>${esc(disp.name)}</strong><small>${esc(sub)}</small></button>`;
+ }).join('');
+}
+
 function render(){
- const f=snapshot(),records=claims(),eeveeCount=records.filter(c=>c.eevee_form).length;
+ const f=snapshot(),records=claims();
+ const eeveeCount=records.filter(c=>isEeveeSlot(c.sticker_id)&&c.eevee_form).length;
+ const pikachuCount=records.filter(c=>isPikachuSlot(c.sticker_id)&&c.eevee_form).length;
+ const duosCount=classicDuos.filter(d=>getClaim(d.id)).length;
  const exchangeCount=eligibleStickers(f).length;
  const ps=getPoolState(f);
  const signature=JSON.stringify([records,poolSignature(f),f?.wallet.id,f?.wallet_enabled,exchangeCount,cloud.state().status,f?.first_count,latestClaimId]);
@@ -55,49 +96,65 @@ function render(){
   exchange.hidden=f?.wallet_enabled!==true;
   if(!exchange.hidden){
    const progress=exchangeCount>=3?'可以选 3 张兑换':`还差 ${3-exchangeCount} 张已进化贴纸`;
-   exchange.innerHTML=`<section class="pokemon-exchange"><div><h2>星光兑换站</h2><p>星光和宝可梦贴纸可以混选，3 张换 5 枚枝枝币。</p><strong>${exchangeCount} 张可兑换 · ${progress}</strong></div><button type="button" class="primary" data-action="exchange">选贴纸去兑换</button></section>`;
+   exchange.innerHTML=`<section class="pokemon-exchange"><div><h2>星光兑换站</h2><p>星光和宝可梦贴纸（含不进化结绊的搭档皮卡丘/伊布）可以混选，3 张换 5 枚枝枝币。</p><strong>${exchangeCount} 张可兑换 · ${progress}</strong></div><button type="button" class="primary" data-action="exchange">选贴纸去兑换</button></section>`;
   }
-  const pocket=!f?`<div class="pokemon-pocket"><div><strong>先看看伙伴的成长路线</strong><p>点开贴纸看看角色和进化形态。连接家庭后，可以用学过的词领养。</p></div><button class="secondary" data-family-open>登录／连接家庭</button></div>`:
-   ps.canRedeem?`<div class="pokemon-pocket is-pool-ready"><div class="pokemon-pocket-copy"><strong>${ps.hasChoice?`待核销词池已有 ${ps.pool.length} 个新词（可核销 ${ps.redeemableTimes} 次）`:'你的 3 个新词准备好了'}</strong><p>${ps.hasChoice?'可在此自由点选任意 3 个词核销，再去下方挑选一位新伙伴或开启御三家终极培养。':'点一位新伙伴领养，或挑一位已进化的御三家继续培养。'}</p></div>${renderWordPoolSelector(f,{variant:'pokemon'})}</div>`:
+  const pocket=!f?`<div class="pokemon-pocket"><div><strong>先看看伙伴的成长路线</strong><p>点开贴纸看看角色和培养方式。连接家庭后，可以用学过的词领养。</p></div><button class="secondary" data-family-open>登录／连接家庭</button></div>`:
+   ps.canRedeem?`<div class="pokemon-pocket is-pool-ready"><div class="pokemon-pocket-copy"><strong>${ps.hasChoice?`待核销词池已有 ${ps.pool.length} 个新词（可核销 ${ps.redeemableTimes} 次）`:'你的 3 个新词准备好了'}</strong><p>${ps.hasChoice?'可在此自由点选任意 3 个词核销，再去下方领养新伙伴，或开启三阶进化与搭档挚友特训。':'点一位新伙伴领养，或挑一位三阶伙伴／亲密搭档开启 6 词特训。'}</p></div>${renderWordPoolSelector(f,{variant:'pokemon'})}</div>`:
    `<div class="pokemon-pocket ${ps.pool.length?'is-pool-partial':''}"><div class="pokemon-pocket-copy"><strong>${ps.pool.length?`待核销词池已有 ${ps.pool.length} 个词，`:''}再掌握 ${ps.remainingForNext} 个新词即可兑换</strong><p>学完后，请家长在单词抽屉确认。</p>${ps.pool.length?renderWordPoolSelector(f,{variant:'pokemon'}):''}</div><a class="secondary" href="../words.html?unit=all">去单词抽屉 →</a></div>`;
   const pgs=$('#pokemonPocket .word-pool-grid')?.scrollTop||0;
   $('#pokemonPocket').innerHTML=pocket;
   const npg=$('#pokemonPocket .word-pool-grid');
   if(npg)npg.scrollTop=pgs;
-  $('#pokemonStarters').innerHTML=starters.map(s=>{
-   const c=getClaim(s.id),stage=stageOf(c),f=c?pokemonForm(c,true):s.forms[0];
-   const status=!c?'等待领养':c.final_at?'终极进化完成':c.final_word_keys?`综合复习 ${c.final_reviews.length} / 6`:c.upgraded_at?'可以继续培养':`复习 ${c.reviews.length} / 3`;
-   return `<button type="button" class="pokemon-starter tone-${f.tone} ${c?'is-collected':'uncollected'}" data-pk="open" data-id="${s.id}">${pokemonArt(f)}<div class="pokemon-card-copy"><strong>${s.forms[stage].name}</strong>${c?'<span class="pokemon-owned-stamp">✓ 已收藏</span>':''}<span>${status}${c?.redeemed_entry_id?' · 已兑换':''}</span><ol class="pokemon-track">${s.forms.map((x,i)=>`<li class="${c&&i<=stage?'reached':''}">${x.name}</li>`).join('')}</ol></div></button>`;
-  }).join('');
-  $('#eeveeCount').textContent=`已收集 ${eeveeCount} / 8`;
-  const pending=pendingEevee(),complete=eeveeCount===8;
-  const eeveeTitle=complete?'伊布家族集齐啦':pending?'正在陪伊布长大':'认识一只新的伊布';
-  const eeveeHint=complete?'点开任一伙伴，回顾一起学过的词。':pending?(pending.reviews.length===3?'复习完成，去选一个进化方向。':`已复习 ${pending.reviews.length} / 3 个词`):'用一组新的 3 个词领养，复习通过后挑选进化方向。';
-  const eeveeAction=complete?'':pending
-   ?button('open',pending.reviews.length===3?'选择进化方向':'继续培养伊布',false,`data-id="${pending.sticker_id}"`)
+
+  $('#pokemonStarters').innerHTML=renderLinearCards(starters);
+  $('#pokemonAceTrios').innerHTML=renderLinearCards(aceTrios);
+  $('#pokemonClassicDuos').innerHTML=renderLinearCards(classicDuos);
+  $('#duosCount').textContent=`已收集 ${duosCount} / ${classicDuos.length} · 领养 3 词 · 复习 3 词进化`;
+
+  // Pikachu Special Project (3 slots: 2 non-evolving Partner Pikachus + 1 Raichu)
+  $('#pikachuCount').textContent=`已收集 ${pikachuCount} / ${pikachuBranches.length}`;
+  const pendPika=pendingPikachu(),pikaFull=pikachuCount===pikachuBranches.length;
+  const pikaTitle=pikaFull?'皮卡丘特别企划集齐啦':pendPika?'正在陪皮卡丘培养默契':'领养一只新的皮卡丘';
+  const pikaHint=pikaFull?'点开任一皮卡丘或雷丘，可切换地图造型或开启 6 词超极巨挚友特训。'
+   :pendPika?(pendPika.reviews.length===3?'3 个词复习完成！去选择不进化结成亲密搭档，或进化为雷丘。':`已复习 ${pendPika.reviews.length} / 3 个词`)
+   :'支持「不进化单独保留」结成帽子/偶像搭档（并可继续 6 词超极巨特训），也可进化为雷丘，三个名额可同时拥有。';
+  const pikaAction=pikaFull?'':pendPika
+   ?button('open',pendPika.reviews.length===3?'选择培养方向':'继续培养皮卡丘',false,`data-id="${pendPika.sticker_id}"`)
+   :button('adopt-pikachu','领养新皮卡丘');
+  $('#pokemonPikachu').innerHTML=`<div class="eevee-pending ${pendPika?'is-collected':'uncollected'}">${pokemonArt(pikachu)}<div><strong>${pikaTitle}</strong><p>${pikaHint}</p></div>${pikaAction}</div>`;
+  $('#pokemonPikachuForms').innerHTML=renderBranchGrid(pikachuBranches,records);
+
+  // Eevee Family (9 slots: 1 non-evolving Partner Eevee + 8 elemental evolutions)
+  $('#eeveeCount').textContent=`已收集 ${eeveeCount} / ${evolutions.length}`;
+  const pendEevee=pendingEevee(),eeveeFull=eeveeCount===evolutions.length;
+  const eeveeTitle=eeveeFull?'伊布家族 9 位集齐啦':pendEevee?'正在陪伊布长大':'认识一只新的伊布';
+  const eeveeHint=eeveeFull?'点开任一伙伴回顾学过的词；搭档伊布还可开启 6 词超极巨挚友特训。'
+   :pendEevee?(pendEevee.reviews.length===3?'复习完成！可选择「不进化 · 结成搭档伊布」保留原貌，或挑选八种属性进化。':`已复习 ${pendEevee.reviews.length} / 3 个词`)
+   :'用 3 个新词领养，复习后既可选择「不进化保留搭档伊布」（支持超极巨特训），也可进化为八种属性形态。';
+  const eeveeAction=eeveeFull?'':pendEevee
+   ?button('open',pendEevee.reviews.length===3?'选择培养方向':'继续培养伊布',false,`data-id="${pendEevee.sticker_id}"`)
    :button('adopt-eevee','领养新伊布');
-  $('#pokemonEevee').innerHTML=`<div class="eevee-pending ${pending?'is-collected':'uncollected'}">${pokemonArt(eevee)}<div><strong>${eeveeTitle}</strong><p>${eeveeHint}</p></div>${eeveeAction}</div>`;
-  $('#pokemonForms').innerHTML=evolutions.map(f=>{
-   const c=records.find(x=>x.eevee_form===f.id);
-   return `<button type="button" class="pokemon-form tone-${f.tone} ${c?'is-collected':'uncollected'}" data-pk="${c?'open':'preview'}" ${c?`data-id="${c.sticker_id}"`:`data-form="${f.id}"`}>${pokemonArt(f)}<strong>${f.name}</strong><small>${c?(c.redeemed_entry_id?'✓ 已兑换':'✓ 已收藏'):'待收集'}</small></button>`;
-  }).join('');
+  $('#pokemonEevee').innerHTML=`<div class="eevee-pending ${pendEevee?'is-collected':'uncollected'}">${pokemonArt(eevee)}<div><strong>${eeveeTitle}</strong><p>${eeveeHint}</p></div>${eeveeAction}</div>`;
+  $('#pokemonForms').innerHTML=renderBranchGrid(evolutions,records);
  }
  if(opened!==null)renderDetail();
 }
+
 function renderOwned(records,f){
  const section=$('#pokemon-owned'),heroAction=$('#pokemonHeroAction');
  section.hidden=!f;
  heroAction.href=f?'#pokemon-owned':'#pokemon-collection';
  heroAction.textContent=f?`我的贴纸 · ${records.length} 张 ↓`:'去看宝可梦 ↓';
  if(!f){$('#pokemonOwnedCards').replaceChildren();return;}
- $('#pokemonOwnedCount').textContent=`已收藏 ${records.length} / 11`;
+ $('#pokemonOwnedCount').textContent=`已收藏 ${records.length} / ${TOTAL_POKEMON_SLOTS}`;
  $('#pokemonOwnedCards').innerHTML=records.length?`<div class="pokemon-owned-grid">${[...records].reverse().map(claim=>{
-  const form=pokemonForm(claim,true),current=pokemonForm(claim),reward=stickerRewardState(claim);
-  const status=f.wallet_enabled?({eligible:'可兑换枝枝币',redeemed:'已兑换',pending:'进化后可兑换'})[reward]:'已收入贴纸册';
-  const stampLabel=claim.id===latestClaimId||!claim.upgraded_at?'✦ 初遇纪念':'✓ 已收藏';
-  return `<button type="button" class="pokemon-owned-card tone-${form.tone} ${claim.id===latestClaimId?'is-new':''}" data-pk="open" data-id="${claim.sticker_id}"><span class="pokemon-owned-stamp">${stampLabel}</span>${pokemonArt(form)}<strong>${form.name}</strong><small>${form!==current?'已进化至 '+current.name+' · ':''}${status}</small></button>`;
+  const form=pokemonForm(claim,true),current=pokemonForm(claim,false),reward=stickerRewardState(claim);
+  const status=f.wallet_enabled?({eligible:'可兑换枝枝币',redeemed:'已兑换',pending:'培养后可兑换'})[reward]:'已收入贴纸册';
+  const stampLabel=claim.id===latestClaimId||!claim.upgraded_at?'✦ 初遇纪念':claim.final_at&&isPartnerBranch(claim)?'👑 挚友达成':'✓ 已收藏';
+  return `<button type="button" class="pokemon-owned-card tone-${form.tone} ${claim.id===latestClaimId?'is-new':''}" data-pk="open" data-id="${claim.sticker_id}"><span class="pokemon-owned-stamp">${stampLabel}</span>${pokemonArt(form)}<strong>${esc(form.name)}</strong><small>${form.id!==current.id?'已达 '+esc(current.name)+' · ':''}${status}</small></button>`;
  }).join('')}</div>`:'<div class="pokemon-owned-empty">学会 3 个新词，领养的第一位伙伴会贴在这里。</div>';
 }
+
 function reviewList(keys,reviews,action){
  const parent=snapshot()?.member.role==='parent';
  return `<div class="word-review-list">${keys.map(key=>{
@@ -105,77 +162,149 @@ function reviewList(keys,reviews,action){
   return `<div class="word-review"><span><b lang="en">${esc(w?.word||key)}</b><small>${esc(w?.zh||'')}</small></span><button type="button" data-pk="${action}" data-key="${esc(key)}" class="${done?'reviewed':''}" ${done||!parent||!canWrite()?'disabled':''}>${done?'✓ 已通过':parent?'确认通过':'请家长确认'}</button></div>`;
  }).join('')}</div>`;
 }
+
 function previewLink(f){
- return `<a class="pokemon-dex" href="https://dex.pokemon.cn/play/pokedex/${String(f.dex).padStart(4,'0')}" target="_blank" rel="noopener noreferrer">在官方图鉴认识${f.name} ↗</a>`;
+ return `<a class="pokemon-dex" href="https://dex.pokemon.cn/play/pokedex/${String(f.dex).padStart(4,'0')}" target="_blank" rel="noopener noreferrer">在官方图鉴认识${esc(f.name)} ↗</a>`;
 }
+
+function renderGallery(forms,partner=false,title='成长路线'){
+ if(!forms||forms.length<2)return '';
+ const labels=stageLabelsFor(forms,partner);
+ return `<section class="pokemon-evolution-gallery" aria-labelledby="pokemonRouteTitle">
+  <h3 id="pokemonRouteTitle">${esc(title)}</h3>
+  <ol style="grid-template-columns:repeat(${forms.length},minmax(0,1fr))">${forms.map((form,i)=>`<li>${pokemonArt(form)}<strong>${esc(i===0&&partner?'原版'+form.name:form.name)}</strong><small>${esc(labels[i]||'')}</small></li>`).join('')}</ol>
+ </section>`;
+}
+
 function renderDetail(){
- const c=getClaim(opened),s=starterFor(opened),ps=getPoolState(snapshot());
- const pending=opened===newEevee?pendingEevee():null;
- const preview=typeof opened==='string'&&evolutions.find(f=>f.id===opened);
- const f=preview||(c?pokemonForm(c):(s?.forms[0]||eevee));
- const stage=stageOf(c);
- const needsPool=!preview&&((!c&&!pending)||(s&&stage===1&&!c?.final_word_keys));
- const signature=JSON.stringify([opened,c,needsPool?poolSignature(snapshot()):'',confirmation,snapshot()?.member.role,snapshot()?.wallet_enabled,canWrite(),claims().map(c=>c.eevee_form)]);
+ const c=typeof opened==='number'?getClaim(opened):null;
+ const line=typeof opened==='number'?lineFor(opened):null;
+ const ps=getPoolState(snapshot());
+ const isNewEevee=opened===newEevee,isNewPika=opened===newPikachu;
+ const pending=isNewEevee?pendingEevee():isNewPika?pendingPikachu():null;
+ const preview=typeof opened==='string'&&!isNewEevee&&!isNewPika?branchFor(opened):null;
+
+ const forms=preview
+  ?(pikachuBranches.some(b=>b.id===preview.id)
+    ?(preview.partner?[pikachu,preview,preview.gmax]:[pikachu,preview])
+    :(preview.partner?[eevee,preview,preview.gmax]:[eevee,preview]))
+  :c?formsForClaim(c)
+  :line?line.forms
+  :isNewPika?[pikachu]:[eevee];
+
+ const partnerMode=preview?!!preview.partner:isPartnerBranch(c);
+ const stage=c?Math.min(stageOf(c),forms.length-1):0;
+ const f=preview||(c?pokemonForm(c,true):(forms[0]||eevee));
+ const needsPool=!preview&&((!c&&!pending)||(canUltimateTrain(c)&&stage===1&&!c?.final_word_keys));
+
+ const signature=JSON.stringify([opened,c,needsPool?poolSignature(snapshot()):'',confirmation,snapshot()?.member.role,snapshot()?.wallet_enabled,canWrite(),claims().map(x=>x.eevee_form)]);
  if(signature===detailSignature)return;
  detailSignature=signature;
- let markup=`<div class="pokemon-detail-heading"><p class="eyebrow">${preview?'形态预览':c?(s?stageNames[stage]:c.eevee_form?'已进化':'初遇'):'新的伙伴'}</p><h2 id="pokemonDetailTitle">${f.name}</h2>${c?.redeemed_entry_id?'<small>✓ 已兑换</small>':''}</div>`;
- if(c)markup+=`<section class="pokemon-word-section"><h3>初遇时学会的 3 个词</h3>${words(c.word_keys)}</section>${c.final_word_keys?`<section class="pokemon-word-section"><h3>终极培养新增的 3 个词</h3>${words(c.final_word_keys)}</section>`:''}`;
+
+ const labels=stageLabelsFor(forms,partnerMode);
+ const eyebrow=preview?(preview.partner?'不进化亲密搭档预览':'进化形态预览')
+  :c?(labels[stage]||'已收藏')
+  :'新的伙伴';
+
+ let markup=`<div class="pokemon-detail-heading"><p class="eyebrow">${esc(eyebrow)}</p><h2 id="pokemonDetailTitle">${esc(f.name)}</h2>${c?.redeemed_entry_id?'<small>✓ 已兑换</small>':''}</div>`;
+ if(c){
+  markup+=`<section class="pokemon-word-section"><h3>初遇时学会的 3 个词</h3>${words(c.word_keys)}</section>${c.final_word_keys?`<section class="pokemon-word-section"><h3>${partnerMode?'挚友特训新增的 3 个词':'终极培养新增的 3 个词'}</h3>${words(c.final_word_keys)}</section>`:''}`;
+ }
  markup+=`<div class="pokemon-stage" id="pokemonStage">${pokemonArt(f)}</div>`;
- if(preview)markup+=`<p class="pokemon-hint">领养一只伊布，复习它的 3 个词后，就能选择尚未收藏的方向。</p>`;
- else if(!c){
+
+ if(preview){
+  const isPikaBranch=pikachuBranches.some(b=>b.id===preview.id);
+  const pend=isPikaBranch?pendingPikachu():pendingEevee();
+  const collectedCount=claims().filter(x=>(isPikaBranch?isPikachuSlot(x.sticker_id):isEeveeSlot(x.sticker_id))&&x.eevee_form).length;
+  const maxBranches=isPikaBranch?pikachuBranches.length:evolutions.length;
+  markup+=`<p class="pokemon-hint">${preview.partner
+   ?`领养一只${isPikaBranch?'皮卡丘':'伊布'}并复习 3 个词后，即可选择「不进化 · 结成${esc(preview.name)}」（直接获得兑币资格，还可继续 6 词挚友特训解锁${esc(preview.gmax.name)}纪念造型，并支持随时切回纯原版造型）！`
+   :`领养一只${isPikaBranch?'皮卡丘':'伊布'}并复习 3 个词后，即可选择进化为${esc(preview.name)}（与不进化搭档占独立名额，可同时收藏）。`}</p>`;
+  if(!snapshot()){
+   markup+=`<div class="detail-actions"><button class="secondary" data-family-open>连接家庭后领养</button></div>`;
+  }else if(pend){
+   markup+=`<div class="detail-actions">${button('open',`去培养当前${isPikaBranch?'皮卡丘':'伊布'}`,false,`data-id="${pend.sticker_id}"`)}</div>`;
+  }else if(collectedCount<maxBranches){
+   markup+=`<div class="detail-actions">${button(isPikaBranch?'adopt-pikachu':'adopt-eevee',`去领养新${isPikaBranch?'皮卡丘':'伊布'}`)}</div>`;
+  }
+ }else if(!c){
+  const maxBranches=isNewPika?pikachuBranches.length:evolutions.length;
+  const collectedBranches=claims().filter(x=>(isNewPika?isPikachuSlot(x.sticker_id):isEeveeSlot(x.sticker_id))&&x.eevee_form).length;
   if(!snapshot())markup+=`<div class="detail-actions"><button class="secondary" data-family-open>连接家庭后领养</button></div>`;
   else if(pending){
-   markup+=`<p class="pokemon-hint">先完成这只伊布的进化，再领养下一只。</p><div class="detail-actions">${button('open','继续培养伊布',false,`data-id="${pending.sticker_id}"`)}</div>`;
+   markup+=`<p class="pokemon-hint">先完成当前这只${isNewPika?'皮卡丘':'伊布'}的培养方向选择，再领养下一只。</p><div class="detail-actions">${button('open',`继续培养${isNewPika?'皮卡丘':'伊布'}`,false,`data-id="${pending.sticker_id}"`)}</div>`;
+  }else if((isNewEevee||isNewPika)&&collectedBranches===maxBranches){
+   markup+=`<p class="pokemon-hint">${isNewPika?'皮卡丘特别企划的 3 个方向已经全部集齐啦！':'伊布家族的 9 个方向已经全部集齐啦！'}</p>`;
+  }else if(!ps.canRedeem){
+   markup+=`<p class="pokemon-hint">再攒够 ${ps.remainingForNext} 个首次掌握的新词，就能领养这位伙伴。</p><a class="pokemon-dex" href="../words.html?unit=all">去单词抽屉 →</a>`;
+  }else{
+   markup+=allocation('claim',ps,`领养${f.name}`);
   }
-  else if(opened===newEevee&&claims().filter(claim=>claim.eevee_form).length===evolutions.length)markup+=`<p class="pokemon-hint">八种伊布进化形态已经集齐啦！</p>`;
-  else if(!ps.canRedeem)markup+=`<p class="pokemon-hint">再攒够 ${ps.remainingForNext} 个首次掌握的新词，就能领养这位伙伴。</p><a class="pokemon-dex" href="../words.html?unit=all">去单词抽屉 →</a>`;
-  else markup+=allocation('claim',ps,`领养${f.name}`);
- }else if(!c.upgraded_at&&(!s&&c.reviews.length===3)){
-  markup+=`<h3 class="pokemon-task-title">选一个进化方向</h3><div class="pokemon-directions">${evolutions.map(option=>{
+ }else if(!c.upgraded_at&&(isEeveeSlot(c.sticker_id)||isPikachuSlot(c.sticker_id))&&c.reviews.length===3){
+  const options=isPikachuSlot(c.sticker_id)?pikachuBranches:evolutions;
+  markup+=`<h3 class="pokemon-task-title">选一个培养方向（支持不进化保留，或进化）</h3><div class="pokemon-directions">${options.map(option=>{
    const collected=claims().some(x=>x.eevee_form===option.id);
-   return `<button type="button" class="pokemon-form tone-${option.tone}" data-pk="choose" data-form="${option.id}" ${collected||!canWrite()?'disabled':''} aria-pressed="${confirmation?.form===option.id}">${pokemonArt(option)}<strong>${option.name}</strong>${collected?'<small>已收藏</small>':''}</button>`;
+   return `<button type="button" class="pokemon-form tone-${option.tone}" data-pk="choose" data-form="${option.id}" ${collected||!canWrite()?'disabled':''} aria-pressed="${confirmation?.form===option.id}">${pokemonArt(option)}${option.partner?'<span class="pokemon-partner-tag">♥ 不进化保留</span>':''}<strong>${esc(option.name)}</strong><small>${collected?'已收藏':esc(option.badge||'')}</small></button>`;
   }).join('')}</div>`;
   if(confirmation?.form){
-   const chosen=evolutions.find(x=>x.id===confirmation.form);
-   markup+=`<div class="detail-actions">${button('evolve',`确认进化为${chosen.name}`,!canWrite())}<button class="secondary" data-pk="cancel">再想一想</button></div>`;
+   const chosen=options.find(x=>x.id===confirmation.form);
+   if(chosen){
+    const confirmLabel=chosen.partner?`确认不进化 · 结成${chosen.name}`:`确认进化为${chosen.name}`;
+    markup+=`<div class="detail-actions" style="margin-top:12px">${button('evolve',confirmLabel,!canWrite())}<button class="secondary" data-pk="cancel">再想一想</button></div>`;
+   }
   }
  }else if(!c.upgraded_at){
   markup+=`<h3 class="pokemon-task-title">复习原来的 3 个词 · ${c.reviews.length} / 3</h3>${reviewList(c.word_keys,c.reviews,'review')}`;
- }else if(s&&stage===1){
-  if(c.final_word_keys)markup+=`<h3 class="pokemon-task-title">终极进化 · 综合复习 ${c.final_reviews.length} / 6</h3><p class="pokemon-hint">原来 3 个词也要在这一轮再通过一次，可以分次完成。</p>${reviewList([...c.word_keys,...c.final_word_keys],c.final_reviews,'final_review')}`;
-  else if(ps.canRedeem)markup+=allocation('train',ps,`开启${s.forms[2].name}的终极培养`);
-  else markup+=`<p class="pokemon-hint">再掌握 ${ps.remainingForNext} 个新词，即可核销 3 词开启 6 词综合复习。</p><a class="pokemon-dex" href="../words.html?unit=all">去单词抽屉 →</a>`;
- }else markup+=`<p class="pokemon-hint">${s?'终极进化完成 · 6 个词均已复习通过':'进化完成 · 3 个词均已复习通过'}</p>`;
- if(s&&c?.upgraded_at)markup+=`<div class="pokemon-cover"><span>选择展示卡面</span>${s.forms.slice(0,stage+1).map((x,i)=>`<button type="button" class="secondary" data-pk="cover" data-stage="${i}" aria-pressed="${(c.cover_stage??stage)===i}" ${canWrite()?'':'disabled'}>${x.name}</button>`).join('')}</div>`;
+ }else if(canUltimateTrain(c)&&stage===1){
+  const targetForm=forms[2];
+  if(c.final_word_keys){
+   markup+=`<h3 class="pokemon-task-title">${partnerMode?'👑 挚友特训':'终极进化'} · 综合复习 ${c.final_reviews.length} / 6</h3><p class="pokemon-hint">原来 3 个词也要在这一轮再通过一次，可以分次完成。</p>${reviewList([...c.word_keys,...c.final_word_keys],c.final_reviews,'final_review')}`;
+  }else if(ps.canRedeem){
+   if(partnerMode)markup+=`<p class="pokemon-hint">✓ 已结成亲密搭档（已获兑币资格）！因为选择不进化留在你身边，还可再核销 3 个新词开启「6词挚友特训」，解锁 <strong>${esc(targetForm.name)}</strong> 纪念造型。</p>`;
+   markup+=allocation('train',ps,partnerMode?`开启${targetForm.name}挚友特训`:`开启${targetForm.name}的终极培养`);
+  }else{
+   markup+=`<p class="pokemon-hint">${partnerMode?`✓ 已结成亲密搭档（已获兑币资格）！再掌握 ${ps.remainingForNext} 个新词，还可开启「6词挚友特训」解锁${esc(targetForm.name)}纪念造型。`:`再掌握 ${ps.remainingForNext} 个新词，即可核销 3 词开启 6 词综合复习。`}</p><a class="pokemon-dex" href="../words.html?unit=all">去单词抽屉 →</a>`;
+  }
+ }else{
+  markup+=`<p class="pokemon-hint">${stage===2?(partnerMode?'👑 挚友特训圆满完成 · 6 个词均已复习通过，可自由切换原版、搭档与超极巨造型':'终极进化完成 · 6 个词均已复习通过'):'培养完成 · 3 个词均已复习通过'}</p>`;
+ }
+
+ if(c?.upgraded_at&&forms.length>=2){
+  markup+=`<div class="pokemon-cover"><span>地图与卡面展示造型</span>${forms.slice(0,stage+1).map((x,i)=>`<button type="button" class="secondary" data-pk="cover" data-stage="${i}" aria-pressed="${(c.cover_stage??stage)===i}" ${canWrite()?'':'disabled'}>${esc(i===0&&partnerMode?'原版'+x.name:x.name)}</button>`).join('')}</div>`;
+ }
  if(c?.upgraded_at){
   const reward=stickerRewardState(c);
-  markup+=`<div class="detail-actions">${button('replay','在地图重播进化 ✧')}${snapshot()?.wallet_enabled&&reward==='eligible'?'<button type="button" class="secondary" data-action="exchange">去兑换枝枝币</button>':''}</div>`;
+  markup+=`<div class="detail-actions">${button('replay',partnerMode?'在地图重播羁绊动画 ✧':'在地图重播进化 ✧')}${snapshot()?.wallet_enabled&&reward==='eligible'?'<button type="button" class="secondary" data-action="exchange">去兑换枝枝币</button>':''}</div>`;
  }
- if(s)markup+=`<section class="pokemon-evolution-gallery" aria-labelledby="pokemonRouteTitle">
-  <h3 id="pokemonRouteTitle">进化路线</h3>
-  <ol>${s.forms.map((form,i)=>`<li>${pokemonArt(form)}<strong>${form.name}</strong><small>${stageNames[i]}</small></li>`).join('')}</ol>
- </section>`;
+ if(forms.length>=2){
+  markup+=renderGallery(forms,partnerMode,partnerMode?'亲密搭档羁绊路线':'进化路线');
+ }
  markup+=previewLink(f);
+
  const scroll=dialog.scrollTop,gs=detail.querySelector('.word-pool-grid')?.scrollTop||0;
  detail.innerHTML=markup;
  const ng=detail.querySelector('.word-pool-grid');
  if(ng)ng.scrollTop=gs;
  if(dialog.open)dialog.scrollTop=scroll;
 }
+
 function allocation(action,ps,targetText){
  const heading=ps.hasChoice?'自由勾选本次要核销的 3 个单词':'本次核销绑定的 3 个单词';
  const btnLabel=ps.ready?`确认核销这 3 个词 · ${targetText}`:`请先选满 3 个词（已选 ${ps.selectedKeys.length}/3）`;
  return `<section class="pokemon-word-section"><h3>${heading}</h3>${renderWordPoolSelector(snapshot(),{variant:'pokemon',inDialog:true})}<div class="detail-actions" style="margin-top:12px">${button('allocate',btnLabel,!canWrite()||!ps.ready,`data-allocation="${action}"`)}</div></section>`;
 }
+
 function open(id){
  opened=id;confirmation=null;detailSignature='';voiceStatus.textContent='';renderDetail();
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
 }
+
 function stopVoice(){
  voiceToken++;audio.pause();audio.removeAttribute('src');
  if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
 }
+
 async function listen(key,inline){
  const w=byWord.get(key);
  if(!w)return;
@@ -193,31 +322,34 @@ async function listen(key,inline){
  await audio.play();
  audio.onended=()=>{if(token===voiceToken&&inline)voiceStatus.textContent='听完了，试着说一遍。';};
 }
+
 async function returnToMap(claimId,before,family){
- // A refresh that started before the write may have returned the older form.
  const origin=opened;
  let claim=getClaim(claimId);
- if(!claim||before&&pokemonForm(claim).id===before.id){
+ if(!claim||before&&pokemonForm(claim,false).id===before.id){
   await cloud.refresh().catch(()=>{});
   claim=getClaim(claimId);
  }
  if(!claim||family!==snapshot()?.wallet.id||!dialog.open||opened!==origin||$('#pokemonEdition').hidden)return;
- if(before&&pokemonForm(claim).id===before.id)return;
+ if(before&&pokemonForm(claim,false).id===before.id)return;
  render();
  dialog.close();
  if(location.hash!=='#pokemon-map')history.pushState(history.state,'','#pokemon-map');
  await showPokemonMapMoment(claim,before);
 }
+
 dialog.addEventListener('close',()=>{
  opened=null;confirmation=null;detailSignature='';stopVoice();voiceStatus.textContent='';
 });
+
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-pk]');
  if(!b||b.disabled)return;
- const action=b.dataset.pk,c=getClaim(opened),before=c&&pokemonForm(c);
+ const action=b.dataset.pk,c=typeof opened==='number'?getClaim(opened):null,before=c&&pokemonForm(c,false);
  try{
   if(action==='open')open(Number(b.dataset.id));
   else if(action==='adopt-eevee')open(newEevee);
+  else if(action==='adopt-pikachu')open(newPikachu);
   else if(action==='preview')open(b.dataset.form);
   else if(action==='close')dialog.close();
   else if(action==='listen')await listen(b.dataset.key,dialog.open);
@@ -230,10 +362,11 @@ document.addEventListener('click',async e=>{
    confirmation=null;
    if(allocType==='claim'){
     const family=snapshot()?.wallet.id;
-    const saved=await cloud.claimSticker(chosenKeys,opened===newEevee?eeveeClaimTarget:opened);
+    const targetStickerId=opened===newEevee?eeveeClaimTarget:opened===newPikachu?pikachuClaimTarget:opened;
+    const saved=await cloud.claimSticker(chosenKeys,targetStickerId);
     if(family===snapshot()?.wallet.id){
      latestClaimId=saved.id;
-     const adoptedForm=pokemonForm(saved);
+     const adoptedForm=pokemonForm(saved,false);
      const wordNames=(saved.word_keys||chosenKeys).map(k=>byWord.get(k)?.word||k.split(':').pop());
      render();
      dialog.close();
@@ -266,7 +399,8 @@ document.addEventListener('click',async e=>{
    if(result.newly_upgraded&&opened===c.sticker_id)await returnToMap(c.sticker_id,before,family);
   }else if(action==='cover')await cloud.pokemonAction(c.id,'cover',null,b.dataset.stage);
   else if(action==='replay'){
-   const previous=starterFor(c.sticker_id)?.forms[stageOf(c)-1]||eevee;
+   const forms=formsForClaim(c),st=Math.min(stageOf(c),forms.length-1);
+   const previous=forms[Math.max(0,st-1)];
    await returnToMap(c.sticker_id,previous,snapshot()?.wallet.id);
   }
  }catch(error){
@@ -275,6 +409,7 @@ document.addEventListener('click',async e=>{
   setTimeout(()=>toast.classList.remove('visible'),4200);
  }
 });
+
 cloud.onChange(state=>{
  const family=state.snapshot?.wallet.id;
  if(family!==lastFamily){lastFamily=family;latestClaimId=null;renderPokemonMap(state.snapshot);dialog.close();}
