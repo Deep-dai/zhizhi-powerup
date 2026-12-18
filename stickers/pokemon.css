@@ -13,6 +13,8 @@
 .pokemon-landscape{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .pokemon-hero-friends{position:absolute;inset:0;pointer-events:none}
 .pokemon-pocket,.eevee-pending{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fffdf7;border:1px solid var(--pk-line);border-radius:18px;padding:16px 20px}
+.pokemon-pocket.is-pool-ready{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+.pokemon-pocket.is-pool-partial .pokemon-pocket-copy{flex:1;min-width:0}
 .pokemon-pocket strong,.eevee-pending strong{font-size:16px}
 .pokemon-pocket p,.eevee-pending p{margin:3px 0 0;color:var(--pk-muted);font-size:13px}
 .pokemon-pocket a{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}

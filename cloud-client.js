@@ -56,10 +56,10 @@
   connectDevice:code=>accountAction('connect_child_device',{p_code:code}),
   removeMember:id=>accountAction('remove_member',{p_user:id}),
   setMastery:(word,mastered)=>write('learning_set_mastery',{p_word_key:word,p_mastered:mastered}),
-  claimSticker:(slot,id)=>write('learning_claim_sticker',{p_slot:slot,p_sticker_id:id}),
+  claimSticker:(slotOrWords,id)=>write('learning_claim_sticker',Array.isArray(slotOrWords)?{p_sticker_id:id,p_word_keys:[...slotOrWords]}:{p_slot:slotOrWords,p_sticker_id:id}),
   reviewSticker:(claim,word)=>write('learning_review_sticker',{p_claim_id:claim,p_word_key:word}),
   movePokemon:(claim,x,y)=>write('learning_move_pokemon',{p_claim_id:claim,p_x:x,p_y:y}),
-  pokemonAction:(claim,action,slot=null,value=null)=>write('learning_pokemon_action',{p_claim_id:claim,p_action:action,p_slot:slot,p_value:value}),
+  pokemonAction:(claim,action,slotOrWords=null,value=null)=>write('learning_pokemon_action',Array.isArray(slotOrWords)?{p_claim_id:claim,p_action:action,p_word_keys:[...slotOrWords],p_value:value}:{p_claim_id:claim,p_action:action,p_slot:slotOrWords,p_value:value}),
   redeemStickers:ids=>write('learning_redeem_stickers',{p_claim_ids:[...ids].sort()}),
   walletUrl:config.walletUrl,explain};
 })();

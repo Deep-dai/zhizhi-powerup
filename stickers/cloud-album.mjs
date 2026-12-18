@@ -2,6 +2,7 @@ import {eligibleStickers} from './sticker-rewards.mjs?v=1';
 import {pokemonReward} from './pokemon-catalog.mjs?v=4';
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {sfx,playPeelAndStickCeremony,createStardustMarkup} from './sticker-fx.mjs?v=2';
+import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=1';
 const cloud=window.PowerUpCloud,catalog=window.STICKER_CATALOG,art=window.renderStickerArt;
 const $=s=>document.querySelector(s),byId=id=>catalog.find(c=>c.id===Number(id)),byWord=new Map([...VOCABULARY,...RETIRED_VOCABULARY].map(w=>[w.key,w]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +19,7 @@ const canWrite=()=>state().status==='connected'&&!state().busy;
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
 function login(){window.dispatchEvent(new Event('powerup:open-family'));}
 function wordsForSticker(c,explicitKeys=null){
- const keys=explicitKeys||owned(c.id)?.word_keys||snap()?.pending_groups?.[0]?.word_keys;
+ const keys=explicitKeys||owned(c.id)?.word_keys||getPoolState(snap()).selectedKeys;
  if(keys?.length===3)return keys.map(k=>byWord.get(k)?.word||k.split(':').pop());
  const pool=VOCABULARY.filter(w=>w.word&&w.word.length<=11);
  if(pool.length>=3){const start=(c.id*3)%pool.length;return [0,1,2].map(i=>pool[(start+i)%pool.length].word);}
@@ -37,7 +38,7 @@ function render(){
  $('#starEdition').querySelectorAll('[data-form]').forEach(b=>{const active=b.dataset.form===form;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});
  $('.state-switch').hidden=mode!=='preview';
  $('#starEdition').querySelectorAll('[data-series]').forEach(b=>{const active=b.dataset.series===series;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});
- const markup=panel();if(markup!==panelMarkup){$('#modePanel').innerHTML=markup;panelMarkup=markup;}
+ const markup=panel();if(markup!==panelMarkup){const gs=$('#modePanel .word-pool-grid')?.scrollTop||0;$('#modePanel').innerHTML=markup;const ng=$('#modePanel .word-pool-grid');if(ng)ng.scrollTop=gs;panelMarkup=markup;}
  renderGrid();
  if($('#stickerDialog').open&&detailId&&!animating)showDetail(detailId);
 }
@@ -81,13 +82,13 @@ function renderGrid(){
 function wordTile(key){const w=byWord.get(key);return `<div class="word-confirm done"><b>${esc(w?.word||key)}</b><span>✓ ${esc(w?.zh||'家长已确认')}</span></div>`;}
 function panel(){const s=state(),f=s.snapshot;
  if(!f)return `<div class="demo-banner"><div><strong>${s.status==='error'?'家庭连接暂未恢复':s.status==='restoring'||s.status==='connecting'?'正在恢复家庭连接…':'游客浏览 · 先认识20位朋友'}</strong><p>${s.status==='error'?esc(s.error):'游客可以练习和查看款式；连接家庭后，才保存进度、收藏贴纸并领取奖励。'}</p></div><button data-family-open>登录／连接家庭</button></div>`;
- const claims=f.claims,available=eligible(),groups=f.pending_groups,pending=groups[0],full=claims.length===catalog.length;
- const pocket=full?'<h3>第一辑已经收齐啦</h3><p>新的词组可以到 <a href="#pokemon">宝可梦专区</a> 领养或培养伙伴。</p>':pending?`<h3>这一袋3个词，已经准备好了</h3><p>家长已确认，选一位尚未收藏的伙伴吧。</p><div class="pocket-words">${pending.word_keys.map(wordTile).join('')}</div><button class="secondary full" data-action="choose">选择我的新伙伴 →</button>`:`<h3>下一位伙伴，正在等你</h3><p>再首次通过 ${3-f.first_count%3} 个词，就能选择一张新贴纸。相同英文词的首次奖励只计一次。</p><a class="secondary full" style="display:block;text-align:center;text-decoration:none" href="../words.html?unit=all">${f.member.role==='parent'?'去单词抽屉确认掌握':'去单词抽屉练一练'} →</a>`;
- return `<div class="demo-banner"><div><strong>${esc(f.wallet.name)}的家庭收藏 · ${esc(f.member.name)}</strong><p>${s.status==='error'?esc(s.error):f.member.role==='parent'?(walletEnabled()?'由家长确认掌握和复习，孩子可以选贴纸、领已确认的奖励。':'由家长确认掌握和复习，孩子可以选择伙伴、收集进化造型。'):'和家长一起检查单词，让伙伴一起闪耀。'}</p></div><button data-action="refresh">刷新进度</button></div><div class="demo-dashboard ${walletEnabled()?'':'learning-only'}"><div class="word-pocket">${pocket}</div>${walletEnabled()?`<div class="reward-box"><h3>我的星光兑换站</h3><p>星光和宝可梦的已进化贴纸可以混选，3张换5枚枝枝币。</p><div class="coin-progress"><b>${available.length}</b><span>张可兑换 / 每次3张</span></div><button class="primary" data-action="exchange" ${available.length>=3&&canWrite()?'':'disabled'}>${available.length>=3?'选3张，兑换5枚币':'还差'+(3-available.length)+'张升级贴纸'}</button><div class="wallet-line">钱包余额：${Number(f.wallet.balance)/200} 枚枝枝币 · <a href="${cloud.walletUrl}" target="_blank" rel="noopener">打开钱包 ↗</a></div></div>`:''}</div><div class="demo-statline"><span>首次通过 ${f.first_count} 个词 · 收藏 ${claims.length} / 20 · 已升级 ${claims.filter(c=>c.upgraded_at).length}${walletEnabled()?` · 已兑换 ${f.redemptions.length} 次`:''}</span><span>${s.busy?'正在保存…':s.status==='connected'?'家庭记录已同步':'连接待恢复'}</span></div>`;
+ const claims=f.claims,available=eligible(),ps=getPoolState(f),full=claims.length===catalog.length;
+ const pocket=full?'<h3>第一辑已经收齐啦</h3><p>新的待核销单词可以到 <a href="#pokemon">宝可梦专区</a> 自由勾选 3 词领养或培养伙伴。</p>':ps.canRedeem?`<h3>${ps.hasChoice?`待核销词池已有 ${ps.pool.length} 个新词（可兑 ${ps.redeemableTimes} 次）`:'这一袋 3 个词，已经准备好了'}</h3><p>${ps.hasChoice?'默认已勾最早的 3 个词；也可自由点选任意 3 个词进行核销，再挑选喜欢的伙伴。':'家长已确认，选一位尚未收藏的伙伴吧。'}</p>${renderWordPoolSelector(f,{variant:'star'})}<button class="secondary full" style="margin-top:10px" data-action="choose">去选择我的新伙伴 →</button>`:`<h3>下一位伙伴，正在等你</h3><p>${ps.pool.length?`词袋里已有 ${ps.pool.length} 个新词，`:''}再首次通过 ${ps.remainingForNext} 个词，就能选择一张新贴纸。相同英文词的首次奖励只计一次。</p>${ps.pool.length?renderWordPoolSelector(f,{variant:'star'}):''}<a class="secondary full" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="../words.html?unit=all">${f.member.role==='parent'?'去单词抽屉确认掌握':'去单词抽屉练一练'} →</a>`;
+ return `<div class="demo-banner"><div><strong>${esc(f.wallet.name)}的家庭收藏 · ${esc(f.member.name)}</strong><p>${s.status==='error'?esc(s.error):f.member.role==='parent'?(walletEnabled()?'由家长确认掌握和复习，孩子可以自选3词兑换贴纸、领已确认的奖励。':'由家长确认掌握和复习，孩子可以自选3词挑选伙伴、收集进化造型。'):'和家长一起检查单词，自由挑选3个新词让伙伴一起闪耀。'}</p></div><button data-action="refresh">刷新进度</button></div><div class="demo-dashboard ${walletEnabled()?'':'learning-only'}"><div class="word-pocket">${pocket}</div>${walletEnabled()?`<div class="reward-box"><h3>我的星光兑换站</h3><p>星光和宝可梦的已进化贴纸可以混选，3张换5枚枝枝币。</p><div class="coin-progress"><b>${available.length}</b><span>张可兑换 / 每次3张</span></div><button class="primary" data-action="exchange" ${available.length>=3&&canWrite()?'':'disabled'}>${available.length>=3?'选3张，兑换5枚币':'还差'+(3-available.length)+'张升级贴纸'}</button><div class="wallet-line">钱包余额：${Number(f.wallet.balance)/200} 枚枝枝币 · <a href="${cloud.walletUrl}" target="_blank" rel="noopener">打开钱包 ↗</a></div></div>`:''}</div><div class="demo-statline"><span>首次通过 ${f.first_count} 个词 · 待核销 ${ps.pool.length} 词 · 收藏 ${claims.length} / 20 · 已升级 ${claims.filter(c=>c.upgraded_at).length}${walletEnabled()?` · 已兑换 ${f.redemptions.length} 次`:''}</span><span>${s.busy?'正在保存…':s.status==='connected'?'家庭记录已同步':'连接待恢复'}</span></div>`;
 }
 function comparison(c){return `<div class="comparison"><div class="comparison-cell">${art(c)}<small>初次掌握3个词</small><b>初遇 · ${esc(c.name)}</b></div><div class="comparison-cell">${art(c,true)}<small>同一组3个词复习通过</small><b>${esc(c.upgradeName)}</b></div></div><p class="motion-description">${esc(c.action)}<br>${esc(c.magic)}</p>`;}
 function showDetail(id){const c=byId(id);if(!c)return;detailId=c.id;const f=snap(),claim=owned(id),parent=f?.member.role==='parent';
- const signature=JSON.stringify([id,mode,claim||null,parent,walletEnabled(),canWrite()]);if($('#stickerDialog').open&&signature===detailSignature)return;detailSignature=signature;
+ const signature=JSON.stringify([id,mode,claim||null,parent,walletEnabled(),canWrite(),!claim?poolSignature(f):'']);if($('#stickerDialog').open&&signature===detailSignature)return;detailSignature=signature;
  let html=`<div class="detail-heading"><p class="eyebrow">${esc(c.series)} · NO.${String(c.id).padStart(2,'0')}</p><h2>${esc(c.name)}</h2><p>${esc(c.upgradeName)}</p></div>`;
  if(mode==='mine'&&claim?.upgraded_at){
   html+=`<div class="detail-actions detail-actions-top"><button class="primary" data-action="replay" data-id="${c.id}">✧ 重温星光变身动画</button>${walletEnabled()&&!claim.redeemed_entry_id?'<button class="secondary" data-action="exchange-detail">去星光兑换站</button>':''}</div>`;
@@ -95,13 +96,13 @@ function showDetail(id){const c=byId(id);if(!c)return;detailId=c.id;const f=snap
  }
  html+=comparison(c);
  if(mode==='preview')html+=`<div class="detail-actions"><button class="primary" data-action="replay" data-id="${c.id}">播放造型变化 ✧</button><button class="secondary" data-action="mine">查看我的收藏</button></div><p class="detail-state-note">款式预览不改变学习记录或奖励。</p>`;
- else if(!claim){const group=f?.pending_groups[0];html+=`<div class="detail-actions"><button class="primary" data-action="claim" data-id="${c.id}" ${group&&canWrite()?'':'disabled'}>${group?'就选这位新伙伴':'还需要攒够3个新词'}</button><button class="secondary" data-action="close">再看看其他伙伴</button></div><p class="detail-state-note">领取后将弹出专属贴纸背纸，揭下飞入 NO.${String(c.id).padStart(2,'0')} 号格并盖上初遇纪念章。</p>`;}
+ else if(!claim){const ps=getPoolState(f);if(ps.canRedeem)html+=`<section class="mastered-words"><h3>${ps.hasChoice?'点选本次要核销的 3 个单词':'本次核销绑定的 3 个单词'}</h3>${renderWordPoolSelector(f,{variant:'star',inDialog:true})}</section>`;const btnText=!ps.canRedeem?`还需要攒够 ${ps.remainingForNext} 个新词`:ps.ready?'确认核销这 3 个词，选这位伙伴':`请先选满 3 个词（已选 ${ps.selectedKeys.length}/3）`;html+=`<div class="detail-actions" style="margin-top:14px"><button class="primary" data-action="claim" data-id="${c.id}" ${ps.ready&&canWrite()?'':'disabled'}>${btnText}</button><button class="secondary" data-action="close">再看看其他伙伴</button></div><p class="detail-state-note">领取后将弹出专属贴纸背纸，揭下飞入 NO.${String(c.id).padStart(2,'0')} 号格并盖上初遇纪念章。</p>`;}
  else if(!claim.upgraded_at){html=`<div class="detail-heading"><p class="eyebrow">一起再练一练，魔法就会发生</p><h2>${esc(c.name)}</h2><p>复习当初带你认识我的这3个词</p></div><div class="upgrade-stage">${art(c)}</div><div class="word-review-list">${claim.word_keys.map(key=>{const w=byWord.get(key),review=claim.reviews.find(r=>r.word_key===key);return `<div class="word-review"><span><b>${esc(w?.word||key)}</b><small>${esc(w?.zh||'')}</small></span><button data-review="${esc(key)}" data-id="${c.id}" class="${review?'reviewed':''}" ${parent&&!review&&canWrite()?'':'disabled'}>${review?'✓ '+esc(review.confirmed_name)+'已确认':parent?'家长确认复习通过':'等待家长确认'}</button></div>`;}).join('')}</div><p class="detail-state-note">已复习 ${claim.reviews.length} / 3 个词 · 复习时间由家长判断。</p>`;}
  else {
   if(walletEnabled()&&!claim.redeemed_entry_id)html+='<div class="detail-actions"><button class="secondary" data-action="exchange-detail">去星光兑换站</button></div>';
   html+=`<p class="detail-state-note">${claim.redeemed_entry_id?'✓ 已兑换 · 炫彩造型完整保留。':walletEnabled()?'已升级，可与另外2张未兑换的升级贴纸一起领取5枚币。':'复习已完成，炫彩伙伴会一直留在你的贴纸册里。'}</p>`;
  }
- const scroll=$('#stickerDialog').scrollTop;$('#stickerDetail').innerHTML=html;if(!$('#stickerDialog').open)$('#stickerDialog').showModal();else $('#stickerDialog').scrollTop=scroll;
+ const scroll=$('#stickerDialog').scrollTop,gs=$('#stickerDetail .word-pool-grid')?.scrollTop||0;$('#stickerDetail').innerHTML=html;const ng=$('#stickerDetail .word-pool-grid');if(ng)ng.scrollTop=gs;if(!$('#stickerDialog').open)$('#stickerDialog').showModal();else $('#stickerDialog').scrollTop=scroll;
 }
 async function runStarPeel(id,wordKeys=null){
  const c=byId(id);if(!c)return;
@@ -188,7 +189,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   case 'mine':if(!snap()){login();break;}mode='mine';clearReplayTimers();animating=false;render();showDetail(detailId);break;
   case 'refresh':await cloud.refresh();toast('已读取最新家庭记录。');break;
   case 'choose':mode='mine';series='全部朋友';render();$('#albumGrid').scrollIntoView({behavior:'smooth'});toast('选择一位尚未收藏的朋友吧');break;
-  case 'claim':{const pending=snap()?.pending_groups[0];if(!pending)throw new Error('请先确认一组3个首次掌握的词。');const targetId=Number(b.dataset.id),groupWords=[...pending.word_keys];peelingId=targetId;try{await cloud.claimSticker(pending.slot,targetId);}catch(err){peelingId=null;render();throw err;}await runStarPeel(targetId,groupWords);break;}
+  case 'claim':{const ps=getPoolState(snap());if(!ps.ready)throw new Error('请先勾选满 3 个待核销的新词。');const targetId=Number(b.dataset.id),groupWords=[...ps.selectedKeys];peelingId=targetId;try{await cloud.claimSticker(groupWords,targetId);}catch(err){peelingId=null;render();throw err;}await runStarPeel(targetId,groupWords);break;}
   case 'exchange':$('#pokemonDialog').close();showExchange();break;
   case 'exchange-detail':clearReplayTimers();$('#stickerDialog').close();animating=false;showExchange();break;
   case 'close-exchange':$('#exchangeDialog').close();break;
@@ -200,3 +201,4 @@ cloud.onChange(s=>{const family=s.snapshot?.wallet.id;if(family!==previousFamily
 render();
 
 window.addEventListener('hashchange',render);
+window.addEventListener('powerup:word-pool-change',render);

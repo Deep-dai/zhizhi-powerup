@@ -166,3 +166,50 @@
  .peel-backing-sheet{max-width:286px;padding:12px 14px 14px}
  .peel-liner-bed{width:min(100%,196px)}
 }
+
+/* --- 3. 待核销单词自由池（超过3词时任选3词组合核销） --- */
+.word-pool-box{--wp-bg:#f8f3fa;--wp-border:#e5d8eb;--wp-chip:#fffdf9;--wp-chip-border:#e4d8ea;--wp-sel-bg:#efe5f7;--wp-sel-border:#86699e;--wp-accent:#6f5788;--wp-muted:#8f7d99;--wp-pill:#e7dcf0;display:grid;gap:8px;width:100%;margin-top:6px;text-align:left}
+.word-pool-box.variant-pokemon{--wp-bg:#eef4ec;--wp-border:#d3e0d2;--wp-chip:#fffef9;--wp-chip-border:#d4e0d3;--wp-sel-bg:#dff0e1;--wp-sel-border:#4b745a;--wp-accent:#335540;--wp-muted:#576e5e;--wp-pill:#dbe9dc}
+.word-pool-box.is-selectable{padding:10px 11px;border-radius:14px;background:var(--wp-bg);border:1px solid var(--wp-border)}
+.word-pool-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.word-pool-units{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+.word-pool-units::-webkit-scrollbar{display:none}
+.word-pool-hint{font-size:11px;color:var(--wp-muted);font-weight:550}
+.word-pool-unit-pill,.word-pool-quick-btn{min-height:28px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap;border:1px solid var(--wp-chip-border);background:var(--wp-chip);color:var(--wp-muted)}
+.word-pool-unit-pill.is-active{background:var(--wp-accent);border-color:var(--wp-accent);color:#fff}
+.word-pool-quick{display:flex;align-items:center;gap:5px;margin-left:auto}
+.word-pool-quick-btn:hover:not(:disabled),.word-pool-unit-pill:hover:not(.is-active){border-color:var(--wp-sel-border);color:var(--wp-accent)}
+.word-pool-chosen-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px;border-radius:10px;background:#ffffffb8;border:1px dashed var(--wp-chip-border)}
+.word-pool-chosen-label{font-size:11px;font-weight:700;color:var(--wp-accent);white-space:nowrap}
+.word-pool-chosen-pills{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1}
+.word-pool-chosen-pill{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 8px;border-radius:999px;background:var(--wp-sel-bg);border:1px solid var(--wp-sel-border);color:var(--wp-accent);font-size:11.5px}
+.word-pool-chosen-pill em{font-style:normal;font-size:11px}
+.word-pool-chosen-pill b{font-weight:700}
+.word-pool-chosen-pill i{font-style:normal;opacity:.7;margin-left:1px}
+.word-pool-chosen-empty{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;border-radius:999px;border:1px dashed var(--wp-chip-border);color:var(--wp-muted);font-size:10.5px}
+.word-pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:7px;max-height:224px;overflow-y:auto;padding:2px}
+.word-pool-box.is-exact .word-pool-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;padding:0}
+.word-pool-chip{min-height:66px;padding:7px 8px;border-radius:11px;border:1.5px solid var(--wp-chip-border);background:var(--wp-chip);display:grid;align-content:space-between;gap:2px;text-align:left;transition:border-color .14s,background .14s,transform .12s}
+.word-pool-chip:hover{border-color:var(--wp-sel-border)}
+.word-pool-chip.is-selected{background:var(--wp-sel-bg);border-color:var(--wp-sel-border);box-shadow:0 2px 7px #3c2f4814}
+.word-pool-chip-top{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.word-pool-unit-tag{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--wp-pill);color:var(--wp-accent)}
+.word-pool-check{font-size:10px;font-weight:700;color:var(--wp-muted)}
+.word-pool-chip.is-selected .word-pool-check{color:var(--wp-accent)}
+.word-pool-chip b{font:700 15px/1.22 Georgia,var(--sans);color:var(--wp-accent);overflow-wrap:anywhere}
+.word-pool-zh{font-size:10.5px;line-height:1.25;color:var(--wp-muted)}
+.word-pool-waiting-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.word-pool-waiting-chip{min-height:58px;padding:7px 6px;border-radius:10px;display:grid;align-content:center;gap:2px;text-align:center}
+.word-pool-waiting-chip.is-done{background:#e9f1e7;border:1px solid #cde0ca;color:#3d5c45}
+.word-pool-waiting-chip.is-done b{font:700 15px/1.25 Georgia,serif}
+.word-pool-waiting-chip.is-done span{font-size:10.5px}
+.word-pool-waiting-chip.is-empty{background:#faf8f4;border:1.5px dashed #ded7ce;color:#9d9299}
+.word-pool-waiting-chip.is-empty b{font-size:12px;font-weight:650}
+.word-pool-waiting-chip.is-empty span{font-size:10px}
+@media(max-width:760px){
+ .word-pool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:208px}
+ .word-pool-chip{min-height:60px;padding:6px 6px}
+ .word-pool-chip b{font-size:13.5px}
+ .word-pool-zh{font-size:9.5px}
+ .word-pool-chosen-bar{padding:5px 7px}
+}
