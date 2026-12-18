@@ -1,5 +1,8 @@
-import {starters,eevee,pikachu,evolutions,pokemonArt,pokemonForm} from './pokemon-catalog.mjs?v=5';
-import {sfx} from './sticker-fx.mjs?v=2';
+import {
+ starters,eevee,pikachu,evolutions,SECRET_REALMS,realmForKey,legendaryFor,
+ isLegendaryUnlocked,isRealmUnlocked,isRealmConquered,pokemonArt,pokemonForm
+} from './pokemon-catalog.mjs?v=6';
+import {sfx} from './sticker-fx.mjs?v=3';
 
 const cloud=window.PowerUpCloud;
 const map=document.getElementById('pokemon-map');
@@ -9,9 +12,12 @@ const mapToggle=document.getElementById('pokemonMapToggle');
 const viewToggle=document.getElementById('pokemonMapViewToggle');
 const labelToggle=document.getElementById('pokemonMapLabelToggle');
 const arrangeBtn=document.getElementById('pokemonMapArrange');
+const realmBar=document.getElementById('pokemonMapRealms');
 const biomeBar=document.getElementById('pokemonMapBiomes');
 const viewport=document.getElementById('pokemonMapViewport');
 const scene=map.querySelector('.pokemon-hero-scene');
+const landscapeImg=scene.querySelector('.pokemon-landscape');
+const altarOverlay=document.getElementById('pokemonRealmAltarOverlay');
 const layer=document.getElementById('pokemonMapMarkers');
 const preview=document.getElementById('pokemonHeroFriends');
 const count=document.getElementById('pokemonMapCount');
@@ -60,7 +66,15 @@ const FORM_SPOTS={
  jigglypuff:[816,804,'粉樱花林'],wigglytuff:[816,804,'粉樱花林'],
  // 6. 星月秘境 (825..1000)
  clefairy:[868,748,'星月秘境'],clefable:[868,748,'星月秘境'],
- umbreon:[928,774,'星月秘境']
+ umbreon:[928,774,'星月秘境'],
+ // Legendaries when visiting Main Continent
+ snorlax:[126,784,'森花谷'],
+ lapras:[268,742,'珊瑚海湾'],
+ articuno:[418,688,'冰雪晶洞'],
+ zapdos:[634,672,'炽阳火山'],
+ moltres:[534,676,'炽阳火山'],
+ mewtwo:[896,712,'星月秘境'],
+ mew:[752,696,'粉樱花林']
 };
 
 const TONE_BIOME={
@@ -107,7 +121,34 @@ let announcement='';
 let drag=null,panDrag=null,edgeRaf=null,saving=null,arranging=false,suppressClick=null,bypassInterceptOnce=false;
 let greetedClaimId=null,greetTimer=null,playCounter=0;
 let activeBiomeKey='forest',pillLock=null;
+let activeMapZone='main';
 const savedPositions=new Map();
+
+function isMainZone(){return activeMapZone==='main';}
+function locationNameForX(x){
+ if(isMainZone())return biomeForX(x).short;
+ return realmForKey(activeMapZone)?.short||'秘境岛';
+}
+
+export function defaultSpotOnZone(claim,targetZone,allClaims=[]){
+ const others=allClaims
+  .filter(c=>c.id!==claim.id&&(c.map_zone||'main')===targetZone&&c.map_x!=null&&c.map_y!=null)
+  .map(c=>[c.map_x,c.map_y]);
+ if(targetZone==='main'){
+  return defaultSpotFor(claim,pokemonForm(claim),others);
+ }
+ const leg=legendaryFor(claim.sticker_id);
+ if(leg&&leg.realm===targetZone){
+  return {x:leg.perch[0],y:leg.perch[1],habitat:realmForKey(targetZone)?.short||'秘境岛'};
+ }
+ const islandSpots=[[260,710],[740,710],[390,765],[610,765],[500,805],[210,640],[790,640],[330,665],[670,665]];
+ for(const [sx,sy] of islandSpots){
+  if(others.every(([tx,ty])=>Math.hypot(sx-tx,sy-ty)>=75)){
+   return {x:sx,y:sy,habitat:realmForKey(targetZone)?.short||'秘境岛'};
+  }
+ }
+ return {x:500,y:740,habitat:realmForKey(targetZone)?.short||'秘境岛'};
+}
 
 function setText(element,text){
  if(element&&element.textContent!==text)element.textContent=text;
@@ -169,7 +210,7 @@ function scrollTargetForPermille(permille){
 }
 
 function scrollToPermille(permille,smooth=true){
- if(map.dataset.view==='overview')return 0;
+ if(!isMainZone()||map.dataset.view==='overview')return 0;
  const maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
  if(maxScroll<=0)return 0;
  const target=scrollTargetForPermille(permille);
@@ -178,7 +219,7 @@ function scrollToPermille(permille,smooth=true){
 }
 
 function ensureMarkerVisible(marker,smooth=true){
- if(!marker||map.dataset.view==='overview')return;
+ if(!marker||!isMainZone()||map.dataset.view==='overview')return;
  const posX=Number(marker.dataset.posX||85);
  const xPx=(posX/1000)*scene.scrollWidth;
  const leftEdge=viewport.scrollLeft+viewport.clientWidth*0.16;
@@ -200,6 +241,7 @@ function revealActiveBiomePill(){
 }
 
 function syncActiveBiomeFromScroll(){
+ if(!isMainZone())return;
  if(map.dataset.view==='overview'){
   updateBiomeButtons();
   return;
@@ -338,20 +380,20 @@ async function savePosition(marker,position){
  const placement={id,family:familyId};
  saving=placement;
  const name=marker.querySelector('.pokemon-map-name').textContent;
- const destBiome=biomeForX(position.x);
+ const destName=locationNameForX(position.x);
  announcement='正在保存'+name+'的位置…';
  setText(message,announcement);
  try{
   const result=await cloud.movePokemon(id,position.x,position.y);
   if(saving!==placement)return;
   savedPositions.set(id,result);
-  announcement=`${name}住进${destBiome.short}啦！`;
+  announcement=`${name}住进${destName}啦！`;
  }catch{
   await cloud.refresh().catch(()=>{});
   if(saving!==placement)return;
   const latest=cloud.state().snapshot?.pokemon_claims?.find(claim=>claim.id===id);
   announcement=latest?.map_x===position.x&&latest?.map_y===position.y
-   ?`${name}住进${destBiome.short}啦！`
+   ?`${name}住进${destName}啦！`
    :'位置暂未保存，可以再拖一次。';
  }finally{
   if(saving===placement){
@@ -362,8 +404,8 @@ async function savePosition(marker,position){
 }
 
 arrangeBtn.addEventListener('click',async()=>{
- if(!canMove())return;
- const records=cloud.state().snapshot?.pokemon_claims||[];
+ if(!canMove()||!isMainZone())return;
+ const records=(cloud.state().snapshot?.pokemon_claims||[]).filter(c=>(c.map_zone||'main')==='main');
  if(!records.length)return;
  arranging=true;
  arrangeBtn.disabled=true;
@@ -466,7 +508,7 @@ function triggerMarkerPlay(marker){
  const charm=marker.dataset.charm||'paw';
  const tone=marker.dataset.tone||'leaf';
  const figure=marker.querySelector('.pokemon-map-figure');
- const biome=biomeForX(Number(marker.dataset.posX||85));
+ const locName=locationNameForX(Number(marker.dataset.posX||85));
  const move=playCounter%3===0?'hop':playMoves[playCounter%playMoves.length];
  playCounter++;
 
@@ -484,18 +526,18 @@ function triggerMarkerPlay(marker){
   marker._playTimer=setTimeout(()=>{delete marker.dataset.play;},800);
  }
 
- message.innerHTML=`<span>${esc(name)}在${esc(biome.short)}${playLines[move]}再轻点一次打开详情，或 </span><button type="button" class="pokemon-map-open-pill" data-pk="open" data-id="${esc(stickerId)}">查看${esc(name)}词卡 ↗</button>`;
+ message.innerHTML=`<span>${esc(name)}在${esc(locName)}${playLines[move]}再轻点一次打开详情，或 </span><button type="button" class="pokemon-map-open-pill" data-pk="open" data-id="${esc(stickerId)}">查看${esc(name)}词卡 ↗</button>`;
  greetTimer=setTimeout(()=>{
   if(greetedClaimId===claimId){
    clearGreet();
-   if(!activeMotion)setText(message,'伙伴们正在六大生态区自由漫步 · 轻点伙伴打招呼，连点两次打开词卡。');
+   if(!activeMotion)setText(message,isMainZone()?'伙伴们正在六大生态区自由漫步 · 轻点伙伴打招呼，连点两次打开词卡。':`伙伴正在${locName}驻扎 · 轻点伙伴打招呼，连点两次可查看详情或切换驻扎地图。`);
   }
  },4800);
 }
 
 // Mouse drag-to-pan on empty ground for desktop convenience
 viewport.addEventListener('pointerdown',event=>{
- if(event.pointerType!=='mouse'||event.button!==0||map.dataset.view==='overview')return;
+ if(!isMainZone()||event.pointerType!=='mouse'||event.button!==0||map.dataset.view==='overview')return;
  if(event.target.closest('.pokemon-map-marker, .pokemon-preview-friend'))return;
  panDrag={pointerId:event.pointerId,startX:event.clientX,startScroll:viewport.scrollLeft,moved:false};
  viewport.dataset.panning='true';
@@ -658,10 +700,115 @@ layer.addEventListener('keydown',event=>{
  savePosition(marker,position);
 });
 
+function renderRealmTabs(snapshot,allRecords){
+ if(!realmBar)return;
+ if(!snapshot){
+  realmBar.innerHTML=`<button type="button" class="pokemon-realm-pill is-active" data-realm="main" aria-pressed="true">🌍 主世界六大洲</button><span class="pokemon-realm-guest-note">🔒 6 座远古神兽秘境岛（连接家庭并培养终极伙伴解锁门票）</span>`;
+  return;
+ }
+ const mainCount=allRecords.filter(c=>(c.map_zone||'main')==='main').length;
+ const mainBtn=`<button type="button" class="pokemon-realm-pill ${activeMapZone==='main'?'is-active':''}" data-realm="main" aria-pressed="${activeMapZone==='main'}"><span>🌍 主世界六大洲</span>${mainCount?`<small>${mainCount}</small>`:''}</button>`;
+ const realmBtns=SECRET_REALMS.map(r=>{
+  const unlocked=isRealmUnlocked(r,allRecords);
+  const conquered=isRealmConquered(r,allRecords);
+  const active=activeMapZone===r.key;
+  const cnt=allRecords.filter(c=>c.map_zone===r.key).length;
+  if(!unlocked){
+   const reqTag=r.reqBirds?`${r.minUlt}终极+${r.reqBirds}圣鸟`:`${r.minUlt}终极`;
+   return `<button type="button" class="pokemon-realm-pill is-locked" data-realm="${r.key}" data-locked="true" aria-pressed="false"><span>🔒 ??? 秘境</span><small>${reqTag}</small></button>`;
+  }
+  if(!conquered){
+   return `<button type="button" class="pokemon-realm-pill is-mystery ${active?'is-active':''}" data-realm="${r.key}" aria-pressed="${active}"><span>${r.label}</span><small>空岛可召唤</small></button>`;
+  }
+  return `<button type="button" class="pokemon-realm-pill is-conquered ${active?'is-active':''}" data-realm="${r.key}" aria-pressed="${active}"><span>${r.label}</span>${cnt?`<small>${cnt}</small>`:''}</button>`;
+ }).join('');
+ realmBar.innerHTML=mainBtn+realmBtns;
+}
+
+function renderRealmAltarOverlay(snapshot,allRecords){
+ if(!altarOverlay)return;
+ if(!snapshot||isMainZone()){
+  altarOverlay.hidden=true;
+  altarOverlay.replaceChildren();
+  return;
+ }
+ const realm=realmForKey(activeMapZone);
+ if(!realm){altarOverlay.hidden=true;return;}
+ const conquered=isRealmConquered(realm,allRecords);
+ const uncaughtUnlocked=realm.guardians.map(legendaryFor).filter(l=>l&&isLegendaryUnlocked(l,allRecords)&&!allRecords.some(c=>c.sticker_id===l.id));
+ const uncaughtLocked=realm.guardians.map(legendaryFor).filter(l=>l&&!isLegendaryUnlocked(l,allRecords)&&!allRecords.some(c=>c.sticker_id===l.id));
+
+ if(!conquered){
+  altarOverlay.hidden=false;
+  altarOverlay.className='pokemon-realm-altar-overlay is-empty-island';
+  altarOverlay.innerHTML=`<div class="realm-altar-card">
+   <span class="realm-altar-sparkles" aria-hidden="true">✦ ✧ ✦</span>
+   <strong>空寂的${esc(realm.short)}</strong>
+   <p>${esc(realm.trace)}</p>
+   <div class="realm-altar-actions">
+    ${uncaughtUnlocked.map(leg=>`<button type="button" class="primary" data-leg-action="summon" data-id="${leg.id}">🎺 携带精灵球 · 追踪${uncaughtUnlocked.length>1?esc(leg.clue.slice(0,4))+'气息':'神兽气息'}</button>`).join('')}
+   </div>
+  </div>`;
+ }else if(uncaughtUnlocked.length||uncaughtLocked.length){
+  altarOverlay.hidden=false;
+  altarOverlay.className='pokemon-realm-altar-overlay is-corner-beacon';
+  const nextLeg=uncaughtUnlocked[0];
+  altarOverlay.innerHTML=nextLeg
+   ?`<button type="button" class="realm-corner-btn" data-leg-action="summon" data-id="${nextLeg.id}">🎺 海湾深处浮现另一道稀有气息 · 点此召唤抓捕</button>`
+   :`<span class="realm-corner-note">🔒 秘境深处第二道气息需 ${uncaughtLocked[0].reqUlt} 位终极形态伙伴解锁</span>`;
+ }else{
+  altarOverlay.hidden=true;
+  altarOverlay.replaceChildren();
+ }
+}
+
+realmBar?.addEventListener('click',event=>{
+ const pill=event.target.closest('[data-realm]');
+ if(!pill)return;
+ const targetKey=pill.dataset.realm;
+ const snap=cloud.state().snapshot;
+ if(targetKey!=='main'){
+  const r=realmForKey(targetKey);
+  if(!r||!snap||!isRealmUnlocked(r,snap.pokemon_claims||[])){
+   const reqMsg=r?.reqBirds
+    ?`🔒 这座终极秘境仍被星云封锁——拥有 ${r?.minUlt||8} 位终极形态伙伴并收服 ${r?.reqBirds} 只三圣鸟后即可开启！`
+    :`🔒 这片远古秘境仍被迷雾笼罩——拥有 ${r?.minUlt||1} 位终极进化/满级搭档伙伴即可拿到进场门票！`;
+   announcement=reqMsg;
+   setText(message,reqMsg);
+   return;
+  }
+ }
+ if(activeMapZone===targetKey)return;
+ activeMapZone=targetKey;
+ announcement='';
+ clearGreet();
+ resetDrag();
+ cancelMotion();
+ renderPokemonMap(snap);
+});
+
+window.addEventListener('powerup:goto-realm',async event=>{
+ const targetZone=event.detail?.realm||'main';
+ const snap=cloud.state().snapshot;
+ if(targetZone!=='main'){
+  const r=realmForKey(targetZone);
+  if(!r||!snap||!isRealmUnlocked(r,snap.pokemon_claims||[]))return;
+ }
+ activeMapZone=targetZone;
+ announcement='';
+ renderPokemonMap(snap);
+ if(!mapDialog.open)map.scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(event.detail?.claimId){
+  const claim=(snap?.pokemon_claims||[]).find(c=>c.id===event.detail.claimId);
+  if(claim)await showPokemonMapMoment(claim,null);
+ }
+});
+
 export function renderPokemonMap(snapshot){
  const nextFamily=snapshot?.wallet.id||null;
  if(nextFamily!==familyId){
   familyId=nextFamily;
+  activeMapZone='main';
   announcement='';
   clearGreet();
   resetDrag();
@@ -672,7 +819,28 @@ export function renderPokemonMap(snapshot){
   markers.clear();
   layer.replaceChildren();
  }
- const records=snapshot?.pokemon_claims||[];
+ const allRecords=snapshot?.pokemon_claims||[];
+ if(!snapshot)activeMapZone='main';
+ else if(!isMainZone()){
+  const curRealm=realmForKey(activeMapZone);
+  if(!curRealm||!isRealmUnlocked(curRealm,allRecords))activeMapZone='main';
+ }
+
+ map.dataset.zone=activeMapZone;
+ const activeRealm=isMainZone()?null:realmForKey(activeMapZone);
+ const targetSrc=isMainZone()?'assets/pokemon/panorama-world.webp':activeRealm.img;
+ if(landscapeImg.getAttribute('src')!==targetSrc){
+  landscapeImg.setAttribute('src',targetSrc);
+  landscapeImg.setAttribute('width',isMainZone()?'3200':'1536');
+  landscapeImg.setAttribute('height',isMainZone()?'656':'864');
+ }
+
+ biomeBar.hidden=!isMainZone();
+ viewToggle.hidden=!isMainZone();
+ renderRealmTabs(snapshot,allRecords);
+ renderRealmAltarOverlay(snapshot,allRecords);
+
+ const records=allRecords.filter(c=>(c.map_zone||'main')===activeMapZone);
  const visible=new Set(records.map(claim=>claim.id));
  for(const [id,marker] of markers){
   if(visible.has(id))continue;
@@ -707,11 +875,11 @@ export function renderPokemonMap(snapshot){
    const waiting=saved&&Number(snapshot.version)<Number(saved.version);
    if(saved&&!waiting)savedPositions.delete(claim.id);
    const position=waiting?saved:claim;
-   if(position.map_x!=null&&position.map_y!=null){
+   if(position.map_x!=null&&position.map_y!=null&&(position.map_zone||'main')===activeMapZone){
     taken.push([position.map_x,position.map_y]);
     place(marker,position.map_x,position.map_y);
    }else{
-    const spot=defaultSpotFor(claim,form,taken);
+    const spot=isMainZone()?defaultSpotFor(claim,form,taken):defaultSpotOnZone(claim,activeMapZone,records);
     taken.push([spot.x,spot.y]);
     place(marker,spot.x,spot.y);
    }
@@ -725,7 +893,12 @@ export function renderPokemonMap(snapshot){
  }
 
  dragHint.hidden=records.length===0;
- arrangeBtn.hidden=!snapshot||records.length===0;
+ if(!dragHint.hidden){
+  setText(dragHint,isMainZone()
+   ?'💡 小提示：左右滑动地面漫游不同地形；按住伙伴可跨区搬家（支持双指缩放大小），也可点「✨ 按属性归位」。'
+   :'💡 小提示：按住伙伴可在秘境岛上自由拖动站位（支持双指缩放）；连点伙伴两次可在词卡中将它派往主大陆或其他秘境岛！');
+ }
+ arrangeBtn.hidden=!snapshot||!isMainZone()||records.length===0;
  preview.hidden=!!snapshot;
 
  if(!snapshot&&!preview.firstElementChild){
@@ -742,29 +915,38 @@ export function renderPokemonMap(snapshot){
   ).join('');
  }
 
- updateBiomeButtons();
- setText(count,snapshot?`已入住 ${records.length} 位伙伴`:'六大生态预览');
+ if(isMainZone())updateBiomeButtons();
+ setText(count,snapshot
+  ?(isMainZone()?`主大陆 ${records.length} 位 · 全家共 ${allRecords.length} 位`:`${activeRealm?.short||'秘境岛'} · 驻扎 ${records.length} 位`)
+  :'六大生态预览');
+
  if(!greetedClaimId){
   setText(message,announcement||(snapshot
-   ?records.length?'伙伴们正在六大生态区自由漫步 · 轻点伙伴打招呼，连点两次打开词卡。':'领养第一位伙伴，它就会住进这片大世界！'
+   ?(isMainZone()
+     ?(records.length?'伙伴们正在六大生态区自由漫步 · 轻点伙伴打招呼，连点两次打开词卡。':'领养第一位伙伴，它就会住进这片大世界！')
+     :(records.length?`这里已被收服成为你的私人秘境分基地！可拖动伙伴布置岛屿，或在任意伙伴词卡中跨地图派驻。`:`这片秘境静悄悄的，还没有收服守护神兽——带好精灵球点击圣坛上方的按钮追踪召唤吧！`))
    :'左右滑动漫游森花、海湾、冰洞、火山、樱林与星夜；连接家庭后领养的伙伴会住进这里。'));
  }
 }
 
 export async function showPokemonMapMoment(claim,before=null){
+ const claimZone=claim.map_zone||'main';
+ if(claimZone!==activeMapZone){
+  activeMapZone=claimZone;
+  renderPokemonMap(cloud.state().snapshot);
+ }
  const marker=markers.get(claim.id);
  if(!marker)return;
  clearGreet();
  cancelMotion();
  const form=pokemonForm(claim,false);
- // If partner hasn't been custom-moved yet, place it in its new evolved habitat!
  if(claim.map_x==null){
   const others=[...markers.values()].filter(m=>m!==marker).map(m=>[Number(m.dataset.posX||0),Number(m.dataset.posY||0)]);
-  const spot=defaultSpotFor(claim,form,others);
+  const spot=isMainZone()?defaultSpotFor(claim,form,others):defaultSpotOnZone(claim,activeMapZone,cloud.state().snapshot?.pokemon_claims||[]);
   place(marker,spot.x,spot.y);
-  updateBiomeButtons();
+  if(isMainZone())updateBiomeButtons();
  }
- const habitat=biomeForX(Number(marker.dataset.posX||85)).short;
+ const habitat=locationNameForX(Number(marker.dataset.posX||85));
  const finished=!before?`${form.name}来到${habitat}啦！`
   :form.partner?`恭喜！${before.name}在${habitat}与你结成「${form.name}」亲密搭档啦！`
   :String(form.id).endsWith('_gmax')?`太棒了！${before.name}在${habitat}觉醒了「${form.name}」挚友纪念形态！`

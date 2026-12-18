@@ -335,3 +335,202 @@
 
 .pokemon-map-marker{--marker-size:calc(var(--marker-base,68px) * var(--map-scale,1))}
 .pokemon-map .pokemon-map-marker{width:var(--marker-size)}
+
+/* --- 4. 神兽秘境地图航线栏 & 16:9 独立秘境分基地 --- */
+.pokemon-realm-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px;margin-bottom:2px;border-bottom:1px dashed #c8d9c9}
+.pokemon-realm-bar::-webkit-scrollbar{display:none}
+.pokemon-realm-pill{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 12px;border:1px solid #bfd3c0;border-radius:10px;background:#f4f8f0;color:#385143;font-size:12px;font-weight:700;white-space:nowrap;flex:none;transition:all .15s}
+.pokemon-realm-pill:hover{background:#fffef9;border-color:#84a88c}
+.pokemon-realm-pill.is-active{background:#3a5f4a;border-color:#3a5f4a;color:#fff;box-shadow:0 3px 8px #27453429}
+.pokemon-realm-pill small{background:#ffffffd6;color:#2c4e3b;border-radius:99px;padding:1px 6px;font-size:10px;font-weight:750}
+.pokemon-realm-pill.is-active small{background:#ffffff29;color:#fff}
+.pokemon-realm-pill.is-mystery:not(.is-active){background:#fdf6e3;border-color:#dfc47c;color:#684f12}
+.pokemon-realm-pill.is-mystery:not(.is-active) small{background:#f7e4ad;color:#664908}
+.pokemon-realm-pill.is-locked{background:#eaefe9;border-style:dashed;color:#738478;font-weight:600}
+.pokemon-realm-pill.is-locked small{background:#dfe6de;color:#617266}
+.pokemon-realm-guest-note{font-size:11.5px;color:#5a7061;padding-left:6px;white-space:nowrap}
+
+.pokemon-map:not([data-zone="main"]) .pokemon-map-viewport{overflow-x:hidden;cursor:default}
+.pokemon-map:not([data-zone="main"]) .pokemon-hero-scene{width:100%;height:auto;max-height:540px;aspect-ratio:16/9;margin:0 auto}
+.pokemon-map-dialog .pokemon-map:not([data-zone="main"]) .pokemon-hero-scene{max-height:72dvh;width:auto;max-width:100%}
+@supports(width:1cqw){
+ .pokemon-map:not([data-zone="main"]) .pokemon-map-marker{--marker-base:clamp(46px,11.5cqw,126px)}
+}
+
+/* 空岛悬念召唤台 */
+.pokemon-realm-altar-overlay{position:absolute;inset:0;z-index:3;pointer-events:none;display:grid}
+.pokemon-realm-altar-overlay[hidden]{display:none!important}
+.pokemon-realm-altar-overlay.is-empty-island{place-items:center;padding:16px}
+.realm-altar-card{pointer-events:auto;max-width:390px;padding:14px 18px;border-radius:18px;background:#1e2b33cc;backdrop-filter:blur(7px);border:1.5px solid #ffffff47;color:#f8faf7;text-align:center;box-shadow:0 12px 36px #0f1b2266}
+.realm-altar-sparkles{display:block;color:#fde073;font-size:15px;letter-spacing:4px;margin-bottom:3px;animation:altar-float 2.6s ease-in-out infinite}
+.realm-altar-card strong{display:block;font:700 17px/1.3 var(--serif);color:#fff7d6}
+.realm-altar-card p{font-size:12px;line-height:1.55;color:#e4ece8;margin:5px 0 11px}
+.realm-altar-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.realm-altar-actions .primary{background:linear-gradient(135deg,#d99a2b,#b87416);border:1px solid #ffe59e;min-height:38px;padding:7px 15px;font-size:12.5px}
+.pokemon-realm-altar-overlay.is-corner-beacon{align-items:start;justify-items:end;padding:12px}
+.realm-corner-btn{pointer-events:auto;min-height:36px;padding:6px 13px;border-radius:999px;background:#20313bd9;color:#fff5cc;border:1px solid #f4d27a;font-size:11.5px;font-weight:700;box-shadow:0 6px 18px #101f2645}
+.realm-corner-note{pointer-events:auto;padding:5px 11px;border-radius:999px;background:#1f2d33bf;color:#dce6e0;font-size:11px}
+@keyframes altar-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* --- 5. 精灵球充能工坊 (双通道：新词+2点 / 旧词复习+1点) --- */
+.pball-svg{display:block;width:100%;height:100%;overflow:visible}
+.legendary-workshop{margin:18px 0;padding:18px 20px;border-radius:20px;border:1px solid #d5dfd2;background:linear-gradient(155deg,#f6faf3,#fffdf7)}
+.workshop-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.workshop-head h2{font:700 22px/1.3 var(--serif);margin:2px 0 0;color:#2f473c}
+.workshop-sub{font-size:12.5px;color:var(--pk-muted);margin:4px 0 0;max-width:56ch}
+.workshop-balls-preview{display:flex;gap:8px;flex-wrap:wrap}
+.pball-mini-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #dce3d8;font-size:12px}
+.pball-mini-chip .pball-svg{width:22px;height:22px}
+.workshop-status-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.workshop-energy-badge,.workshop-bag-badge{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 12px;border-radius:999px;font-size:12.5px;background:#fff8df;border:1px solid #e6cd7e;color:#664c10}
+.workshop-bag-badge{background:#eef5ee;border-color:#c4d8c6;color:#30503d}
+.workshop-toggle-btn{min-height:38px;padding:7px 13px;font-size:12px;font-weight:700}
+.workshop-balls-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.workshop-ball-card{display:grid;justify-items:center;text-align:center;gap:6px;padding:12px 10px;border-radius:16px;background:#fffefb;border:1px solid #dce3d8;box-shadow:0 3px 9px #2e45350d}
+.workshop-ball-art{position:relative;width:54px;height:54px}
+.workshop-ball-qty{position:absolute;right:-8px;bottom:-3px;padding:1px 7px;border-radius:999px;background:#324c3e;color:#fff;font-size:11px;font-weight:750;box-shadow:0 2px 5px #1a2c2238}
+.workshop-ball-meta strong{display:block;font-size:15px;color:#2f433b}
+.workshop-ball-meta small{display:block;font-size:11px;color:#5c6d63;line-height:1.35}
+.workshop-craft-btn{width:100%;min-height:34px;padding:5px 9px;border-radius:10px;background:#456854;color:#fff;font-size:11.5px;font-weight:700}
+.workshop-craft-btn:hover:not(:disabled){background:#365543}
+.workshop-craft-btn:disabled{background:#e7ece5;color:#78877d;opacity:1}
+
+.workshop-drawer{margin-top:14px;padding-top:14px;border-top:1px dashed #cbd8c9}
+.workshop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.workshop-tabs button{flex:1 1 240px;min-height:38px;padding:7px 12px;border-radius:11px;border:1px solid #cbd9ca;background:#f3f7f1;color:#455d4e;font-size:12.5px;font-weight:700}
+.workshop-tabs button.is-active{background:#3d614d;border-color:#3d614d;color:#fff}
+.workshop-drawer-body{--wp-accent:#3d614d;--wp-chip:#fff;--wp-chip-border:#c5d6c6;--wp-muted:#526a5a;--wp-sel-border:#4b745a;--wp-pill:#dce9dc;display:grid;gap:9px;padding:12px;border-radius:14px;background:#f2f7f0;border:1px solid #d4e1d2}
+.workshop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.workshop-rule{font-size:11.5px;color:#4d6455;margin:0}
+.workshop-quick-btns{display:flex;gap:5px;flex-wrap:wrap}
+.workshop-quick-btns button{min-height:28px;padding:3px 9px;border-radius:999px;border:1px solid #c2d4c3;background:#fff;color:#395544;font-size:11px;font-weight:650}
+.workshop-rev-chip{position:relative;display:flex;align-items:stretch;border-radius:11px;border:1.5px solid #d3e0d2;background:#fffef9;overflow:hidden}
+.workshop-rev-chip.is-selected{background:#dff0e1;border-color:#4b745a}
+.workshop-rev-main{flex:1;min-width:0;min-height:64px;padding:7px 8px;background:none;text-align:left;display:grid;align-content:space-between;gap:2px}
+.workshop-rev-main b{font:700 14.5px/1.2 Georgia,var(--sans);color:#31523e;overflow-wrap:anywhere}
+.workshop-rev-audio{width:34px;min-height:0;background:#eef5ee;color:#3d614d;font-size:14px;border-left:1px solid #dce7db}
+.workshop-rev-audio:hover{background:#dcebd9}
+.workshop-empty{margin:6px 0;padding:14px;border-radius:10px;background:#fffdf8;color:#5e7064;font-size:12px;text-align:center}
+.workshop-submit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed #cddbcb;font-size:12.5px;color:#334f3f}
+.workshop-submit-actions{display:flex;gap:8px;flex-wrap:wrap}
+.workshop-submit-actions button{min-height:38px;padding:7px 14px;font-size:12px}
+
+/* --- 6. 远古神兽秘境罗盘（迷雾剪影 / 气息浮现 / 已收服） --- */
+.legendary-compass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:12px}
+.legendary-card{display:grid;align-content:space-between;gap:8px;padding:12px;border-radius:18px;border:1px solid #d9dfd5;background:#fffdf8}
+.legendary-card.is-locked{background:linear-gradient(155deg,#ecefe9,#f6f7f4);border-style:dashed;color:#637268}
+.legendary-card.is-unlocked{background:linear-gradient(155deg,#fdf9eb,var(--pk-tint,#eef4ec));border-color:#d5be7a;box-shadow:0 5px 15px #6a561b14}
+.legendary-card.is-caught{background:linear-gradient(145deg,var(--pk-tint,#eef4ec),#fffdf8 84%);border-color:#88ad96;box-shadow:0 5px 14px #31543f17}
+.legendary-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10.5px}
+.legendary-tier-pill{padding:2px 8px;border-radius:999px;background:#e3e8e2;color:#526358;font-weight:700}
+.legendary-tier-pill.is-unlocked{background:#fff0c2;color:#6e500d;border:1px solid #e4c66c}
+.legendary-tier-pill.is-caught{background:#efe3fa;color:#5d3485;border:1px solid #d1b5ec}
+.legendary-pity-pill{padding:2px 7px;border-radius:999px;background:#ffe7d9;color:#9a3c15;font-weight:750}
+.legendary-mystery-figure{position:relative;display:grid;place-items:center;margin:2px auto;width:122px;aspect-ratio:1}
+.legendary-mystery-figure .pokemon-art{width:100%;background:none}
+.is-silhouette-dark img{filter:brightness(0) contrast(1.2) opacity(.26);user-select:none}
+.is-silhouette-glow img{filter:brightness(0) opacity(.62) drop-shadow(0 0 10px #f3c859);animation:mystery-pulse 2.6s ease-in-out infinite}
+@keyframes mystery-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+.legendary-question-badge{position:absolute;bottom:6px;padding:2px 10px;border-radius:999px;background:#26352ee6;color:#fff7d1;font-size:11px;font-weight:750;letter-spacing:.5px}
+.legendary-card-body{text-align:center}
+.legendary-card-body strong{display:block;font-size:15.5px;color:#30423b}
+.legendary-card-body p{font-size:11.5px;color:#5a6b61;margin:3px 0 7px;line-height:1.45}
+.legendary-ticket-req{display:inline-block;padding:3px 9px;border-radius:8px;background:#e2e8e1;color:#4a5d51;font-size:10.5px;font-weight:650}
+.legendary-rates-line{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:#4c5f53;background:#ffffffb8;padding:4px 6px;border-radius:8px}
+.legendary-card-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:6px}
+.legendary-card-actions button{min-height:36px;padding:6px 8px;font-size:11.5px;border-radius:10px}
+.legendary-art-btn{width:100%;padding:4px 4px 8px;background:none;display:grid;justify-items:center;gap:3px;text-align:center}
+.legendary-art-btn .pokemon-art{width:124px}
+.legendary-art-btn strong{font-size:17px;color:#2f423b}
+.legendary-art-btn small{font-size:11px;color:#4e6958}
+
+/* --- 7. 全屏【神兽降临 · 听音瞄准与划屏抛球收服战】舞台 --- */
+.legendary-encounter-dialog{width:min(860px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:24px;background:#1a262c;color:#f5f8f6;overflow-y:auto;box-shadow:0 24px 80px #08111699}
+.legendary-encounter-dialog::backdrop{background:#0d171dcc;backdrop-filter:blur(8px)}
+.enc-arena{display:grid}
+.enc-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:50dvh;background-size:cover;background-position:center;overflow:hidden;display:grid;place-items:center}
+.enc-stage-overlay{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 18%,#0f1c2488 88%)}
+.enc-topbar{position:absolute;inset:12px 14px auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.enc-title-badges{display:flex;gap:6px;flex-wrap:wrap}
+.enc-realm-badge,.enc-tier-badge,.enc-pity-badge{padding:4px 10px;border-radius:999px;background:#122028cc;backdrop-filter:blur(5px);border:1px solid #ffffff30;color:#f5f9f7;font-size:11.5px;font-weight:700}
+.enc-pity-badge{background:#7c2d12d9;border-color:#fdba74;color:#ffedd5}
+.enc-close-btn{width:36px;height:36px;min-height:36px;border-radius:50%;background:#122028cc;color:#fff;font-size:16px;border:1px solid #ffffff36}
+
+.enc-wild-anchor{position:relative;z-index:2;display:grid;justify-items:center;margin-top:10px;transition:transform .48s cubic-bezier(.3,0,.2,1),opacity .42s ease,filter .42s ease}
+.enc-wild-aura{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#fff9c466 0%,#7dd3fc26 52%,transparent 74%);animation:evolve-aura-pulse 3s ease-in-out infinite}
+.enc-wild-sprite{width:clamp(132px,24vw,210px);aspect-ratio:1;animation:legendary-descend 620ms cubic-bezier(.2,1.15,.32,1) both}
+.enc-wild-sprite .pokemon-art{width:100%;background:none;filter:drop-shadow(0 10px 18px #08131a80)}
+.enc-wild-name{margin-top:2px;padding:3px 12px;border-radius:999px;background:#111e26d9;border:1px solid #fde68a77;color:#fef3c7;font-size:13px;font-weight:750}
+@keyframes legendary-descend{0%{opacity:0;transform:translateY(-48px) scale(.72)}100%{opacity:1;transform:none}}
+.enc-wild-anchor.is-absorbed{transform:scale(.12) translateY(34px);filter:brightness(3) sepia(1) hue-rotate(-35deg) saturate(5);opacity:0}
+.enc-wild-anchor.is-fleeing{animation:legendary-flee 820ms ease-in forwards}
+@keyframes legendary-flee{0%{opacity:1;transform:scale(.4)}35%{opacity:1;transform:scale(1.08) translateY(-10px)}100%{opacity:0;transform:translateY(-140px) scale(.55)}}
+
+.enc-capture-stage{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
+.enc-capture-stage[hidden]{display:none!important}
+.enc-stage-ball{width:66px;height:66px;position:relative;z-index:2}
+.enc-stage-ball.is-arc-flying{animation:ball-arc-throw 520ms cubic-bezier(.22,.88,.36,1) both}
+@keyframes ball-arc-throw{
+ 0%{transform:translate(0,150px) scale(.95) rotate(0deg)}
+ 55%{transform:translate(0,-48px) scale(.78) rotate(200deg)}
+ 100%{transform:translate(0,-8px) scale(.72) rotate(360deg)}
+}
+.enc-stage-ball.is-absorbing{transform:translate(0,-8px) scale(.82)}
+.enc-stage-ball.is-absorbing .pball-top{transform:rotate(-40deg);transition:transform .2s ease}
+.enc-stage-ball.is-absorbing ~ .enc-beam,.enc-capture-stage:has(.is-absorbing) .enc-beam{opacity:1}
+.enc-beam{position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ff4d6dcc 0%,#ffccd566 46%,transparent 72%);opacity:0;transition:opacity .2s}
+.enc-stage-ball.is-landed{transform:translate(0,28px) scale(.86);transition:transform .24s cubic-bezier(.3,1.3,.4,1)}
+.enc-stage-ball.shake-left{animation:ball-wobble-l 680ms ease-in-out}
+.enc-stage-ball.shake-right{animation:ball-wobble-r 680ms ease-in-out}
+.enc-stage-ball:is(.shake-left,.shake-right) .pball-core{fill:#ff5c5c}
+@keyframes ball-wobble-l{0%,100%{transform:translate(0,28px) scale(.86) rotate(0)}28%{transform:translate(-10px,28px) scale(.86) rotate(-22deg)}62%{transform:translate(5px,28px) scale(.86) rotate(10deg)}}
+@keyframes ball-wobble-r{0%,100%{transform:translate(0,28px) scale(.86) rotate(0)}28%{transform:translate(10px,28px) scale(.86) rotate(22deg)}62%{transform:translate(-5px,28px) scale(.86) rotate(-10deg)}}
+.enc-stage-ball.is-locked-caught{transform:translate(0,28px) scale(.88);filter:brightness(1.05) drop-shadow(0 0 14px #fde047)}
+.enc-stage-ball.is-locked-caught .pball-core{fill:#4ade80}
+.enc-stage-ball.is-broken-open{opacity:0;transform:translate(0,28px) scale(1.35);transition:all .25s ease}
+.enc-catch-stars{position:absolute;display:flex;gap:14px;color:#fde047;font-size:24px;opacity:0;pointer-events:none}
+.enc-catch-stars.is-bursting{animation:catch-stars-pop 950ms cubic-bezier(.18,.9,.32,1) forwards}
+@keyframes catch-stars-pop{0%{opacity:0;transform:translateY(20px) scale(.4)}35%{opacity:1;transform:translateY(-26px) scale(1.2)}100%{opacity:0;transform:translateY(-46px) scale(.9)}}
+
+.enc-controls{padding:14px 16px 16px;background:#f5f8f3;color:#2e4239;display:grid;gap:10px}
+.enc-quiz-box{padding:10px 12px;border-radius:14px;background:#fffbeb;border:1px solid #f0d58c;display:grid;gap:8px}
+.enc-quiz-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#6b4e0e}
+.enc-audio-btn{min-height:28px;padding:3px 10px;border-radius:999px;background:#fef0c7;border:1px solid #e4c166;color:#694a08;font-size:11.5px;font-weight:700}
+.enc-timer{display:inline-block;min-width:34px;text-align:center;padding:2px 7px;border-radius:999px;background:#6b4e0e;color:#fff;font-size:11px;font-weight:750;margin-left:5px}
+.enc-quiz-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.enc-quiz-opt{min-height:36px;padding:5px 8px;border-radius:10px;background:#fff;border:1px solid #e5d5a7;color:#3d3420;font-size:12px;font-weight:650}
+.enc-quiz-opt:hover{background:#fef3c7;border-color:#d4a73d}
+.enc-quiz-result{padding:8px 12px;border-radius:11px;background:#eef3ed;color:#475d4f;font-size:12px}
+.enc-quiz-result.is-won{background:#dcfce7;border:1px solid #86efac;color:#166534}
+
+.enc-ball-selector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.enc-ball-choice{min-height:0;padding:8px 6px;border-radius:13px;background:#fff;border:1.5px solid #d7e1d5;display:grid;justify-items:center;gap:2px;text-align:center}
+.enc-ball-choice.is-active{background:#e3f1e5;border-color:#3d664e;box-shadow:0 2px 8px #2648351c}
+.enc-ball-icon{position:relative;width:36px;height:36px}
+.enc-ball-icon em{position:absolute;right:-9px;bottom:-3px;font-style:normal;font-size:10px;font-weight:750;padding:0 5px;border-radius:99px;background:#314b3d;color:#fff}
+.enc-ball-choice strong{font-size:12.5px;color:#2c4037}
+.enc-ball-choice small{font-size:10.5px;color:#51695a;font-weight:650}
+
+.enc-throw-pad{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:16px;background:#fff;border:1.5px dashed #8eb299;touch-action:none;cursor:grab}
+.enc-active-ball{width:52px;height:52px;flex:none;animation:pokemon-map-breath 2.4s ease-in-out infinite}
+.enc-throw-copy{flex:1;min-width:0}
+.enc-throw-copy strong{display:block;font-size:13.5px;color:#294135}
+.enc-throw-copy small{display:block;font-size:11.5px;color:#546c5d;margin-top:2px}
+.enc-throw-btn{flex:none;background:#3c634d}
+.enc-no-ball-bar,.enc-status-banner,.enc-outcome-box{padding:14px;border-radius:14px;background:#fff;border:1px solid #d7e2d6;text-align:center}
+.enc-outcome-box.is-caught{background:#f0fdf4;border-color:#86efac}
+.enc-outcome-box h3{margin:0 0 6px;font-size:17px;color:#253d31}
+.enc-outcome-box p,.enc-no-ball-bar p,.enc-status-banner p{margin:0 0 10px;font-size:12.5px;color:#4a6153}
+.enc-status-banner p{margin:0;font-weight:700;font-size:14px}
+.enc-outcome-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+
+@media(max-width:760px){
+ .legendary-workshop{padding:14px 12px}
+ .workshop-balls-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .legendary-compass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .legendary-encounter-dialog{width:100vw;max-height:100dvh;margin:0;border-radius:0}
+ .enc-quiz-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .enc-ball-selector{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .enc-throw-pad{flex-wrap:wrap}
+ .enc-throw-btn{width:100%}
+}

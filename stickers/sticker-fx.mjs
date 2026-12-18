@@ -207,6 +207,57 @@ export const sfx = {
     const root = roots[toneName] || 523.25;
     tone(c, root, t, 0.11, { type: 'sine', gain: 0.075, endFreq: root * 1.32, attack: 0.006 });
     tone(c, root * 1.25, t + 0.14, 0.15, { type: 'triangle', gain: 0.07, endFreq: root * 1.5, attack: 0.006 });
+  },
+
+  legendaryAppear() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    [329.63, 440, 554.37, 659.25, 880].forEach((f, i) => {
+      tone(c, f, t + i * 0.075, 0.52, { type: 'triangle', gain: 0.065, attack: 0.015 });
+    });
+  },
+
+  ballThrow() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    tone(c, 280, t, 0.24, { type: 'sine', gain: 0.08, endFreq: 860, attack: 0.01 });
+    tone(c, 740, t + 0.22, 0.16, { type: 'triangle', gain: 0.09, endFreq: 420, attack: 0.006 });
+  },
+
+  ballShake(step = 1) {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    const base = 260 + step * 22;
+    tone(c, base, t, 0.09, { type: 'sine', gain: 0.085, endFreq: base * 0.78, attack: 0.005 });
+    tone(c, base * 1.35, t + 0.08, 0.11, { type: 'triangle', gain: 0.065, attack: 0.005 });
+  },
+
+  ballBreakFree() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    tone(c, 620, t, 0.16, { type: 'sawtooth', gain: 0.055, endFreq: 210, attack: 0.006 });
+    tone(c, 392, t + 0.12, 0.28, { type: 'triangle', gain: 0.065, endFreq: 293.66, attack: 0.01 });
+  },
+
+  ballCatchSuccess() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    // Crisp lock click + 4-note classic capture victory fanfare
+    tone(c, 1240, t, 0.07, { type: 'sine', gain: 0.08, attack: 0.004 });
+    [
+      [523.25, 0.1, 0.12],
+      [523.25, 0.23, 0.12],
+      [523.25, 0.36, 0.12],
+      [783.99, 0.5, 0.65]
+    ].forEach(([f, off, dur]) => {
+      tone(c, f, t + off, dur, { type: 'triangle', gain: 0.09, attack: 0.01 });
+    });
+    tone(c, 1046.5, t + 0.54, 0.6, { type: 'sine', gain: 0.055, attack: 0.02 });
   }
 };
 
