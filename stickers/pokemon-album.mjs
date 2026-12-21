@@ -1,4 +1,4 @@
-import {renderPokemonMap,showPokemonMapMoment,defaultSpotOnZone} from './pokemon-map.mjs?v=14';
+import {renderPokemonMap,showPokemonMapMoment,defaultSpotOnZone} from './pokemon-map.mjs?v=15';
 import {eligibleStickers,stickerRewardState} from './sticker-rewards.mjs?v=3';
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
@@ -8,9 +8,9 @@ import {
  TOTAL_REGULAR_SLOTS,TOTAL_POKEMON_SLOTS,lineFor,isEeveeSlot,isPikachuSlot,branchFor,isPartnerBranch,
  formsForClaim,canUltimateTrain,stageOf,pokemonForm,pokemonArt
 } from './pokemon-catalog.mjs?v=7';
-import {playPeelAndStickCeremony} from './sticker-fx.mjs?v=3';
+import {playPeelAndStickCeremony} from './sticker-fx.mjs?v=4';
 import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=2';
-import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass} from './pokemon-legendary.mjs?v=3';
+import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass} from './pokemon-legendary.mjs?v=4';
 
 const cloud=window.PowerUpCloud;
 const $=selector=>document.querySelector(selector);

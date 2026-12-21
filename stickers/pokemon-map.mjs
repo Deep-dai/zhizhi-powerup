@@ -2,7 +2,7 @@ import {
  starters,eevee,pikachu,evolutions,SECRET_REALMS,realmForKey,legendaryFor,
  isLegendaryUnlocked,isRealmUnlocked,isRealmConquered,pokemonArt,pokemonForm
 } from './pokemon-catalog.mjs?v=7';
-import {sfx} from './sticker-fx.mjs?v=3';
+import {sfx} from './sticker-fx.mjs?v=4';
 
 const cloud=window.PowerUpCloud;
 const map=document.getElementById('pokemon-map');

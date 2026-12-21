@@ -258,6 +258,54 @@ export const sfx = {
       tone(c, f, t + off, dur, { type: 'triangle', gain: 0.09, attack: 0.01 });
     });
     tone(c, 1046.5, t + 0.54, 0.6, { type: 'sine', gain: 0.055, attack: 0.02 });
+  },
+
+  berryToss() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    tone(c, 420, t, 0.22, { type: 'sine', gain: 0.075, endFreq: 940, attack: 0.01 });
+    [659.25, 830.61, 1046.5].forEach((f, i) => {
+      tone(c, f, t + 0.24 + i * 0.065, 0.32, { type: 'triangle', gain: 0.07, attack: 0.01 });
+    });
+  },
+
+  curveSpinTick() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    tone(c, 880, t, 0.09, { type: 'sine', gain: 0.05, endFreq: 1320, attack: 0.005 });
+  },
+
+  aimHit(grade = 'nice') {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    const chords = grade === 'excellent'
+      ? [659.25, 830.61, 987.77, 1318.51]
+      : grade === 'great'
+        ? [587.33, 739.99, 880]
+        : [523.25, 659.25];
+    chords.forEach((f, i) => {
+      tone(c, f, t + i * 0.045, 0.26, { type: 'triangle', gain: 0.075, attack: 0.006 });
+    });
+  },
+
+  ballMissBounce() {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    tone(c, 260, t, 0.12, { type: 'sine', gain: 0.07, endFreq: 140, attack: 0.005 });
+    tone(c, 210, t + 0.16, 0.1, { type: 'sine', gain: 0.05, endFreq: 120, attack: 0.005 });
+  },
+
+  cheerTap(combo = 1) {
+    const c = ctx();
+    if (!c) return;
+    const t = c.currentTime;
+    const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+    const f = scale[Math.min(scale.length - 1, Math.max(0, combo - 1))];
+    tone(c, f, t, 0.16, { type: 'triangle', gain: 0.065, endFreq: f * 1.06, attack: 0.005 });
   }
 };
 

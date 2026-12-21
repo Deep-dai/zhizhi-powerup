@@ -61,7 +61,7 @@
   movePokemon:(claim,x,y,zone=null)=>write('learning_move_pokemon',zone?{p_claim_id:claim,p_x:x,p_y:y,p_zone:zone}:{p_claim_id:claim,p_x:x,p_y:y}),
   pokemonAction:(claim,action,slotOrWords=null,value=null)=>write('learning_pokemon_action',Array.isArray(slotOrWords)?{p_claim_id:claim,p_action:action,p_word_keys:[...slotOrWords],p_value:value}:{p_claim_id:claim,p_action:action,p_slot:slotOrWords,p_value:value}),
   craftPokeball:({newWords=[],reviewWords=[],craftBall=null}={})=>write('learning_craft_pokeball',{p_new_words:[...newWords],p_review_words:[...reviewWords],p_craft_ball:craftBall}),
-  throwPokeball:(stickerId,ball,quizBonus=false)=>write('learning_throw_pokeball',{p_sticker_id:stickerId,p_ball:ball,p_quiz_bonus:!!quizBonus}),
+  throwPokeball:(stickerId,ball,quizBonus=false,aimBonus=null)=>write('learning_throw_pokeball',aimBonus==null?{p_sticker_id:stickerId,p_ball:ball,p_quiz_bonus:!!quizBonus}:{p_sticker_id:stickerId,p_ball:ball,p_quiz_bonus:!!quizBonus,p_aim_bonus:Math.max(0,Math.min(4,Math.round(Number(aimBonus)||0)))}),
   redeemStickers:ids=>write('learning_redeem_stickers',{p_claim_ids:[...ids].sort()}),
   walletUrl:config.walletUrl,explain};
 })();
