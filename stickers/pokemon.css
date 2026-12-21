@@ -617,7 +617,50 @@
 .enc-quiz-result{padding:8px 12px;border-radius:11px;background:#e9f0e8;color:#3e5447;font-size:12px}
 .enc-quiz-result.is-won{background:#dcfce7;border:1px solid #86efac;color:#14532d}
 
+.enc-wild-anchor.is-warmup-idle{margin-bottom:24px}
+.enc-warmup-panel{padding:12px 14px;border-radius:16px;background:linear-gradient(140deg,#fffdf5,#eff6ee);border:1.5px solid #bcd4c0;display:grid;gap:10px}
+.enc-warmup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.enc-warmup-head h3{margin:5px 0 3px;font-size:15px;color:#233d31}
+.enc-warmup-head h3 small{font-size:11.5px;font-weight:600;color:#4f6b5c}
+.eq-steps-bar{display:flex;gap:6px;flex-wrap:wrap}
+.eq-step-pill{padding:2px 9px;border-radius:999px;background:#e6efe7;color:#536b5d;font-size:11px;font-weight:750;border:1px solid #cbd9cc}
+.eq-step-pill.is-current{background:#3a634c;border-color:#3a634c;color:#fff;box-shadow:0 2px 6px #2544332b}
+.eq-step-pill.is-won{background:#dcfce7;border-color:#86efac;color:#166534}
+.eq-step-pill.is-missed{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.eq-prompt-line{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.eq-prompt-line strong{font:800 15px/1.25 Georgia,var(--sans);color:#1e3a2d}
+.eq-prompt-line span{font-size:11.5px;color:#526b5c}
+.enc-audio-btn.is-big-listen{min-height:38px;padding:6px 15px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#fef08a,#fde047);border-color:#ca8a04;color:#713f12;box-shadow:0 4px 10px #ca8a0429}
+
+/* 纯英文三类互动题卡：听音选图 / 听音辨英文词 / 看图自然拼读补全 */
+.eq-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.eq-pic-btn{min-height:84px;padding:6px;border-radius:13px;background:#fff;border:2px solid #dce5da;display:grid;justify-items:center;align-content:center;gap:3px;transition:transform .12s,border-color .14s,background .14s}
+.eq-pic-btn:hover:not(:disabled){border-color:#d99a2b;background:#fffef7;transform:translateY(-2px)}
+.eq-art-box{width:100%;height:68px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:9px;background:#fff}
+.eq-art-box>img{display:block;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.eq-atlas-svg{width:100%;height:100%;display:block}
+.eq-art-atlas{gap:3px}
+.eq-u1-sprite{display:block;height:100%;aspect-ratio:1;background-repeat:no-repeat}
+.eq-pic-btn small{font:700 11.5px/1.15 Georgia,var(--sans);color:#1f3d2e}
+
+.eq-word-btn,.eq-letter-btn{min-height:46px;padding:8px 10px;border-radius:12px;background:#fff;border:2px solid #dce5da;color:#213a2e;font:700 16px/1.22 Georgia,var(--sans);letter-spacing:.3px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;transition:transform .12s,border-color .14s,background .14s}
+.eq-letter-btn{font-size:19px;font-weight:800;letter-spacing:1px;color:#1d4ed8;background:#f8fafc}
+.eq-word-btn:hover:not(:disabled),.eq-letter-btn:hover:not(:disabled){border-color:#d99a2b;background:#fefce8;transform:translateY(-1px)}
+
+.eq-fill-layout{display:grid;grid-template-columns:minmax(180px,1.15fr) 1.5fr;gap:10px;align-items:center}
+.eq-fill-prompt-card{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:13px;background:#fff;border:1.5px solid #dce5da}
+.eq-fill-thumb{width:62px;height:62px;flex:none}
+.eq-fill-word{font:800 20px/1.3 Georgia,monospace;color:#1e392c;letter-spacing:1.2px;overflow-wrap:anywhere}
+.eq-fill-slot{display:inline-block;min-width:26px;padding:0 5px;margin:0 2px;border-radius:7px;font-style:normal;text-align:center;background:#fef3c7;border-bottom:3px solid #d97706;color:#b45309}
+.eq-fill-slot.is-filled-right{background:#dcfce7;border-color:#16a34a;color:#15803d}
+.eq-fill-slot.is-filled-wrong{background:#fee2e2;border-color:#dc2626;color:#b91c1c}
+
+.eq-pic-btn.is-right,.eq-word-btn.is-right,.eq-letter-btn.is-right{border-color:#22c55e!important;background:#dcfce7!important;color:#14532d!important;box-shadow:0 0 0 3px #86efac66}
+.eq-pic-btn.is-wrong,.eq-word-btn.is-wrong,.eq-letter-btn.is-wrong{border-color:#ef4444!important;background:#fee2e2!important;color:#991b1b!important}
+.eq-pic-btn.is-dim,.eq-word-btn.is-dim,.eq-letter-btn.is-dim{opacity:.52}
+
 .enc-dock-row{display:grid;gap:8px}
+.enc-ball-selector.is-three-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
 .enc-ball-selector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .enc-ball-choice{min-height:0;padding:7px 6px;border-radius:13px;background:#fff;border:1.5px solid #d5e0d4;display:grid;justify-items:center;gap:2px;text-align:center;transition:all .14s}
 .enc-ball-choice.is-empty{opacity:.62}
@@ -663,8 +706,9 @@
  .enc-stage{aspect-ratio:auto;min-height:372px;max-height:55dvh}
  .enc-wild-anchor{margin-bottom:74px}
  .enc-hand-hint{font-size:10.5px;padding:3px 10px}
- .enc-quiz-options{grid-template-columns:repeat(2,minmax(0,1fr))}
- .enc-ball-selector{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .enc-quiz-options,.eq-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eq-fill-layout{grid-template-columns:1fr}
+ .enc-ball-selector,.enc-ball-selector.is-three-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
  .enc-quick-fire-bar,.enc-cheer-bar{flex-wrap:wrap}
  .enc-throw-btn,.enc-cheer-btn{width:100%;justify-content:center}
 }

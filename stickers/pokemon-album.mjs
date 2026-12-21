@@ -10,7 +10,7 @@ import {
 } from './pokemon-catalog.mjs?v=7';
 import {playPeelAndStickCeremony} from './sticker-fx.mjs?v=4';
 import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=2';
-import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass} from './pokemon-legendary.mjs?v=4';
+import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass,openLegendaryEncounter} from './pokemon-legendary.mjs?v=5';
 
 const cloud=window.PowerUpCloud;
 const $=selector=>document.querySelector(selector);
@@ -249,7 +249,7 @@ function renderDetail(){
 
  if(leg&&c){
   const nativeRealm=realmForKey(leg.realm);
-  markup+=`<p class="pokemon-hint">✨ 在「${esc(nativeRealm?.short||'远古秘境')}」用精灵球成功收服的传说伙伴！已直接获得星光兑换站兑币资格，也可在下方切换它的驻扎地图。</p>`;
+  markup+=`<p class="pokemon-hint">✨ 在「${esc(nativeRealm?.short||'远古秘境')}」用精灵球成功收服的传说伙伴！已直接获得星光兑换站兑币资格，也可随时点击下方「🎯 重温五幕捕捉」通过英语听音闯关赢练习球重复体验抓捕乐趣（不消耗真球）！</p>`;
  }else if(preview){
   const isPikaBranch=pikachuBranches.some(b=>b.id===preview.id);
   const pend=isPikaBranch?pendingPikachu():pendingEevee();
@@ -326,7 +326,9 @@ function renderDetail(){
  }
  if(c?.upgraded_at){
   const reward=stickerRewardState(c);
-  const mapBtn=leg?button('greet-map','在地图查看它 ✧'):button('replay',partnerMode?'在地图重播羁绊动画 ✧':'在地图重播进化 ✧');
+  const mapBtn=leg
+   ?`${button('practice-capture','🎯 重温五幕捕捉 ✧')}<button type="button" class="secondary" data-pk="greet-map">在地图查看它</button>`
+   :button('replay',partnerMode?'在地图重播羁绊动画 ✧':'在地图重播进化 ✧');
   markup+=`<div class="detail-actions">${mapBtn}${snapshot()?.wallet_enabled&&reward==='eligible'?'<button type="button" class="secondary" data-action="exchange">去兑换枝枝币</button>':''}</div>`;
  }
  if(forms.length>=2){
@@ -468,6 +470,10 @@ document.addEventListener('click',async e=>{
    await cloud.movePokemon(c.id,spot.x,spot.y,targetZone);
    dialog.close();
    window.dispatchEvent(new CustomEvent('powerup:goto-realm',{detail:{realm:targetZone,claimId:c.id}}));
+  }else if(action==='practice-capture'){
+   if(!c)return;
+   dialog.close();
+   openLegendaryEncounter(c.sticker_id,{practice:true});
   }else if(action==='greet-map'){
    if(!c)return;
    dialog.close();

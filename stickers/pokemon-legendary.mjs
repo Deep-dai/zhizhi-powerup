@@ -6,7 +6,7 @@ import {
 } from './pokemon-catalog.mjs?v=7';
 import {extractUnallocatedPool} from './word-pool.mjs?v=2';
 import {sfx} from './sticker-fx.mjs?v=4';
-import {openLegendaryEncounter,setEncounterWorkshopNavigator} from './pokemon-encounter.mjs?v=1';
+import {openLegendaryEncounter,setEncounterWorkshopNavigator} from './pokemon-encounter.mjs?v=2';
 
 export {openLegendaryEncounter};
 
@@ -253,6 +253,10 @@ export function renderLegendaryCompass(snapshot){
      <strong>${esc(leg.form.name)}</strong>
      <small>点开查看详情或跨地图派驻 ↗</small>
     </button>
+    <div class="legendary-card-actions">
+     <button type="button" class="secondary" data-pk="open" data-id="${leg.id}">📋 详情/派驻</button>
+     <button type="button" class="primary" data-leg-action="practice" data-id="${leg.id}">🎯 重温捕捉</button>
+    </div>
    </article>`;
   }
 
@@ -391,6 +395,8 @@ document.addEventListener('click',async event=>{
    window.dispatchEvent(new CustomEvent('powerup:goto-realm',{detail:{realm:btn.dataset.realm}}));
   }else if(act==='summon'){
    openLegendaryEncounter(Number(btn.dataset.id));
+  }else if(act==='practice'){
+   openLegendaryEncounter(Number(btn.dataset.id),{practice:true});
   }
  }catch(err){
   showToast(err.message);

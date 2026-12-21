@@ -1,10 +1,13 @@
-import {VOCABULARY} from '../words-data.mjs?v=9';
 import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
 import {
  POKEBALLS,pokeballById,pokeballSvg,realmForKey,legendaryFor,
  isLegendaryUnlocked,pokemonArt
 } from './pokemon-catalog.mjs?v=7';
 import {sfx,createStardustMarkup} from './sticker-fx.mjs?v=4';
+import {
+ buildEnglishQuestion,buildThreeRoundWarmup,
+ renderWordIllustration,renderBlankWordMarkup
+} from './english-quiz.mjs?v=1';
 
 const cloud=window.PowerUpCloud;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,6 +22,9 @@ const REALM_WEATHER={
  mewtwo_crystal:{glyphs:['🔮','✦','◈','⋆'],drop:'🔮 超能紫晶星核',hue:'#d8b4fe'},
  mew_eden:{glyphs:['🫧','✦','🌸','✨'],drop:'✨ 梦幻七彩星泡',hue:'#f9a8d4'}
 };
+
+const BERRY_MODES=['picture','word','fill'];
+let berryModeCursor=0;
 
 function goldenBerrySvg(extraClass=''){
  return `<svg class="enc-berry-svg ${extraClass}" viewBox="0 0 64 64" aria-hidden="true">
@@ -65,7 +71,18 @@ const quizAudio=typeof Audio!=='undefined'?new Audio():null;
 let quizObjectUrl=null;
 
 function snap(){return cloud.state().snapshot;}
-function canWrite(){return cloud.state().status==='connected'&&!cloud.state().busy;}
+function canAct(){
+ if(!encState)return false;
+ if(encState.isPractice)return Boolean(snap());
+ return cloud.state().status==='connected'&&!cloud.state().busy;
+}
+function activeInventory(f){
+ if(encState?.isPractice)return encState.practiceInv||{pokeball:0,greatball:0,ultraball:0,masterball:0};
+ return f?.pokeball_inventory||{energy:0,pokeball:0,greatball:0,ultraball:0,masterball:0};
+}
+function countBalls(inv){
+ return (inv?.pokeball||0)+(inv?.greatball||0)+(inv?.ultraball||0)+(inv?.masterball||0);
+}
 function showToast(msg){
  const t=document.getElementById('toast');
  if(!t)return;
@@ -93,25 +110,12 @@ async function playWordVoice(targetWord){
  }catch{}
 }
 
-function buildListeningQuiz(snapshot){
- const masteredKeys=new Set((snapshot?.progress||[]).filter(p=>p.mastered).map(p=>p.word_key));
- let candidates=VOCABULARY.filter(w=>masteredKeys.has(w.key)&&w.zh);
- if(candidates.length<4)candidates=VOCABULARY.filter(w=>w.zh);
- const target=candidates[Math.floor(Math.random()*candidates.length)];
- const distractors=VOCABULARY.filter(w=>w.key!==target.key&&w.zh!==target.zh)
-  .sort(()=>Math.random()-0.5)
-  .slice(0,3);
- const options=[target,...distractors].sort(()=>Math.random()-0.5);
- return {
-  target,
-  options,
-  answered:false,
-  won:false,
-  skipped:false,
-  berryFlying:false,
-  timeLeft:12,
-  timer:null
- };
+function nextBerryQuiz(snapshot,excludeKeys=new Set()){
+ const mode=BERRY_MODES[(berryModeCursor++)%BERRY_MODES.length];
+ const q=buildEnglishQuestion(snapshot,{mode,excludeKeys});
+ q.timeLeft=15;
+ q.timer=null;
+ return q;
 }
 
 function stopQuizTimer(){
@@ -121,13 +125,32 @@ function stopQuizTimer(){
  }
 }
 
+function startBerryTimer(quiz){
+ stopQuizTimer();
+ quiz.timer=setInterval(()=>{
+  if(!encState||encState.phase!=='ready'||encState.quiz!==quiz||quiz.answered||quiz.skipped){
+   stopQuizTimer();
+   return;
+  }
+  quiz.timeLeft=Math.max(0,quiz.timeLeft-1);
+  if(quiz.timeLeft===0){
+   quiz.skipped=true;
+   stopQuizTimer();
+   renderEncounterDialog();
+  }else{
+   const timerEl=encDialog?.querySelector('[data-enc-timer]');
+   if(timerEl)timerEl.textContent=`${quiz.timeLeft}s`;
+  }
+ },1000);
+}
+
 function stopStageLoop(){
  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
  if(dragCleanup){dragCleanup();dragCleanup=null;}
 }
 
 function pickDefaultBall(inv){
- for(const id of ['greatball','ultraball','pokeball','masterball']){
+ for(const id of ['ultraball','greatball','pokeball','masterball']){
   if((inv?.[id]||0)>0)return id;
  }
  return 'pokeball';
@@ -140,17 +163,56 @@ function gradeFromRingScale(scale,curveball=false){
  return {id:'nice',label:'NICE!',badge:'👍 稳稳命中',bonus:0,color:'#4ade80'};
 }
 
-export function openLegendaryEncounter(stickerId){
+function renderQuestionBodyHtml(q,actionName){
+ if(q.mode==='picture'){
+  return `<div class="eq-options eq-options-picture">
+   ${q.options.map(opt=>{
+    const picked=q.answered&&q.chosenId===opt.id;
+    const stateCls=q.answered?(opt.isCorrect?'is-right':picked?'is-wrong':'is-dim'):'';
+    return `<button type="button" class="eq-pic-btn ${stateCls}" data-enc-action="${actionName}" data-id="${esc(opt.id)}" ${q.answered?'disabled':''}>
+     ${renderWordIllustration(opt.wordObj,'eq-pic-frame')}
+     ${q.answered?`<small lang="en">${esc(opt.wordObj.word)}</small>`:''}
+    </button>`;
+   }).join('')}
+  </div>`;
+ }
+
+ if(q.mode==='fill'){
+  return `<div class="eq-fill-layout">
+   <div class="eq-fill-prompt-card">
+    ${renderWordIllustration(q.target,'eq-fill-thumb')}
+    ${renderBlankWordMarkup(q.blank,q.answered?q.chosenId:null,q.won)}
+   </div>
+   <div class="eq-options eq-options-letters">
+    ${q.options.map(opt=>{
+     const picked=q.answered&&q.chosenId===opt.id;
+     const stateCls=q.answered?(opt.isCorrect?'is-right':picked?'is-wrong':'is-dim'):'';
+     return `<button type="button" class="eq-letter-btn ${stateCls}" lang="en" data-enc-action="${actionName}" data-id="${esc(opt.id)}" ${q.answered?'disabled':''}>${esc(opt.letters)}</button>`;
+    }).join('')}
+   </div>
+  </div>`;
+ }
+
+ // 'word': 4 English sight-word cards
+ return `<div class="eq-options eq-options-words">
+  ${q.options.map(opt=>{
+   const picked=q.answered&&q.chosenId===opt.id;
+   const stateCls=q.answered?(opt.isCorrect?'is-right':picked?'is-wrong':'is-dim'):'';
+   return `<button type="button" class="eq-word-btn ${stateCls}" lang="en" data-enc-action="${actionName}" data-id="${esc(opt.id)}" ${q.answered?'disabled':''}>${esc(opt.label)}</button>`;
+  }).join('')}
+ </div>`;
+}
+
+export function openLegendaryEncounter(stickerId,{practice=false}={}){
  const f=snap();
  if(!f){window.dispatchEvent(new Event('powerup:open-family'));return;}
  const leg=legendaryFor(stickerId);
  if(!leg)return;
  const records=f.pokemon_claims||[];
- if(records.some(c=>c.sticker_id===leg.id)){
-  showToast(`${leg.form.name}已经被你收服啦！`);
-  return;
- }
- if(!isLegendaryUnlocked(leg,records)){
+ const alreadyCaught=records.some(c=>c.sticker_id===leg.id);
+ const isPractice=Boolean(practice||alreadyCaught);
+
+ if(!isPractice&&!isLegendaryUnlocked(leg,records)){
   showToast(`还需要更多终极进化伙伴才能解锁${realmForKey(leg.realm)?.short||'这片秘境'}门票哦！`);
   return;
  }
@@ -159,27 +221,97 @@ export function openLegendaryEncounter(stickerId){
  stopQuizTimer();
  stopStageLoop();
 
- const inv=f.pokeball_inventory||{};
- const quiz=buildListeningQuiz(f);
+ if(isPractice){
+  const rounds=buildThreeRoundWarmup(f);
+  encState={
+   stickerId:leg.id,
+   isPractice:true,
+   practiceInv:{pokeball:0,greatball:0,ultraball:0,masterball:0},
+   practiceBonusBp:0,
+   practiceAttempts:0,
+   warmup:{rounds,index:0,score:0,transitioning:false,usedKeys:new Set(rounds.map(r=>r.target.key))},
+   selectedBall:'greatball',
+   quiz:null,
+   phase:'warmup', // 'warmup' | 'ready' | 'throwing' | 'caught' | 'escaped'
+   introFlash:false,
+   ringScale:0.86,
+   wildOffsetX:0,
+   wildOffsetY:0,
+   curveCharged:false,
+   cheerCount:0,
+   throwGrade:null,
+   throwCurve:false,
+   lastResult:null,
+   startedAt:performance.now()
+  };
+  renderEncounterDialog();
+  if(!encDialog.open)encDialog.showModal();
+  setTimeout(()=>{
+   if(encDialog?.open&&encState?.phase==='warmup'){
+    playWordVoice(encState.warmup.rounds[0].target);
+   }
+  },360);
+  return;
+ }
+
+ // Real Capture Mode
  encState={
   stickerId:leg.id,
-  selectedBall:pickDefaultBall(inv),
-  quiz,
-  phase:'ready', // 'ready' | 'throwing' | 'caught' | 'escaped'
-  introFlash:true,
-  ringScale:0.86,
-  wildOffsetX:0,
-  wildOffsetY:0,
-  curveCharged:false,
-  cheerCount:0,
-  throwGrade:null,
-  throwCurve:false,
-  lastResult:null,
-  startedAt:performance.now()
+  isPractice:false,
+  practiceInv:null,
+  practiceBonusBp:0,
+  practiceAttempts:0,
+  warmup:null
  };
+ enterReadyPhase({isPracticeContinuation:false});
+ if(!encDialog.open)encDialog.showModal();
+}
+
+function enterReadyPhase({isPracticeContinuation=false}={}){
+ const f=snap();
+ const inv=encState?.isPractice?encState.practiceInv:(f?.pokeball_inventory||{});
+ const usedKeys=encState?.warmup?.usedKeys||new Set();
+ const quiz=nextBerryQuiz(f,usedKeys);
+ usedKeys.add(quiz.target.key);
+
+ if(!encState||!isPracticeContinuation){
+  const stickerId=encState?.stickerId;
+  const isPractice=!!encState?.isPractice;
+  const practiceInv=encState?.practiceInv||{pokeball:0,greatball:0,ultraball:0,masterball:0};
+  const practiceBonusBp=encState?.practiceBonusBp||0;
+  const practiceAttempts=encState?.practiceAttempts||0;
+  encState={
+   stickerId,
+   isPractice,
+   practiceInv,
+   practiceBonusBp,
+   practiceAttempts,
+   warmup:encState?.warmup||null,
+   selectedBall:pickDefaultBall(inv),
+   quiz,
+   phase:'ready',
+   introFlash:true,
+   ringScale:0.86,
+   wildOffsetX:0,
+   wildOffsetY:0,
+   curveCharged:false,
+   cheerCount:0,
+   throwGrade:null,
+   throwCurve:false,
+   lastResult:null,
+   startedAt:performance.now()
+  };
+ }else{
+  encState.selectedBall=pickDefaultBall(inv);
+  encState.quiz=quiz;
+  encState.phase='ready';
+  encState.introFlash=true;
+  encState.curveCharged=false;
+  encState.cheerCount=0;
+  encState.startedAt=performance.now();
+ }
 
  renderEncounterDialog();
- if(!encDialog.open)encDialog.showModal();
  sfx.legendaryAppear();
 
  setTimeout(()=>{
@@ -190,21 +322,98 @@ export function openLegendaryEncounter(stickerId){
  },660);
 
  setTimeout(()=>{
-  if(encDialog?.open&&encState?.phase==='ready')playWordVoice(quiz.target);
- },480);
-
- quiz.timer=setInterval(()=>{
-  if(!encState||encState.quiz!==quiz||quiz.answered||quiz.skipped){stopQuizTimer();return;}
-  quiz.timeLeft=Math.max(0,quiz.timeLeft-1);
-  if(quiz.timeLeft===0){
-   quiz.skipped=true;
-   stopQuizTimer();
-   renderEncounterDialog();
-  }else{
-   const timerEl=encDialog?.querySelector('[data-enc-timer]');
-   if(timerEl)timerEl.textContent=`${quiz.timeLeft}s`;
+  if(encDialog?.open&&encState?.phase==='ready'&&encState.quiz===quiz){
+   playWordVoice(quiz.target);
   }
- },1000);
+ },460);
+
+ startBerryTimer(quiz);
+}
+
+function startFreshWarmupRound(){
+ const f=snap();
+ if(!encState)return;
+ stopQuizTimer();
+ stopStageLoop();
+ const rounds=buildThreeRoundWarmup(f);
+ encState.warmup={
+  rounds,
+  index:0,
+  score:0,
+  transitioning:false,
+  usedKeys:new Set(rounds.map(r=>r.target.key))
+ };
+ encState.phase='warmup';
+ renderEncounterDialog();
+ setTimeout(()=>{
+  if(encDialog?.open&&encState?.phase==='warmup'){
+   playWordVoice(rounds[0].target);
+  }
+ },300);
+}
+
+async function handleWarmupAnswer(chosenId){
+ if(!encState||encState.phase!=='warmup'||!encState.warmup||encState.warmup.transitioning)return;
+ const wm=encState.warmup;
+ const curQ=wm.rounds[wm.index];
+ if(!curQ||curQ.answered)return;
+
+ curQ.answered=true;
+ curQ.chosenId=chosenId;
+ const opt=curQ.options.find(o=>o.id===chosenId);
+ curQ.won=Boolean(opt?.isCorrect);
+ if(curQ.won){
+  wm.score++;
+  sfx.aimHit('great');
+ }else{
+  sfx.ballMissBounce();
+ }
+ playWordVoice(curQ.target);
+ wm.transitioning=true;
+ renderEncounterDialog();
+
+ await wait(880);
+ if(!encState||encState.phase!=='warmup'||encState.warmup!==wm)return;
+
+ if(wm.index<wm.rounds.length-1){
+  wm.index++;
+  wm.transitioning=false;
+  renderEncounterDialog();
+  setTimeout(()=>{
+   if(encDialog?.open&&encState?.phase==='warmup'&&encState.warmup===wm){
+    playWordVoice(wm.rounds[wm.index].target);
+   }
+  },220);
+  return;
+ }
+
+ // All 3 warmup questions answered! Award Practice Balls based on score!
+ wm.transitioning=false;
+ if(wm.score===0){
+  showToast('再听一听！答对至少 1 道英语题即可充满友谊练习球哦 ✧');
+  startFreshWarmupRound();
+  return;
+ }
+
+ const addBalls=wm.score===3
+  ?{pokeball:0,greatball:2,ultraball:1}
+  :wm.score===2
+  ?{pokeball:1,greatball:2,ultraball:0}
+  :{pokeball:2,greatball:0,ultraball:0};
+
+ encState.practiceInv={
+  pokeball:(encState.practiceInv?.pokeball||0)+addBalls.pokeball,
+  greatball:(encState.practiceInv?.greatball||0)+addBalls.greatball,
+  ultraball:(encState.practiceInv?.ultraball||0)+addBalls.ultraball,
+  masterball:0
+ };
+ const rewardDesc=wm.score===3
+  ?'1 颗高级练习球 + 2 颗超级练习球'
+  :wm.score===2
+  ?'2 颗超级练习球 + 1 颗普通练习球'
+  :'2 颗普通练习球';
+ showToast(`🎉 英语闯关答对 ${wm.score}/3！获赠 ${rewardDesc}！`);
+ enterReadyPhase({isPracticeContinuation:true});
 }
 
 function closeEncounterDialog(){
@@ -223,16 +432,21 @@ function renderEncounterDialog(){
  const leg=legendaryFor(encState.stickerId);
  const realm=realmForKey(leg.realm);
  const weather=REALM_WEATHER[leg.realm]||REALM_WEATHER.misty_cove;
- const inv=f?.pokeball_inventory||{energy:0,pokeball:0,greatball:0,ultraball:0,masterball:0};
- const totalBalls=(inv.pokeball||0)+(inv.greatball||0)+(inv.ultraball||0)+(inv.masterball||0);
+ const isPractice=!!encState.isPractice;
+ const inv=activeInventory(f);
+ const totalBalls=countBalls(inv);
  const encRecord=(f?.legendary_encounters||[]).find(e=>e.sticker_id===leg.id)||{attempts:0,bonus_bp:0};
- const bonusBp=encState.lastResult?.next_bonus_bp??encRecord.bonus_bp??0;
+ const bonusBp=isPractice
+  ?(encState.practiceBonusBp||0)
+  :(encState.lastResult?.next_bonus_bp??encRecord.bonus_bp??0);
+
  const quiz=encState.quiz;
- const berryBonus=quiz.won?2:0;
+ const berryBonus=quiz?.won?2:0;
  const curBall=pokeballById(encState.selectedBall);
  const hasSelectedBall=(inv[curBall.id]||0)>0;
  const minChance=curBall.id==='masterball'?100:Math.min(100,leg.rates[curBall.id]+berryBonus+bonusBp);
  const maxSkillChance=curBall.id==='masterball'?100:Math.min(100,leg.rates[curBall.id]+berryBonus+2+bonusBp);
+ const ballPrefix=isPractice?'练习':'';
 
  // Interactive Foreground Ball Launcher on the Stage (during phase === 'ready')
  const stageLauncherHtml=(encState.phase==='ready'&&totalBalls>0&&hasSelectedBall)?`
@@ -245,22 +459,22 @@ function renderEncounterDialog(){
     <span class="enc-curve-orbit" aria-hidden="true"><i>✦</i><i>⋆</i><i>✦</i></span>
     <div class="enc-hand-ball-art">${pokeballSvg(curBall.id)}</div>
    </div>
-   <span class="enc-hand-hint" id="encHandHint">👆 按住球<strong>画圈蓄力弧线球</strong> · 向上划出命中光圈！</span>
+   <span class="enc-hand-hint" id="encHandHint">👆 按住${ballPrefix}球<strong>画圈蓄力弧线球</strong> · 向上划出命中光圈！</span>
   </div>`:'';
 
- // Stage Center Overlay for Shaking / Caught / Escaped
+ // Stage Center Overlay for Warmup / Caught / Escaped
  let stageSpecialHtml='';
  if(encState.phase==='caught'){
   const dexNo=String(leg.form.dex).padStart(3,'0');
   stageSpecialHtml=`<div class="enc-dex-celebration">
    <div class="enc-confetti-burst" aria-hidden="true">${createStardustMarkup(30,'#fde047')}</div>
    <article class="enc-dex-card tone-${leg.form.tone}">
-    <div class="enc-dex-ribbon"><span>✦ POKÉDEX NEW PARTNER · NO.${dexNo}</span><span>${pokeballSvg(curBall.id)}</span></div>
+    <div class="enc-dex-ribbon"><span>✦ ${isPractice?'FRIENDLY REPLAY':'POKÉDEX NEW PARTNER'} · NO.${dexNo}</span><span>${pokeballSvg(curBall.id)}</span></div>
     <div class="enc-dex-portrait">${pokemonArt(leg.form)}</div>
-    <h3>🎉 咔哒✦ ${esc(leg.form.name)} 收服成功！</h3>
+    <h3>🎉 咔哒✦ ${esc(leg.form.name)} ${isPractice?'重温收服大成功！':'收服成功！'}</h3>
     <div class="enc-dex-tags">
-     <span>📍 ${esc(realm.short)}分基地已解锁</span>
-     ${quiz.won?'<span>🍓 金莓果安抚 +2%</span>':''}
+     <span>${isPractice?'🎯 友谊切磋（未消耗真球）':`📍 ${esc(realm.short)}分基地已解锁`}</span>
+     ${quiz?.won?'<span>🍓 金莓果安抚 +2%</span>':''}
      ${encState.throwGrade?`<span>${esc(encState.throwGrade.badge)}</span>`:''}
      ${encState.throwCurve?'<span>🌀 旋转弧线球</span>':''}
      ${encState.cheerCount>0?`<span>👏 星光助威 ×${encState.cheerCount}</span>`:''}
@@ -273,47 +487,66 @@ function renderEncounterDialog(){
     <span>${esc(weather.glyphs[0])}</span>
    </div>
    <strong>掉落了「${esc(weather.drop)}」</strong>
-   <small>神兽体力已被削弱 · 下次捕获率永久累计 <b>+${encState.lastResult?.next_bonus_bp??bonusBp}%</b></small>
+   <small>${isPractice?'本局切磋体力已被削弱':'神兽体力已被削弱'} · 下球捕获率累计 <b>+${encState.lastResult?.next_bonus_bp??bonusBp}%</b></small>
   </div>`;
  }
 
  // Bottom Dock Controls
  let controlsHtml='';
- if(encState.phase==='ready'){
+ if(encState.phase==='warmup'){
+  const wm=encState.warmup;
+  const curQ=wm.rounds[wm.index];
+  const stepBadges=['① 听音选图','② 听音辨词','③ 拼读补全'].map((label,idx)=>{
+   const r=wm.rounds[idx];
+   const cls=idx===wm.index?'is-current':r.answered?(r.won?'is-won':'is-missed'):'';
+   return `<span class="eq-step-pill ${cls}">${label}${r.answered?(r.won?' ✓':' ·'):''}</span>`;
+  }).join('');
+
+  controlsHtml=`<div class="enc-warmup-panel">
+   <div class="enc-warmup-head">
+    <div>
+     <div class="eq-steps-bar">${stepBadges}</div>
+     <h3>🎧 英语闯关赢「友谊练习球」<small>（不扣背包真球 · 全对送高级练习球！）</small></h3>
+     <p class="eq-prompt-line"><strong lang="en">${esc(curQ.promptEn)}</strong><span>${esc(curQ.promptSub)}</span></p>
+    </div>
+    <button type="button" class="enc-audio-btn is-big-listen" data-enc-action="replay-warmup">🔊 Listen</button>
+   </div>
+   ${renderQuestionBodyHtml(curQ,'answer-warmup')}
+  </div>`;
+ }else if(encState.phase==='ready'){
   let berryBanner='';
-  if(!quiz.answered&&!quiz.skipped){
+  if(quiz&&!quiz.answered&&!quiz.skipped){
    berryBanner=`<div class="enc-quiz-box is-berry-card">
     <div class="enc-quiz-top">
      <div class="enc-berry-lead">
       <span class="enc-berry-icon">${goldenBerrySvg()}</span>
       <div>
-       <strong>第 1 步：听英语投喂「金色蔓莓果」</strong>
-       <small>答对立享：神兽安静减速更好瞄准 + 本球捕获率 <b>+2%</b>（再投出完美靶心还能 <b>+2%</b>，最高 <b>+4%</b>！）</small>
+       <strong>🍓 Golden Berry! <span lang="en">${esc(quiz.promptEn)}</span></strong>
+       <small>${esc(quiz.promptSub)} · 答对神兽减速 + 捕获率 <b>+2%</b>（再投靶心最高 <b>+4%</b>）</small>
       </div>
      </div>
      <div class="enc-quiz-tools">
-      <button type="button" class="enc-audio-btn" data-enc-action="replay-quiz">🔊 再听一次</button>
+      <button type="button" class="enc-audio-btn" data-enc-action="replay-quiz">🔊 Listen</button>
       <span class="enc-timer" data-enc-timer>${quiz.timeLeft}s</span>
      </div>
     </div>
-    <div class="enc-quiz-options">
-     ${quiz.options.map(opt=>`<button type="button" class="enc-quiz-opt" data-enc-action="answer-quiz" data-key="${esc(opt.key)}"><span class="enc-opt-berry">🍓</span><span>${esc(opt.zh)}</span></button>`).join('')}
-    </div>
+    ${renderQuestionBodyHtml(quiz,'answer-quiz')}
    </div>`;
-  }else if(quiz.won){
-   berryBanner=`<div class="enc-quiz-result is-won">🍓 金色蔓莓果投喂成功（<b lang="en">${esc(quiz.target.word)}</b> = ${esc(quiz.target.zh)}）！神兽已安静减速，捕获率 <strong>+2%</strong> · 盯准光圈缩到中心再拿 <strong>+2%</strong>！</div>`;
-  }else{
-   berryBanner=`<div class="enc-quiz-result">💡 刚才读的是 <b lang="en">${esc(quiz.target.word)}</b>（${esc(quiz.target.zh)}）· 现在盯准神兽身上的缩圈准星，投出 <strong>Excellent (+2%)</strong> 吧！</div>`;
+  }else if(quiz?.won){
+   berryBanner=`<div class="enc-quiz-result is-won">🍓 Golden Berry fed! <b lang="en">${esc(quiz.target.word)}</b> — 神兽已安静减速，捕获率 <strong>+2%</strong> · 盯准缩圈中心再拿 <strong>+2%</strong>！</div>`;
+  }else if(quiz){
+   berryBanner=`<div class="enc-quiz-result">💡 Word: <b lang="en">${esc(quiz.target.word)}</b> · 现在盯准神兽身上的缩圈准星，投出 <strong>Excellent (+2%)</strong> 吧！</div>`;
   }
 
-  const ballSelector=POKEBALLS.map(b=>{
+  const shownBalls=isPractice?POKEBALLS.filter(b=>b.id!=='masterball'):POKEBALLS;
+  const ballSelector=shownBalls.map(b=>{
    const qty=inv[b.id]||0;
    const bMin=b.id==='masterball'?100:Math.min(100,leg.rates[b.id]+berryBonus+bonusBp);
    const bMax=b.id==='masterball'?100:Math.min(100,leg.rates[b.id]+berryBonus+2+bonusBp);
    const active=encState.selectedBall===b.id;
    return `<button type="button" class="enc-ball-choice ${active?'is-active':''} ${qty<1?'is-empty':''}" data-enc-action="select-ball" data-ball="${b.id}" aria-pressed="${active}">
     <span class="enc-ball-icon">${pokeballSvg(b.id)}<em>×${qty}</em></span>
-    <strong>${esc(b.name)}</strong>
+    <strong>${ballPrefix}${esc(b.name)}</strong>
     <small>${b.id==='masterball'?'必中 100%':`成功率 ${bMin}%~${bMax}%`}</small>
    </button>`;
   }).join('');
@@ -321,16 +554,19 @@ function renderEncounterDialog(){
   controlsHtml=`
    ${berryBanner}
    <div class="enc-dock-row">
-    <div class="enc-ball-selector">${ballSelector}</div>
-    ${totalBalls===0?`<div class="enc-no-ball-bar">
+    <div class="enc-ball-selector ${isPractice?'is-three-cols':''}">${ballSelector}</div>
+    ${totalBalls===0?(isPractice?`<div class="enc-no-ball-bar">
+     <p>本轮练习球用完啦！再听 3 个英语单词就能立刻免费续充练习球！</p>
+     <button type="button" class="primary" data-enc-action="refill-practice">🎧 再闯 3 题领练习球 →</button>
+    </div>`:`<div class="enc-no-ball-bar">
      <p>背包里还没有精灵球哦！先用 3 个新词或 6 个旧词复习合成一颗吧。</p>
      <button type="button" class="primary" data-enc-action="go-workshop">⚡ 前往精灵球充能工坊 →</button>
-    </div>`:`<div class="enc-quick-fire-bar">
+    </div>`):`<div class="enc-quick-fire-bar">
      <div class="enc-quick-fire-copy">
-      <strong>${hasSelectedBall?`已装备：${esc(curBall.name)}（当前 ${minChance}% · 完美靶心可达 ${maxSkillChance}%）`:`背包暂无${esc(curBall.name)}，请点上方有库存的球`}</strong>
-      <small>${hasSelectedBall?'既可在画面里拖球画圈上划抛投，也可盯准光圈缩小时点右侧发射！':'点选有库存的精灵球即可装填上场'}</small>
+      <strong>${hasSelectedBall?`已装备：${ballPrefix}${esc(curBall.name)}（当前 ${minChance}% · 完美靶心可达 ${maxSkillChance}%）`:`暂无${ballPrefix}${esc(curBall.name)}，请点上方有库存的球`}</strong>
+      <small>${hasSelectedBall?'既可在画面里拖球画圈上划抛投，也可盯准光圈缩小时点右侧发射！':'点选有库存的球即可装填上场'}</small>
      </div>
-     <button type="button" class="primary enc-throw-btn" data-enc-action="throw" ${hasSelectedBall&&canWrite()?'':'disabled'}>🎯 锁定光圈发射 ↗</button>
+     <button type="button" class="primary enc-throw-btn" data-enc-action="throw" ${hasSelectedBall&&canAct()?'':'disabled'}>🎯 锁定光圈发射 ↗</button>
     </div>`}
    </div>`;
  }else if(encState.phase==='throwing'){
@@ -350,9 +586,10 @@ function renderEncounterDialog(){
   </div>`;
  }else if(encState.phase==='caught'){
   controlsHtml=`<div class="enc-outcome-box is-caught">
-   <p>✨ ${esc(leg.form.name)}已降临「${esc(realm.short)}」圣坛，你也可以把其他宝可梦派驻到这座新秘境岛啦！</p>
+   <p>${isPractice?`✨ 友谊切磋重温完成！没有消耗背包里的真实精灵球，随时可以再和${esc(leg.form.name)}玩一局！`:`✨ ${esc(leg.form.name)}已降临「${esc(realm.short)}」圣坛，你也可以把其他宝可梦派驻到这座新秘境岛啦！`}</p>
    <div class="enc-outcome-actions">
-    <button type="button" class="primary" data-enc-action="view-on-realm">🗺️ 去秘境圣坛看${esc(leg.form.name)} ✧</button>
+    ${isPractice?`<button type="button" class="primary" data-enc-action="replay-again">🔄 再听 3 词重温一局</button>`:''}
+    <button type="button" class="${isPractice?'secondary':'primary'}" data-enc-action="view-on-realm">🗺️ 去秘境圣坛看${esc(leg.form.name)} ✧</button>
    </div>
   </div>`;
  }else if(encState.phase==='escaped'){
@@ -360,33 +597,39 @@ function renderEncounterDialog(){
   const nearMiss=r.shakes>=2?`好险！！精灵球已经剧烈摇晃了 ${r.shakes} 下，差一点点就锁住了！`:`砰！${leg.form.name}爆开红光挣脱了精灵球，飞回云层深处！`;
   controlsHtml=`<div class="enc-outcome-box is-escaped">
    <h3>💨 ${esc(nearMiss)}</h3>
-   <p>🔥 刚才的战斗与助威没有白费——下次挑战它的捕获率已永久累计提升 <strong>+${r.next_bonus_bp}%</strong>！</p>
+   <p>🔥 ${isPractice?`本局切磋已削弱它的体力——接下来捕获率累计提升 <strong>+${r.next_bonus_bp}%</strong>！`:`刚才的战斗与助威没有白费——下次挑战它的捕获率已永久累计提升 <strong>+${r.next_bonus_bp}%</strong>！`}</p>
    <div class="enc-outcome-actions">
-    ${totalBalls>0?`<button type="button" class="primary" data-enc-action="retry-summon">🎺 背包还有 ${totalBalls} 颗球 · 乘胜追击！</button>`:''}
-    <button type="button" class="${totalBalls>0?'secondary':'primary'}" data-enc-action="go-workshop">⚡ 去工坊充能兑高级球</button>
+    ${isPractice
+     ?(totalBalls>0
+       ?`<button type="button" class="primary" data-enc-action="continue-practice">🎺 还剩 ${totalBalls} 颗练习球 · 继续抛球！</button>`
+       :`<button type="button" class="primary" data-enc-action="refill-practice">🎧 再听 3 个英语词续充练习球 →</button>`)
+     :`${totalBalls>0?`<button type="button" class="primary" data-enc-action="retry-summon">🎺 背包还有 ${totalBalls} 颗球 · 乘胜追击！</button>`:''}
+       <button type="button" class="${totalBalls>0?'secondary':'primary'}" data-enc-action="go-workshop">⚡ 去工坊充能兑高级球</button>`}
    </div>
   </div>`;
  }
 
  const hideWild=encState.phase==='escaped'||encState.phase==='caught';
- const moodBadge=quiz.won
-  ?'<span class="enc-mood-pill is-calm">🍓 安抚镇静中 · 易瞄准 (+2%)</span>'
-  :'<span class="enc-mood-pill is-alert">⚡ 高度警戒 · 移动闪避中</span>';
+ const moodBadge=encState.phase==='warmup'
+  ?'<span class="enc-mood-pill is-calm">🎵 等待你的英语充能挑战</span>'
+  :quiz?.won
+   ?'<span class="enc-mood-pill is-calm">🍓 安抚镇静中 · 易瞄准 (+2%)</span>'
+   :'<span class="enc-mood-pill is-alert">⚡ 高度警戒 · 移动闪避中</span>';
 
- encDialog.innerHTML=`<div class="enc-arena" data-phase="${encState.phase}" data-realm="${esc(leg.realm)}">
+ encDialog.innerHTML=`<div class="enc-arena" data-phase="${encState.phase}" data-realm="${esc(leg.realm)}" data-practice="${isPractice}">
   <div class="enc-stage" id="encStage" style="background-image:url('${esc(realm.img)}')">
    <div class="enc-stage-overlay"></div>
    <div class="enc-weather-layer" aria-hidden="true">${weatherParticlesHtml(leg.realm)}</div>
    <header class="enc-topbar">
     <div class="enc-title-badges">
      <span class="enc-realm-badge">${esc(realm.label)}</span>
-     <span class="enc-tier-badge">${esc(leg.tier)} · ${esc(leg.tierLabel)}</span>
-     ${bonusBp>0?`<span class="enc-pity-badge">🔥 体力已削弱 +${bonusBp}%</span>`:''}
+     <span class="enc-tier-badge">${isPractice?'🎯 友谊切磋重温（不扣真球）':`${esc(leg.tier)} · ${esc(leg.tierLabel)}`}</span>
+     ${bonusBp>0?`<span class="enc-pity-badge">🔥 削弱加成 +${bonusBp}%</span>`:''}
     </div>
     <button type="button" class="enc-close-btn" data-enc-action="close" ${encState.phase==='throwing'?'disabled':''} aria-label="离开秘境遭遇">✕</button>
    </header>
 
-   <div class="enc-wild-anchor ${encState.introFlash?'is-intro-silhouette':''} ${quiz.won?'is-berry-calmed':''}" id="encWildAnchor" ${hideWild?'style="opacity:0;pointer-events:none"':''}>
+   <div class="enc-wild-anchor ${encState.introFlash?'is-intro-silhouette':''} ${quiz?.won?'is-berry-calmed':''} ${encState.phase==='warmup'?'is-warmup-idle':''}" id="encWildAnchor" ${hideWild?'style="opacity:0;pointer-events:none"':''}>
     <div class="enc-wild-aura"></div>
     <div class="enc-wild-sprite" id="encWildSprite">${pokemonArt(leg.form)}</div>
     ${encState.phase==='ready'?`<div class="enc-aim-reticle" id="encAimReticle" aria-hidden="true">
@@ -396,8 +639,8 @@ function renderEncounterDialog(){
     </div>`:''}
     <div class="enc-berry-hearts" id="encBerryHearts" aria-hidden="true"><i>♥</i><i>♪</i><i>✦</i><i>♥</i></div>
     <div class="enc-wild-caption">
-     <span class="enc-wild-name">野生 ${esc(leg.form.name)}</span>
-     ${encState.phase==='ready'?moodBadge:''}
+     <span class="enc-wild-name">${isPractice?`伙伴 ${esc(leg.form.name)}`:`野生 ${esc(leg.form.name)}`}</span>
+     ${(encState.phase==='ready'||encState.phase==='warmup')?moodBadge:''}
     </div>
    </div>
 
@@ -454,10 +697,9 @@ function startInteractiveStageLoop(){
    encState.wildOffsetY=0;
   }
 
-  // Shrinking Target Ring (1.0 -> 0.24 cyclic)
   const ringPeriod=calmed?2.9:2.05;
   const phase=(elapsed%ringPeriod)/ringPeriod;
-  const scale=1.0-phase*0.76; // 1.0 down to 0.24
+  const scale=1.0-phase*0.76;
   encState.ringScale=scale;
 
   if(innerRing&&aimTag){
@@ -494,7 +736,6 @@ function bindInteractiveBallPhysics(){
  const updateTrajectory=(dx,dy)=>{
   if(!pathEl)return;
   if(dy>-10){pathEl.setAttribute('d','');return;}
-  // Project upward arc in 1000x562 viewBox coordinates
   const sx=500+(dx/Math.max(300,stageEl.clientWidth))*1000;
   const sy=475+(dy/Math.max(260,stageEl.clientHeight))*562;
   const curveBend=encState?.curveCharged?-135:0;
@@ -506,7 +747,7 @@ function bindInteractiveBallPhysics(){
  };
 
  const onDown=e=>{
-  if(!encState||encState.phase!=='ready'||!canWrite())return;
+  if(!encState||encState.phase!=='ready'||!canAct())return;
   activeId=e.pointerId;
   const rect=handBall.getBoundingClientRect();
   originX=rect.left+rect.width/2;
@@ -525,7 +766,6 @@ function bindInteractiveBallPhysics(){
   velY=0.6*(e.clientY-lastY)/dt+0.4*velY;
   lastX=e.clientX;lastY=e.clientY;lastT=now;
 
-  // Detect circular spin gesture for Curveball (forgiving for kids' small thumb circles!)
   trail.push([e.clientX,e.clientY]);
   if(trail.length>12)trail.shift();
   if(trail.length>=4){
@@ -568,7 +808,6 @@ function bindInteractiveBallPhysics(){
 
   const dx=e.clientX-originX;
   const dy=e.clientY-originY;
-  // Did the player flick/throw upward?
   if(dy<-26||velY<-0.32){
    const stageRect=stageEl.getBoundingClientRect();
    const projectedX=(stageRect.width/2)+dx*1.75+velX*135;
@@ -617,16 +856,18 @@ function playMissBounceAnimation(handBall,missDelta,hintEl){
  }
 }
 
-async function handleQuizAnswer(chosenKey){
- if(!encState||encState.phase!=='ready'||encState.quiz.answered)return;
+async function handleBerryQuizAnswer(chosenId){
+ if(!encState||encState.phase!=='ready'||!encState.quiz||encState.quiz.answered)return;
  stopQuizTimer();
  const quiz=encState.quiz;
  quiz.answered=true;
- const won=chosenKey===quiz.target.key;
+ quiz.chosenId=chosenId;
+ const opt=quiz.options.find(o=>o.id===chosenId);
+ const won=Boolean(opt?.isCorrect);
  quiz.won=won;
+ renderEncounterDialog();
 
  if(won){
-  // Visually toss the Golden Razz Berry right into the Wild Legendary!
   const berryEl=encDialog?.querySelector('#encFlyingBerry');
   const heartsEl=encDialog?.querySelector('#encBerryHearts');
   const wildEl=encDialog?.querySelector('#encWildAnchor');
@@ -647,11 +888,53 @@ async function handleQuizAnswer(chosenKey){
    }
   }
   playWordVoice(quiz.target);
+ }else{
+  sfx.ballMissBounce();
+  playWordVoice(quiz.target);
  }
- if(encState?.phase==='ready')renderEncounterDialog();
 }
 
-function triggerCheerTap(clientX,clientY){
+function simulatePracticeThrow(leg,ballId,totalAimBonus){
+ encState.practiceInv={
+  ...encState.practiceInv,
+  [ballId]:Math.max(0,(encState.practiceInv?.[ballId]||0)-1)
+ };
+ encState.practiceAttempts=(encState.practiceAttempts||0)+1;
+ const baseRate=leg.rates[ballId]??18;
+ const chance=ballId==='masterball'?100:Math.min(100,baseRate+totalAimBonus+(encState.practiceBonusBp||0));
+ const roll=Math.floor(Math.random()*100)+1;
+ if(roll<=chance){
+  encState.practiceBonusBp=0;
+  return {
+   caught:true,
+   shakes:3,
+   chance,
+   base_rate:baseRate,
+   aim_bonus:totalAimBonus,
+   attempts:encState.practiceAttempts,
+   next_bonus_bp:0,
+   sticker_id:leg.id,
+   map_zone:leg.realm
+  };
+ }
+ const shakes=roll<=chance+24?2:1;
+ const cap=leg.tier==='T1'?35:leg.tier==='T2'?32:27;
+ const nextBp=Math.min(cap,(encState.practiceBonusBp||0)+leg.pityStep);
+ encState.practiceBonusBp=nextBp;
+ return {
+  caught:false,
+  shakes,
+  chance,
+  base_rate:baseRate,
+  aim_bonus:totalAimBonus,
+  attempts:encState.practiceAttempts,
+  next_bonus_bp:nextBp,
+  sticker_id:leg.id,
+  map_zone:leg.realm
+ };
+}
+
+function triggerCheerTap(){
  if(!encState||encState.phase!=='throwing'||!encDialog?.open)return;
  encState.cheerCount=(encState.cheerCount||0)+1;
  sfx.cheerTap(encState.cheerCount);
@@ -672,7 +955,7 @@ function triggerCheerTap(clientX,clientY){
   const glyphs=['✦','♥','★','✧'];
   mote.className='enc-cheer-mote';
   mote.textContent=glyphs[encState.cheerCount%glyphs.length];
-  const angle=(Math.random()*Math.PI*2);
+  const angle=Math.random()*Math.PI*2;
   const dist=54+Math.random()*36;
   mote.style.setProperty('--cx',`${(Math.cos(angle)*dist).toFixed(0)}px`);
   mote.style.setProperty('--cy',`${(Math.sin(angle)*dist).toFixed(0)}px`);
@@ -681,17 +964,17 @@ function triggerCheerTap(clientX,clientY){
  }
 }
 
-async function executeThrow({fromSwipe=false}={}){
- if(!encState||encState.phase!=='ready'||!canWrite())return;
+async function executeThrow(){
+ if(!encState||encState.phase!=='ready'||!canAct())return;
  const f=snap();
- const inv=f?.pokeball_inventory||{};
+ const inv=activeInventory(f);
  const ballId=encState.selectedBall;
  if((inv[ballId]||0)<1){
-  showToast('这颗精灵球已经用完啦，请换一种精灵球或去工坊合成！');
+  showToast('这颗精灵球已经用完啦，请换一种球或继续充能！');
   return;
  }
 
- // Evaluate exact shrinking-ring grade & curveball state BEFORE stopping the stage loop!
+ const leg=legendaryFor(encState.stickerId);
  const hitOffsetX=encState.wildOffsetX||0;
  const hitOffsetY=encState.wildOffsetY||0;
  const isCurve=!!encState.curveCharged;
@@ -704,6 +987,7 @@ async function executeThrow({fromSwipe=false}={}){
 
  const stickerId=encState.stickerId;
  const quizWon=!!encState.quiz?.won;
+ const isPractice=!!encState.isPractice;
  encState.phase='throwing';
  encState.throwGrade=grade;
  encState.throwCurve=isCurve;
@@ -723,7 +1007,6 @@ async function executeThrow({fromSwipe=false}={}){
  capStage.hidden=false;
  sfx.ballThrow();
 
- // Act 3 -> 4A: True 3D perspective parabolic flight (with lateral curveball arc if spun!)
  const curveArcX=isCurve?-110:0;
  const flightAnim=stageBall.animate([
   {transform:'translate3d(0,185px,0) scale(1.06) rotate(0deg)'},
@@ -733,11 +1016,16 @@ async function executeThrow({fromSwipe=false}={}){
 
  let result;
  try{
-  const [rpcRes]=await Promise.all([
-   cloud.throwPokeball(stickerId,ballId,quizWon,totalAimBonus),
-   flightAnim.finished.catch(()=>wait(470))
-  ]);
-  result=rpcRes;
+  if(isPractice){
+   await flightAnim.finished.catch(()=>wait(470));
+   result=simulatePracticeThrow(leg,ballId,totalAimBonus);
+  }else{
+   const [rpcRes]=await Promise.all([
+    cloud.throwPokeball(stickerId,ballId,quizWon,totalAimBonus),
+    flightAnim.finished.catch(()=>wait(470))
+   ]);
+   result=rpcRes;
+  }
  }catch(err){
   encState.phase='ready';
   encState.curveCharged=false;
@@ -748,7 +1036,6 @@ async function executeThrow({fromSwipe=false}={}){
 
  if(!encState||!encDialog.open)return;
 
- // Arcade Hit Callout Badge (NICE! / GREAT! / EXCELLENT!! + CURVEBALL!)
  sfx.aimHit(grade.id);
  if(calloutEl){
   calloutEl.hidden=false;
@@ -758,17 +1045,15 @@ async function executeThrow({fromSwipe=false}={}){
   setTimeout(()=>{if(calloutEl)calloutEl.hidden=true;},860);
  }
 
- // Act 4B: Hinge pops open + Crimson Laser Tendrils crystallize and absorb Wild Legendary!
  flightAnim.cancel();
  stageBall.style.transform=`translate3d(${hitOffsetX.toFixed(0)}px,${(hitOffsetY-12).toFixed(0)}px,0) scale(.82)`;
  stageBall.classList.add('is-absorbing');
  tendrilsEl?.classList.add('is-active');
  wild?.classList.add('is-absorbed');
- if(statusEl)statusEl.textContent=`${grade.label} 红光激光网展开，把神兽收进精灵球里了！`;
+ if(statusEl)statusEl.textContent=`${grade.label} 红光激光网展开，把${leg.form.name}收进精灵球里了！`;
  await wait(620);
  if(!encState||!encDialog.open)return;
 
- // Act 4C: Snap shut & realistic double gravity bounce onto the center altar + camera zoom spotlight!
  stageBall.classList.remove('is-absorbing');
  tendrilsEl?.classList.remove('is-active');
  stageBall.style.transform='';
@@ -787,7 +1072,6 @@ async function executeThrow({fromSwipe=false}={}){
  if(statusEl)statusEl.textContent='👏 快连点精灵球或下方按钮，注入星光封锁力！';
  await wait(220);
 
- // Act 4D: 1..3 Dramatic Shakes with Seal Rune Lighting & Interactive Tap-to-Cheer!
  const shakes=Math.max(1,Math.min(3,Number(result.shakes||1)));
  for(let i=1;i<=shakes;i++){
   if(!encState||!encDialog.open)return;
@@ -806,7 +1090,6 @@ async function executeThrow({fromSwipe=false}={}){
  if(!encState||!encDialog.open)return;
  encState.lastResult=result;
 
- // Act 5: Finale!
  if(result.caught){
   stageBall.classList.remove('shake-left','shake-right');
   stageBall.classList.add('is-locked-caught');
@@ -848,9 +1131,8 @@ function ensureEncounterDialog(){
   else closeEncounterDialog();
  });
  encDialog.addEventListener('pointerdown',e=>{
-  // Tapping anywhere inside the stage during the 3 shakes triggers interactive starlight cheering!
   if(encState?.phase==='throwing'&&e.target.closest('#encStage')){
-   triggerCheerTap(e.clientX,e.clientY);
+   triggerCheerTap();
   }
  });
  encDialog.addEventListener('click',e=>{
@@ -858,17 +1140,28 @@ function ensureEncounterDialog(){
   if(!btn||btn.disabled||!encState)return;
   const act=btn.dataset.encAction;
   if(act==='close')closeEncounterDialog();
-  else if(act==='replay-quiz')playWordVoice(encState.quiz.target);
-  else if(act==='answer-quiz')handleQuizAnswer(btn.dataset.key);
-  else if(act==='select-ball'){
+  else if(act==='replay-warmup'){
+   const curQ=encState.warmup?.rounds?.[encState.warmup.index];
+   if(curQ)playWordVoice(curQ.target);
+  }else if(act==='answer-warmup'){
+   handleWarmupAnswer(btn.dataset.id);
+  }else if(act==='replay-quiz'){
+   if(encState.quiz)playWordVoice(encState.quiz.target);
+  }else if(act==='answer-quiz'){
+   handleBerryQuizAnswer(btn.dataset.id);
+  }else if(act==='select-ball'){
    encState.selectedBall=btn.dataset.ball;
    encState.curveCharged=false;
    renderEncounterDialog();
   }else if(act==='throw'){
-   executeThrow({fromSwipe:false});
+   executeThrow();
   }else if(act==='cheer'){
-   const rect=btn.getBoundingClientRect();
-   triggerCheerTap(rect.left+rect.width/2,rect.top);
+   triggerCheerTap();
+  }else if(act==='continue-practice'){
+   enterReadyPhase({isPracticeContinuation:true});
+  }else if(act==='refill-practice'||act==='replay-again'){
+   if(act==='replay-again')encState.practiceBonusBp=0;
+   startFreshWarmupRound();
   }else if(act==='retry-summon'){
    openLegendaryEncounter(encState.stickerId);
   }else if(act==='go-workshop'){
@@ -876,9 +1169,10 @@ function ensureEncounterDialog(){
    if(typeof onGotoWorkshopCallback==='function')onGotoWorkshopCallback();
   }else if(act==='view-on-realm'){
    const leg=legendaryFor(encState.stickerId);
-   const claimId=encState.lastResult?.claim_id;
+   const existingClaim=(snap()?.pokemon_claims||[]).find(c=>c.sticker_id===leg.id);
+   const claimId=encState.lastResult?.claim_id||existingClaim?.id;
    closeEncounterDialog();
-   window.dispatchEvent(new CustomEvent('powerup:goto-realm',{detail:{realm:leg.realm,claimId,stickerId:leg.id}}));
+   window.dispatchEvent(new CustomEvent('powerup:goto-realm',{detail:{realm:existingClaim?.map_zone||leg.realm,claimId,stickerId:leg.id}}));
   }
  });
 }
