@@ -44,11 +44,13 @@ export const evolutions=[
  form('sylveon','仙子伊布','ribbon',700,'bow',{badge:'妖精系进化'})
 ];
 
+export const QUIZ_AIM_BONUS=4;
+
 export const POKEBALLS=[
- {id:'pokeball',name:'精灵球',cost:4,newWords:2,reviewWords:4,top:'#e64545',accent:'#ffffff',band:'#262930'},
- {id:'greatball',name:'超级球',cost:10,newWords:5,reviewWords:10,top:'#2f74e0',accent:'#ea4545',band:'#262930'},
- {id:'ultraball',name:'高级球',cost:16,newWords:8,reviewWords:16,top:'#31353f',accent:'#f2c230',band:'#1c1e24'},
- {id:'masterball',name:'大师球',cost:28,newWords:14,reviewWords:28,top:'#7e38d2',accent:'#ea52a6',band:'#262134'}
+ {id:'pokeball',name:'精灵球',cost:6,newWords:3,reviewWords:6,top:'#e64545',accent:'#ffffff',band:'#262930'},
+ {id:'greatball',name:'超级球',cost:12,newWords:6,reviewWords:12,top:'#2f74e0',accent:'#ea4545',band:'#262930'},
+ {id:'ultraball',name:'高级球',cost:20,newWords:10,reviewWords:20,top:'#31353f',accent:'#f2c230',band:'#1c1e24'},
+ {id:'masterball',name:'大师球',cost:32,newWords:16,reviewWords:32,top:'#7e38d2',accent:'#ea52a6',band:'#262134'}
 ];
 export const pokeballById=id=>POKEBALLS.find(b=>b.id===id)||POKEBALLS[0];
 
@@ -143,13 +145,13 @@ export const SECRET_REALMS=[
 export const realmForKey=key=>SECRET_REALMS.find(r=>r.key===key)||null;
 
 export const legendaries=[
- {id:46,tier:'T1',tierLabel:'秘境奇遇兽',realm:'misty_cove',reqUlt:1,reqBirds:0,perch:[465,380],pityStep:8,rates:{pokeball:30,greatball:65,ultraball:90,masterball:100},clue:'沉睡在果林草甸深处的贪吃巨兽',form:form('snorlax','卡比兽','leaf',143,'leaves',{legendary:true})},
- {id:47,tier:'T1',tierLabel:'秘境奇遇兽',realm:'misty_cove',reqUlt:2,reqBirds:0,perch:[780,455],pityStep:8,rates:{pokeball:30,greatball:65,ultraball:90,masterball:100},clue:'穿梭在浮冰碧海间的温柔领航者',form:form('lapras','乘龙','ice',131,'wave',{legendary:true})},
- {id:48,tier:'T2',tierLabel:'关都三圣鸟',realm:'articuno_ice',reqUlt:3,reqBirds:0,perch:[500,335],pityStep:6,rates:{pokeball:18,greatball:45,ultraball:75,masterball:100},clue:'镇守双子冰晶岛、舞动极光的冰之圣鸟',form:form('articuno','急冻鸟','ice',144,'snow',{legendary:true})},
- {id:49,tier:'T2',tierLabel:'关都三圣鸟',realm:'zapdos_thunder',reqUlt:5,reqBirds:0,perch:[500,342],pityStep:6,rates:{pokeball:18,greatball:45,ultraball:75,masterball:100},clue:'君临浮空云顶殿、号令雷霆的电之圣鸟',form:form('zapdos','闪电鸟','sun',145,'bolt',{legendary:true})},
- {id:50,tier:'T2',tierLabel:'关都三圣鸟',realm:'moltres_lava',reqUlt:7,reqBirds:0,perch:[500,350],pityStep:6,rates:{pokeball:18,greatball:45,ultraball:75,masterball:100},clue:'栖息圣火熔岩峰、振翅唤醒春晖的火之圣鸟',form:form('moltres','火焰鸟','fire',146,'flame',{legendary:true})},
- {id:51,tier:'T3',tierLabel:'终极传说神兽',realm:'mewtwo_crystal',reqUlt:8,reqBirds:2,perch:[500,325],pityStep:5,rates:{pokeball:8,greatball:22,ultraball:45,masterball:100},clue:'潜居华蓝星核深渊的最强超能力传说',form:form('mewtwo','超梦','dawn',150,'moon',{legendary:true})},
- {id:52,tier:'T3',tierLabel:'幻之终极神兽',realm:'mew_eden',reqUlt:8,reqBirds:2,perch:[488,365],pityStep:5,rates:{pokeball:8,greatball:22,ultraball:45,masterball:100},clue:'在世界初始之树嬉戏的梦幻幻之宝可梦',form:form('mew','梦幻','ribbon',151,'bow',{legendary:true})}
+ {id:46,tier:'T1',tierLabel:'秘境奇遇兽',realm:'misty_cove',reqUlt:1,reqBirds:0,perch:[465,380],pityStep:5,rates:{pokeball:18,greatball:45,ultraball:78,masterball:100},clue:'沉睡在果林草甸深处的贪吃巨兽',form:form('snorlax','卡比兽','leaf',143,'leaves',{legendary:true})},
+ {id:47,tier:'T1',tierLabel:'秘境奇遇兽',realm:'misty_cove',reqUlt:2,reqBirds:0,perch:[780,455],pityStep:5,rates:{pokeball:18,greatball:45,ultraball:78,masterball:100},clue:'穿梭在浮冰碧海间的温柔领航者',form:form('lapras','乘龙','ice',131,'wave',{legendary:true})},
+ {id:48,tier:'T2',tierLabel:'关都三圣鸟',realm:'articuno_ice',reqUlt:3,reqBirds:0,perch:[500,335],pityStep:4,rates:{pokeball:10,greatball:30,ultraball:62,masterball:100},clue:'镇守双子冰晶岛、舞动极光的冰之圣鸟',form:form('articuno','急冻鸟','ice',144,'snow',{legendary:true})},
+ {id:49,tier:'T2',tierLabel:'关都三圣鸟',realm:'zapdos_thunder',reqUlt:5,reqBirds:0,perch:[500,342],pityStep:4,rates:{pokeball:10,greatball:30,ultraball:62,masterball:100},clue:'君临浮空云顶殿、号令雷霆的电之圣鸟',form:form('zapdos','闪电鸟','sun',145,'bolt',{legendary:true})},
+ {id:50,tier:'T2',tierLabel:'关都三圣鸟',realm:'moltres_lava',reqUlt:7,reqBirds:0,perch:[500,350],pityStep:4,rates:{pokeball:10,greatball:30,ultraball:62,masterball:100},clue:'栖息圣火熔岩峰、振翅唤醒春晖的火之圣鸟',form:form('moltres','火焰鸟','fire',146,'flame',{legendary:true})},
+ {id:51,tier:'T3',tierLabel:'终极传说神兽',realm:'mewtwo_crystal',reqUlt:8,reqBirds:2,perch:[500,325],pityStep:3,rates:{pokeball:4,greatball:15,ultraball:35,masterball:100},clue:'潜居华蓝星核深渊的最强超能力传说',form:form('mewtwo','超梦','dawn',150,'moon',{legendary:true})},
+ {id:52,tier:'T3',tierLabel:'幻之终极神兽',realm:'mew_eden',reqUlt:8,reqBirds:2,perch:[488,365],pityStep:3,rates:{pokeball:4,greatball:15,ultraball:35,masterball:100},clue:'在世界初始之树嬉戏的梦幻幻之宝可梦',form:form('mew','梦幻','ribbon',151,'bow',{legendary:true})}
 ];
 
 export const TOTAL_REGULAR_SLOTS=25;

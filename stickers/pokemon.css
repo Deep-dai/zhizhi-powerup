@@ -404,11 +404,13 @@
 .workshop-rule{font-size:11.5px;color:#4d6455;margin:0}
 .workshop-quick-btns{display:flex;gap:5px;flex-wrap:wrap}
 .workshop-quick-btns button{min-height:28px;padding:3px 9px;border-radius:999px;border:1px solid #c2d4c3;background:#fff;color:#395544;font-size:11px;font-weight:650}
-.workshop-rev-chip{position:relative;display:flex;align-items:stretch;border-radius:11px;border:1.5px solid #d3e0d2;background:#fffef9;overflow:hidden}
-.workshop-rev-chip.is-selected{background:#dff0e1;border-color:#4b745a}
-.workshop-rev-main{flex:1;min-width:0;min-height:64px;padding:7px 8px;background:none;text-align:left;display:grid;align-content:space-between;gap:2px}
-.workshop-rev-main b{font:700 14.5px/1.2 Georgia,var(--sans);color:#31523e;overflow-wrap:anywhere}
-.workshop-rev-audio{width:34px;min-height:0;background:#eef5ee;color:#3d614d;font-size:14px;border-left:1px solid #dce7db}
+.workshop-drawer-body .word-pool-grid{max-height:284px;grid-auto-rows:max-content;align-content:start}
+.workshop-drawer-body .word-pool-grid.is-review-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.workshop-rev-chip{position:relative;display:flex;align-items:stretch;min-height:68px;min-width:0;border-radius:11px;border:1.5px solid #d3e0d2;background:#fffef9}
+.workshop-rev-chip.is-selected{background:#dff0e1;border-color:#4b745a;box-shadow:0 2px 7px #2b4a3617}
+.workshop-rev-main{flex:1;min-width:0;min-height:65px;padding:7px 9px;border-radius:9.5px 0 0 9.5px;background:none;text-align:left;display:grid;align-content:space-between;gap:2px}
+.workshop-rev-main b{font:700 14.5px/1.22 Georgia,var(--sans);color:#31523e;overflow-wrap:anywhere}
+.workshop-rev-audio{flex:none;width:34px;min-height:0;border-radius:0 9.5px 9.5px 0;background:#eef5ee;color:#3d614d;font-size:14px;border-left:1px solid #dce7db}
 .workshop-rev-audio:hover{background:#dcebd9}
 .workshop-empty{margin:6px 0;padding:14px;border-radius:10px;background:#fffdf8;color:#5e7064;font-size:12px;text-align:center}
 .workshop-submit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed #cddbcb;font-size:12.5px;color:#334f3f}
@@ -527,6 +529,9 @@
 @media(max-width:760px){
  .legendary-workshop{padding:14px 12px}
  .workshop-balls-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workshop-drawer-body .word-pool-grid.is-review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:268px}
+ .workshop-rev-chip{min-height:64px}
+ .workshop-rev-main{min-height:61px;padding:6px 8px}
  .legendary-compass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .legendary-encounter-dialog{width:100vw;max-height:100dvh;margin:0;border-radius:0}
  .enc-quiz-options{grid-template-columns:repeat(2,minmax(0,1fr))}

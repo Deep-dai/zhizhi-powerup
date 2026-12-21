@@ -1,10 +1,10 @@
 import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
 import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
 import {
- POKEBALLS,pokeballById,pokeballSvg,SECRET_REALMS,realmForKey,legendaries,legendaryFor,
+ QUIZ_AIM_BONUS,POKEBALLS,pokeballById,pokeballSvg,SECRET_REALMS,realmForKey,legendaries,legendaryFor,
  countUltimatePartners,countCaughtTrioBirds,isLegendaryUnlocked,pokemonArt
-} from './pokemon-catalog.mjs?v=6';
-import {extractUnallocatedPool} from './word-pool.mjs?v=1';
+} from './pokemon-catalog.mjs?v=7';
+import {extractUnallocatedPool} from './word-pool.mjs?v=2';
 import {sfx} from './sticker-fx.mjs?v=3';
 
 const cloud=window.PowerUpCloud;
@@ -136,9 +136,9 @@ export function renderBallWorkshop(snapshot){
     <div class="workshop-toolbar">
      <span class="workshop-rule">待核销新词池共 <strong>${newPool.length}</strong> 词 · 每个新词充能 <strong>+2 点</strong>（核销后不再重复用于普通贴纸）</span>
      <div class="workshop-quick-btns">
-      <button type="button" data-leg-action="pick-new-n" data-n="2" ${newPool.length>=2?'':'disabled'}>选2词(红球)</button>
-      <button type="button" data-leg-action="pick-new-n" data-n="5" ${newPool.length>=5?'':'disabled'}>选5词(超级球)</button>
-      <button type="button" data-leg-action="pick-new-n" data-n="8" ${newPool.length>=8?'':'disabled'}>选8词(高级球)</button>
+      <button type="button" data-leg-action="pick-new-n" data-n="3" ${newPool.length>=3?'':'disabled'}>选3词(红球)</button>
+      <button type="button" data-leg-action="pick-new-n" data-n="6" ${newPool.length>=6?'':'disabled'}>选6词(超级球)</button>
+      <button type="button" data-leg-action="pick-new-n" data-n="10" ${newPool.length>=10?'':'disabled'}>选10词(高级球)</button>
       <button type="button" data-leg-action="clear-new" ${selectedNew.length?'':'disabled'}>清空</button>
      </div>
     </div>
@@ -170,13 +170,13 @@ export function renderBallWorkshop(snapshot){
       ${units.map(u=>`<button type="button" class="word-pool-unit-pill ${reviewUnitFilter===u?'is-active':''}" data-leg-action="rev-unit" data-unit="${esc(u)}">U${esc(u)} (${revPool.filter(x=>x.unit===u).length})</button>`).join('')}
      </div>
      <div class="workshop-quick-btns">
-      <button type="button" data-leg-action="random-rev" data-n="4" ${revPool.length>=1?'':'disabled'}>🎲 随机抽4词</button>
-      <button type="button" data-leg-action="random-rev" data-n="10" ${revPool.length>=5?'':'disabled'}>🎲 随机抽10词</button>
+      <button type="button" data-leg-action="random-rev" data-n="6" ${revPool.length>=1?'':'disabled'}>🎲 随机抽6词(红球)</button>
+      <button type="button" data-leg-action="random-rev" data-n="12" ${revPool.length>=6?'':'disabled'}>🎲 随机抽12词(超级球)</button>
       <button type="button" data-leg-action="clear-rev" ${selectedReview.length?'':'disabled'}>清空</button>
      </div>
     </div>
     <p class="workshop-rule">点 ♪ 可播放发音考孩子 · 每个复习通过的旧词 <strong>+1 点能量</strong>（同一词 7 天内不重复计分；近7天已充能 ${snapshot.review_cooldown_count||0} 词）</p>
-    ${visibleRev.length?`<div class="word-pool-grid">${visibleRev.map(w=>{
+    ${visibleRev.length?`<div class="word-pool-grid is-review-grid">${visibleRev.map(w=>{
      const sel=selectedReview.includes(w.key);
      return `<div class="workshop-rev-chip ${sel?'is-selected':''}">
       <button type="button" class="workshop-rev-main" data-leg-action="toggle-rev" data-key="${esc(w.key)}" aria-pressed="${sel}">
@@ -412,7 +412,7 @@ function renderEncounterDialog(){
  const encRecord=(f?.legendary_encounters||[]).find(e=>e.sticker_id===leg.id)||{attempts:0,bonus_bp:0};
  const bonusBp=encState.lastResult?.next_bonus_bp??encRecord.bonus_bp??0;
  const quiz=encState.quiz;
- const quizBonus=quiz.won?8:0;
+ const quizBonus=quiz.won?QUIZ_AIM_BONUS:0;
  const curBall=pokeballById(encState.selectedBall);
  const curChance=curBall.id==='masterball'?100:Math.min(100,leg.rates[curBall.id]+quizBonus+bonusBp);
 
@@ -421,7 +421,7 @@ function renderEncounterDialog(){
   if(!quiz.answered&&!quiz.skipped){
    quizBanner=`<div class="enc-quiz-box">
     <div class="enc-quiz-top">
-     <span>🎯 <strong>10秒听音精准瞄准</strong>（答对本球成功率 <strong>+8%</strong>！）</span>
+     <span>🎯 <strong>10秒听音精准瞄准</strong>（答对本球成功率 <strong>+${QUIZ_AIM_BONUS}%</strong>！）</span>
      <div>
       <button type="button" class="enc-audio-btn" data-enc-action="replay-quiz">🔊 再听一次</button>
       <span class="enc-timer" data-enc-timer>${quiz.timeLeft}s</span>
@@ -432,7 +432,7 @@ function renderEncounterDialog(){
     </div>
    </div>`;
   }else if(quiz.won){
-   quizBanner=`<div class="enc-quiz-result is-won">🎯 听音瞄准成功（<b lang="en">${esc(quiz.target.word)}</b> = ${esc(quiz.target.zh)}）！本球捕获率已额外 <strong>+8%</strong>！</div>`;
+   quizBanner=`<div class="enc-quiz-result is-won">🎯 听音瞄准成功（<b lang="en">${esc(quiz.target.word)}</b> = ${esc(quiz.target.zh)}）！本球捕获率已额外 <strong>+${QUIZ_AIM_BONUS}%</strong>！</div>`;
   }else{
    quizBanner=`<div class="enc-quiz-result">💡 正确答案：<b lang="en">${esc(quiz.target.word)}</b>（${esc(quiz.target.zh)}）· 现在直接选球抛出吧！</div>`;
   }
@@ -456,7 +456,7 @@ function renderEncounterDialog(){
    ${quizBanner}
    <div class="enc-ball-selector">${ballSelector}</div>
    ${totalBalls===0?`<div class="enc-no-ball-bar">
-    <p>背包里还没有精灵球哦！先用 2 个新词或 4 个旧词复习合成一颗吧。</p>
+    <p>背包里还没有精灵球哦！先用 3 个新词或 6 个旧词复习合成一颗吧。</p>
     <button type="button" class="primary" data-enc-action="go-workshop">⚡ 前往精灵球充能工坊 →</button>
    </div>`:`<div class="enc-throw-zone">
     <div class="enc-throw-pad" id="encThrowPad" data-has-ball="${hasSelectedBall}">
@@ -695,7 +695,7 @@ document.addEventListener('click',async event=>{
    selectedNew=selectedNew.includes(k)?selectedNew.filter(x=>x!==k):[...selectedNew,k];
    notifyWorkshopChange();
   }else if(act==='pick-new-n'){
-   const n=Number(btn.dataset.n||2);
+   const n=Number(btn.dataset.n||3);
    selectedNew=extractUnallocatedPool(f).slice(0,n).map(w=>w.key);
    notifyWorkshopChange();
   }else if(act==='clear-new'){
@@ -709,7 +709,7 @@ document.addEventListener('click',async event=>{
    selectedReview=selectedReview.includes(k)?selectedReview.filter(x=>x!==k):[...selectedReview,k];
    notifyWorkshopChange();
   }else if(act==='random-rev'){
-   const n=Number(btn.dataset.n||4);
+   const n=Number(btn.dataset.n||6);
    const pool=extractReviewablePool(f);
    const shuffled=[...pool].sort(()=>Math.random()-0.5);
    selectedReview=shuffled.slice(0,Math.min(n,shuffled.length)).map(w=>w.key);
