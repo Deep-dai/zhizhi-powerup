@@ -1,7 +1,7 @@
 import {renderPokemonMap,showPokemonMapMoment,defaultSpotOnZone} from './pokemon-map.mjs?v=15';
 import {eligibleStickers,stickerRewardState} from './sticker-rewards.mjs?v=3';
-import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
-import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
+import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=10';
+import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=5';
 import {
  starters,aceTrios,classicDuos,pikachu,pikachuBranches,eevee,evolutions,
  SECRET_REALMS,realmForKey,legendaryFor,isLegendarySlot,isRealmConquered,
@@ -9,8 +9,8 @@ import {
  formsForClaim,canUltimateTrain,stageOf,pokemonForm,pokemonArt
 } from './pokemon-catalog.mjs?v=7';
 import {playPeelAndStickCeremony} from './sticker-fx.mjs?v=4';
-import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=2';
-import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass,openLegendaryEncounter} from './pokemon-legendary.mjs?v=5';
+import {getPoolState,poolSignature,renderWordPoolSelector} from './word-pool.mjs?v=3';
+import {legendaryUiSignature,renderBallWorkshop,renderLegendaryCompass,openLegendaryEncounter} from './pokemon-legendary.mjs?v=6';
 
 const cloud=window.PowerUpCloud;
 const $=selector=>document.querySelector(selector);

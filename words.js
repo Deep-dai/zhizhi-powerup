@@ -1,7 +1,7 @@
-import {loadVocabularyVoice} from './vocabulary-voice.mjs?v=4';
-import {unitArt} from './units.mjs?v=6';
+import {loadVocabularyVoice} from './vocabulary-voice.mjs?v=5';
+import {unitArt} from './units.mjs?v=7';
 import {cloudMastered,masteryControl,cloudStatus,saveMastery,watchCloud} from './word-cloud.mjs?v=2';
-import {UNITS,VOCABULARY,CATEGORIES,SHEETS} from './words-data.mjs?v=9';
+import {UNITS,VOCABULARY,CATEGORIES,SHEETS} from './words-data.mjs?v=10';
 import {filterWords} from './word-mastery.mjs?v=1';
 
 const root=document.getElementById('drawer'),validKeys=new Set(VOCABULARY.map(w=>w.key)),byKey=new Map(VOCABULARY.map(w=>[w.key,w]));
@@ -41,6 +41,7 @@ function render(){
   artObserver?.disconnect();
   root.innerHTML=`<section class="drawer-intro"><div><p class="eyebrow">LISTEN · SAY · WRITE</p><h1>单词小抽屉</h1><p>先看图、听词，再用听写检查掌握情况。</p></div><div class="companion-pictures">${(current?[current]:UNITS).map(u=>unitArt(u)).join('')}</div></section>
   <section class="parent-marking" aria-label="家长听写标记"><div><h2>家长标记 · 听写掌握情况</h2><p>家长检查后确认掌握；听录音和做练习不会自动标记。每3个首次通过的词，可到贴纸册选择一位伙伴。</p><p class="storage-note">${cloudStatus()}${recordNotice?' '+safe(recordNotice):''}</p></div><div class="mastery-total"><strong>${unitDone}<small> / ${unitWords.length}</small></strong><span>${current?current.name:'全部单元'} 已掌握</span></div></section>
+  ${view.unit==='8'?'<p class="unit-scope-note">本单元共20个核心词条：房间与基础陈设8项、家居摆件与门厅9项、空间方位表达（in front of / behind / between）3项。</p>':''}
   ${view.unit==='7'?'<p class="unit-scope-note">本单元共19个核心词条：运动与爱好10项、球类拓展与动作9项；动作词卡片可同时点读动词原形与 -ing 进行时。</p>':''}
   ${view.unit==='5'?'<p class="unit-scope-note">18个核心词与4个形状补充词；box / toy box、teddy / teddy bear 分别共用一个词条。</p>':''}
   ${view.unit==='4'?'<p class="unit-scope-note">19个核心词与7个食谱补充词分开分类；burger / hamburger 共用一个词条。eggs 在 Unit 3 中复习。</p>':''}

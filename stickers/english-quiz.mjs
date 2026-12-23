@@ -3,7 +3,7 @@
 //   1. 'picture' : Listen to English audio -> Pick the matching course illustration (4 distinct pictures)
 //   2. 'word'    : Listen to English audio -> Pick the matching English sight word (4 English word cards)
 //   3. 'fill'    : Look at picture + Listen -> Tap the missing phonics letter(s) (e.g. b [__] k -> oo)
-import {VOCABULARY,SHEETS} from '../words-data.mjs?v=9';
+import {VOCABULARY,SHEETS} from '../words-data.mjs?v=10';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let clipSeq=0;

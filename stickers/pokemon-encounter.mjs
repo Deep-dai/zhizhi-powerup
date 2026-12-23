@@ -1,4 +1,4 @@
-import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
+import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=5';
 import {
  POKEBALLS,pokeballById,pokeballSvg,realmForKey,legendaryFor,
  isLegendaryUnlocked,pokemonArt
@@ -7,7 +7,7 @@ import {sfx,createStardustMarkup} from './sticker-fx.mjs?v=4';
 import {
  buildEnglishQuestion,buildThreeRoundWarmup,
  renderWordIllustration,renderBlankWordMarkup
-} from './english-quiz.mjs?v=1';
+} from './english-quiz.mjs?v=2';
 
 const cloud=window.PowerUpCloud;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,5 +1,5 @@
 import './cloud-ui.mjs?v=2';
-import {UNITS,unitArt} from './units.mjs?v=6';
+import {UNITS,unitArt} from './units.mjs?v=7';
 
 const base=new URL('.',import.meta.url),url=path=>new URL(path,base).href;
 // Sites serves these documents without an .html suffix. Keep the filenames

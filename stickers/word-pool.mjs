@@ -1,4 +1,4 @@
-import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
+import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=10';
 
 const byWord=new Map([...VOCABULARY,...RETIRED_VOCABULARY].map(w=>[w.key,w]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

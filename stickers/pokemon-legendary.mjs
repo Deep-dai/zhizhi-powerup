@@ -1,12 +1,12 @@
-import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=9';
-import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=4';
+import {VOCABULARY,RETIRED_VOCABULARY} from '../words-data.mjs?v=10';
+import {loadVocabularyVoice} from '../vocabulary-voice.mjs?v=5';
 import {
  POKEBALLS,pokeballById,pokeballSvg,realmForKey,legendaries,
  countUltimatePartners,countCaughtTrioBirds,isLegendaryUnlocked,pokemonArt
 } from './pokemon-catalog.mjs?v=7';
-import {extractUnallocatedPool} from './word-pool.mjs?v=2';
+import {extractUnallocatedPool} from './word-pool.mjs?v=3';
 import {sfx} from './sticker-fx.mjs?v=4';
-import {openLegendaryEncounter,setEncounterWorkshopNavigator} from './pokemon-encounter.mjs?v=2';
+import {openLegendaryEncounter,setEncounterWorkshopNavigator} from './pokemon-encounter.mjs?v=3';
 
 export {openLegendaryEncounter};
 

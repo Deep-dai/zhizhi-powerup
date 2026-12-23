@@ -1,0 +1,1892 @@
+[
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bath",
+    "file": "gemini-22f7cdf80389e19d.mp3",
+    "duration": 1.521,
+    "sha256": "1329a2ff1c025ac32739b979cb88748d9b08f7d59538a38f346e93090b1fc438",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bathtub",
+    "file": "gemini-540ea1a1221c073b.mp3",
+    "duration": 1.802,
+    "sha256": "32fe1958cc929c7025b16f6b103ed27f1928d0ae82c3c8b2ebce1ee1f474433c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a white bath in the bathroom.",
+    "file": "gemini-8a98122f16e6088b.mp3",
+    "duration": 4.721,
+    "sha256": "3bbc4fb2acd955df4181972ee1a32a0140e63e2713da7185230fbb1b7d13542e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bathroom",
+    "file": "gemini-c2ed525787ac314b.mp3",
+    "duration": 1.761,
+    "sha256": "6ae28fcd0c0453d3cab35d860fc258f884b0d59209be11dc3390162cd9f718c5",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "I wash my hands in the bathroom.",
+    "file": "gemini-fc27060ef6b44bc9.mp3",
+    "duration": 4.121,
+    "sha256": "c6cc374d07ee03fbfe7c68859a82e7101bfdedcc3ce3a495db910f539c929a36",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bed",
+    "file": "gemini-8ddaf295764823db.mp3",
+    "duration": 1.361,
+    "sha256": "10e85b50c654dfacf97a76f8cd09324e118f9940c5c30fb550a5af695b340d1d",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a soft bed in my bedroom.",
+    "file": "gemini-5855f2a13e0050c3.mp3",
+    "duration": 4.401,
+    "sha256": "9083193b8b014541c0bd8843e32a4135578440a46b160973c1c05362bf18ed0d",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bedroom",
+    "file": "gemini-8d60f9bae9ed275f.mp3",
+    "duration": 1.601,
+    "sha256": "61a3665c947d1d83f6d6168c301c04d2d6eac1716315e477526926fe5db146b4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "I sleep in my bedroom.",
+    "file": "gemini-b6f2434ab3ce8ed5.mp3",
+    "duration": 4.041,
+    "sha256": "a1d88df09f98bb2658a0a7a9a287bc721864004e7b10aabe69380f07449324a7",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "dining room",
+    "file": "gemini-f47d8fd81d9d491d.mp3",
+    "duration": 1.881,
+    "sha256": "e90bcd84753af22bbe062aea1f114777cdf5ccd690081c54013853bc59913a3a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We eat dinner in the dining room.",
+    "file": "gemini-af06031924471b54.mp3",
+    "duration": 4.401,
+    "sha256": "9646fe72997f7c03f259e952dc69055b6cc873d89880fdaa417a320348719e43",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "kitchen",
+    "file": "gemini-962a717430152eb2.mp3",
+    "duration": 1.442,
+    "sha256": "3411a7c25c5fe4ac4c4d1500edaf46d9cc004ba521a3fd22e25f7b272cb4add2",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Mum's cooking in the kitchen.",
+    "file": "gemini-4e85dbcddb227a92.mp3",
+    "duration": 3.801,
+    "sha256": "1f0482587197c85b0fa0723faeb0e00e9fa6af7ad081f45466bc6c435bcfdd16",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "living room",
+    "file": "gemini-e7c90a9f059f33e3.mp3",
+    "duration": 1.881,
+    "sha256": "41cb4e0c84b76d6fb3e4f715f15d60f48c27d7df94851460bae01f8854c0ea77",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We're playing in the living room.",
+    "file": "gemini-502adf3a1613903a.mp3",
+    "duration": 3.602,
+    "sha256": "b7216648506c2906920505bf293833fe4dc16ea91fbf3f65969c0a55c9e61cea",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "mirror",
+    "file": "gemini-474f3f7db6af6875.mp3",
+    "duration": 1.442,
+    "sha256": "d54e6d065a3f02d8423d56c2c1b2fd175b80ccc6fc4de393efd301e1f10ca059",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a mirror on the wall.",
+    "file": "gemini-00e5b1d30f6c7d05.mp3",
+    "duration": 3.921,
+    "sha256": "879ef2bedbcbd729e14b56b04fca9ece21622baf47024c1f967a5009d1f94605",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "armchair",
+    "file": "gemini-2dfb77c01b1b8839.mp3",
+    "duration": 1.841,
+    "sha256": "3115338460695de97f22b0b367c43155056fa4372b2da61efcf6440046c3750f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a yellow armchair in the living room.",
+    "file": "gemini-33f303c6aa882fd6.mp3",
+    "duration": 5.001,
+    "sha256": "79d338137dbe8a745fe22289f32afd02a299972fbe76fb623e3490794d5fa0bd",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "clock",
+    "file": "gemini-774339ba971014eb.mp3",
+    "duration": 1.361,
+    "sha256": "6fd4424e3a39f98cfcccdb3dfab2939d7da56c6061f5e0a3621e12138c3fa851",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look at the clock on the wall.",
+    "file": "gemini-7dc559fb147aa20a.mp3",
+    "duration": 4.161,
+    "sha256": "9c9da8eb052959abf0e90cab5efdda45977a6eaf014b49fc2fb59ef9bf23112c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "floor",
+    "file": "gemini-d8f88b459872f5bb.mp3",
+    "duration": 1.442,
+    "sha256": "ef28e92c23a0cfcfa5d7f1b98c5c90c479b39f5ca70438939e24132bb04c6b1a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a rug on the floor.",
+    "file": "gemini-e76b328333effc8a.mp3",
+    "duration": 3.401,
+    "sha256": "bef08961282d7a988fb6777b391a74c7e90416f51994f816050c385a77974992",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "hall",
+    "file": "gemini-76e9e0d952511d4d.mp3",
+    "duration": 1.401,
+    "sha256": "975d431b742822359d8d51becded781e29fe86b4c868be7d57ba9b8214687842",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "hallway",
+    "file": "gemini-c361951aa4e3c079.mp3",
+    "duration": 2.001,
+    "sha256": "9aec336b890165f223192544fff1a3870aa8b4d456493e15837cd2c3fa172d4b",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Put your coat in the hall.",
+    "file": "gemini-60266f15876daf45.mp3",
+    "duration": 3.521,
+    "sha256": "597a8914e91be6fb5213186507457de74bda5e7503ae678f692a9dcceb2a0310",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "lamp",
+    "file": "gemini-7e557c5209d9c1ec.mp3",
+    "duration": 1.841,
+    "sha256": "e1ca1135ea5b47106dda54d4f47de0986bdd8685a8ff571f431e2558e617a3ed",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a warm lamp next to the bed.",
+    "file": "gemini-49b3d39f19e8a47b.mp3",
+    "duration": 3.641,
+    "sha256": "4d509cb3fd8c2809670316590fde1567102cdb773f8a974d5964ce4612a9fe68",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "painting",
+    "file": "gemini-b955cc890c12a756.mp3",
+    "duration": 1.922,
+    "sha256": "3000be59fa190046d1746153593c16ff0ace4c961989647313237be835e50006",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a nice painting on the wall.",
+    "file": "gemini-edab6ce02d13fe8a.mp3",
+    "duration": 4.601,
+    "sha256": "3d6721ba891918c17643295c1e8fdb1e7b3a6ec56796d1f60f21e4c24db8d30e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "phone",
+    "file": "gemini-e80b43368487a3dc.mp3",
+    "duration": 1.721,
+    "sha256": "b7f560170043e0548ba1d1291f9ddc009fc961f52afa9d42dc97f4666921d125",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "telephone",
+    "file": "gemini-a3b8b1a88c14fd3b.mp3",
+    "duration": 2.001,
+    "sha256": "5279d9c62e8a7327b6b27c6542ca82b28769b23db544e202f31b9e79d2bcbb5d",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The phone is on the small table.",
+    "file": "gemini-88c1f9ec0d327218.mp3",
+    "duration": 4.281,
+    "sha256": "4f383fcb291a36e52d01d0908384f4f2e0344e6951b8389e111083049d8ec0c0",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "rug",
+    "file": "gemini-90685cf5bbd3a6da.mp3",
+    "duration": 1.322,
+    "sha256": "fea1191bea767299b801b398c305f969601d397559c41375b6f338383406d9ca",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a soft rug in front of the armchair.",
+    "file": "gemini-151d998b12e5eab2.mp3",
+    "duration": 5.642,
+    "sha256": "78ac0933c54f1a0ff6a970fb5170965a0b10471d72d4d12647f7f550f5a69a8f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "sofa",
+    "file": "gemini-91c6ee22896a4052.mp3",
+    "duration": 1.682,
+    "sha256": "fae518e70dd843349fff6a60cabace04ef3a0843d2cea130ddf02677eaca9507",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "couch",
+    "file": "gemini-b9d386abb86c77dd.mp3",
+    "duration": 1.601,
+    "sha256": "1fa8f7f60d021cad9b2e80eb21a9213529dca7530afb5d1262feb2741491a502",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We can sit on the blue sofa.",
+    "file": "gemini-f04d21012469af38.mp3",
+    "duration": 2.921,
+    "sha256": "f4be75eb51dd7057b409779157bf8bd3d7faaa4fa92d071138681d8d0de30e4c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "in front of",
+    "file": "gemini-cf3f68c548f77de8.mp3",
+    "duration": 2.282,
+    "sha256": "e13c96a65dcb7c1eeaf56c61b023cfeef06644448ba67eb786e0f0a31e753c74",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a rug in front of the armchair.",
+    "file": "gemini-1ce9c8ddddc85c1a.mp3",
+    "duration": 4.521,
+    "sha256": "e044ddc3b1c3d9154f1add58c138a13b04b4fe2502ca36d29c9978326265790b",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "behind",
+    "file": "gemini-035bbb38c440a547.mp3",
+    "duration": 2.121,
+    "sha256": "95225e7910532478feb0cd1299983fce9b448373f8400871dbf3a73d274ea2a2",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The bunny is behind the armchair.",
+    "file": "gemini-69b4379e5698739e.mp3",
+    "duration": 4.641,
+    "sha256": "b28e8d661b541da9ec784150b616f279a75765f50406a93faf27a18da3a7f64d",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "between",
+    "file": "gemini-7d04544e0dc5e6fc.mp3",
+    "duration": 1.961,
+    "sha256": "422b7fdd780e8b14d51736c3ae650a07f4f57039cf13219ba5cf608469d53c6f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The lamp is between the bed and the window.",
+    "file": "gemini-6349e9eebaf0c8e3.mp3",
+    "duration": 4.281,
+    "sha256": "9680f7da70114ae1a3fc2a7b64dc31df2e0fb6da583642b9e8af16e5c94af84a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The pink bunny is in front of the armchair.",
+    "file": "gemini-1b16ab1d074cea9f.mp3",
+    "duration": 4.601,
+    "sha256": "510600c64986f44d42f1b9acf08d21cf883ac63eab390bb74b9edce93f671cf9",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The pink bunny is behind the armchair.",
+    "file": "gemini-283a31ff4743fde0.mp3",
+    "duration": 3.962,
+    "sha256": "1a931e6e463a8ff739bb84788aa283967a7b25fca4049092df852641b313c175",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The pink bunny is between the armchair and the lamp.",
+    "file": "gemini-a468f6a26a2b6e56.mp3",
+    "duration": 5.441,
+    "sha256": "9a8e3274b10b6832f52011927aa47b91490159c5a190feafe7c6f77f8d4e69df",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "on",
+    "file": "gemini-4ceeb0e78669e05b.mp3",
+    "duration": 1.241,
+    "sha256": "dad4c3a8d10a1c94b46d3eceeb166b62a6b36347a4ca351e46ec99ceee6410a6",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a soft rug on the floor.",
+    "file": "gemini-4686196b89483c8e.mp3",
+    "duration": 2.882,
+    "sha256": "1f76162fd507dde4b2bd7b7fc0ef673edd9650d7d20e1cc460ca046c6ba2d86e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "under",
+    "file": "gemini-d8fa7acca0f0244a.mp3",
+    "duration": 1.841,
+    "sha256": "5b3b353a761e3021cd32e56b496ed3db3d320fd0f58fdb95a3ad3c1a288c0eff",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The phone is under the painting.",
+    "file": "gemini-3666aa49dfa2df0b.mp3",
+    "duration": 4.521,
+    "sha256": "0ef007b2bc7f6ae8a0263fc07d3487f07c0c91f380ac98f4c8b3d06c6d77580a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "next to",
+    "file": "gemini-2937c5632be944c7.mp3",
+    "duration": 2.121,
+    "sha256": "c018c7b8df023996b65024ba648a9569eae82379b87be9ad97b5c7bd92008f16",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "in",
+    "file": "gemini-fd7036d1a2c00742.mp3",
+    "duration": 1.881,
+    "sha256": "1a113b1d1aab2b76d048f1da1cc50ce4d765e0fdc3dcb3ff72766a7fde2a5edd",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Put the rug in front of the armchair.",
+    "file": "gemini-2654b14fb11258d2.mp3",
+    "duration": 4.361,
+    "sha256": "6208f8f6f5ecc02c85bfd2d8ac5b810596ba3dcfc6f7343480ac07adec44ea0a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Put the lamp between the bed and the armchair.",
+    "file": "gemini-b32ef8b25e475c39.mp3",
+    "duration": 5.762,
+    "sha256": "80f8530bdacd458ea6dc7c0b2a84480303c4fcfcb64231b115a2412831d97898",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Put the pink bunny behind the armchair.",
+    "file": "gemini-ca014f969eec67c1.mp3",
+    "duration": 4.001,
+    "sha256": "5e412a438e3a2a39f421ee18318d438be5cca5b1eceb4dde7e4a99e2de4568f9",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look! The pink bunny is behind the armchair.",
+    "file": "gemini-a89298da2fde9609.mp3",
+    "duration": 5.601,
+    "sha256": "f5d3cfd626c9e3619f3c7ac9e1265a7487b9ed85c205b8022ea441f3fa0c8b9b",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Find the rug in front of the armchair. Colour it blue.",
+    "file": "gemini-739ed822f4ccf172.mp3",
+    "duration": 5.162,
+    "sha256": "b62ceb3fa7fe8b60c676e970d8c4a38bfc29ac550ce67fb3a4c9691a22c69864",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look at the clock between the painting and the window. Colour it yellow.",
+    "file": "gemini-ce3eca97a2b518b4.mp3",
+    "duration": 8.882,
+    "sha256": "7922cd78918135fcdbc7f4ee2aeeeafc060083846c4bec930dbdc53600de4191",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can you see the lamp behind the armchair? Colour it pink.",
+    "file": "gemini-76e6548003e1a18d.mp3",
+    "duration": 5.441,
+    "sha256": "ad93d09510501dccda6402d426a6a370bc4ffb2ba9107b0da09d86ab9dabac60",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Find the rug between the bed and the armchair. Colour it green.",
+    "file": "gemini-f8ac45532219f901.mp3",
+    "duration": 8.882,
+    "sha256": "b0622331b57ebf103f805be585714a085a0b9c890e6d6ad5dd17a629b3fb7098",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Find the clock in front of the sofa. Colour it orange.",
+    "file": "gemini-33a50e602eb31036.mp3",
+    "duration": 5.162,
+    "sha256": "2f6dd1f250f82dcd6f5fefa5457b6bdbbbad881dee4e68c9ec28a4ff1c0c7ba4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "blue",
+    "file": "gemini-5e0144e16b3ae04d.mp3",
+    "duration": 1.682,
+    "sha256": "6e0d3de3298df69b8db469072e854d99ae6be798045c14bcc931160978c568b4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "yellow",
+    "file": "gemini-c89be8eb66500b90.mp3",
+    "duration": 1.881,
+    "sha256": "563f61ea5a2b06f0d821105ac9f2f5c489b9d0620465e7f42631cfd08f74f765",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "pink",
+    "file": "gemini-08b2c846726d420e.mp3",
+    "duration": 1.322,
+    "sha256": "1b57a37e1c3285201814896680376c257d4e92ce361d67b2d015be70639cc0c2",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "green",
+    "file": "gemini-d89a0818ed8dfe47.mp3",
+    "duration": 1.682,
+    "sha256": "02ab41dd77fa56a4cf2f1d592a77031048ec5c0b9ccb17b1e89c5097ffb4d431",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "orange",
+    "file": "gemini-48de676c43b3f81c.mp3",
+    "duration": 1.641,
+    "sha256": "a9e079bc51333c5799205c20fd3e64acc4b3d09ac4745ec50013219e0a1ca23c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "red",
+    "file": "gemini-589bdb3a769e403b.mp3",
+    "duration": 1.322,
+    "sha256": "0bd7e10a21806613d9eb050191f0a04772bdd49661040efc84948df9d9db6156",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "She can sing.",
+    "file": "gemini-34aeb7e64567d706.mp3",
+    "duration": 2.241,
+    "sha256": "036d6b4cbc6deac897b4ddfeaa3f561eaf2d7c5b4deea38dd58a1e21e0d12708",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "She can't ride a horse.",
+    "file": "gemini-5e145f5607bedaa4.mp3",
+    "duration": 3.441,
+    "sha256": "deba6a9b91eaacea9f930e203f39dc04eb66c0a3c2720a40be6650bf7cad23d8",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can she sing?",
+    "file": "gemini-f971793e808a8345.mp3",
+    "duration": 2.481,
+    "sha256": "eef11e360ccc2eda73714e505f42d93024932d7a6edcf24242846cabad8877b6",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Yes, she can.",
+    "file": "gemini-bab2648412124f8d.mp3",
+    "duration": 2.921,
+    "sha256": "f63670541e558f3654e7b558346cb14d12925b9ba3cb906f04198cb8de6f6f47",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "He can ride a horse.",
+    "file": "gemini-e6682050ce2e60e4.mp3",
+    "duration": 3.801,
+    "sha256": "6de9ed9375879eb5b569f575ed7ffd1166374059b6b1f8586ce76e76fa8c1a49",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "He can't sing.",
+    "file": "gemini-b79da35fb43f4275.mp3",
+    "duration": 2.042,
+    "sha256": "20e54617eeb033ed0fcc3a8bbf153764caed43382e1b324884479471ae84bd2a",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can he sing?",
+    "file": "gemini-b31298a38dd3de0f.mp3",
+    "duration": 2.441,
+    "sha256": "95a92d1fce69b8ed4490fd55425485c80f27d2b424becced32a69102bcd6bc78",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "No, he can't.",
+    "file": "gemini-48257132a51aebbc.mp3",
+    "duration": 2.601,
+    "sha256": "24b004915e961cab7b15b4c430bc7d3a9458edb0a0ca83263974bde5f16d6cd4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "I can swim.",
+    "file": "gemini-86db13ad883ab8c2.mp3",
+    "duration": 2.441,
+    "sha256": "5ca56d3d3bc784d021ddb881e566b41038ee6243df957c1da4f9b00d3293ca08",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "I can't play the piano.",
+    "file": "gemini-77c77e50f0c19da0.mp3",
+    "duration": 2.721,
+    "sha256": "de64353e1070bb136902e01cd975874135a4f89dd570453c0effc0541a8610b4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can you swim?",
+    "file": "gemini-35505b122b654d29.mp3",
+    "duration": 2.402,
+    "sha256": "6bb17e44ee4a19a1ee78b610073aad65bb6d3ef147f9687286c4c7a9c92373c6",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Yes, I can.",
+    "file": "gemini-ce510bb9e12ee39b.mp3",
+    "duration": 2.201,
+    "sha256": "173a5fb4479f2e0cbfe8b2bf05abb1bfad06592214eaab71baaddece16a73194",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "She can play the piano.",
+    "file": "gemini-7034acf62b13f6b1.mp3",
+    "duration": 3.362,
+    "sha256": "41390c1af59155d7f4925983d171e975be827f591e38f7612b933727f6766557",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look! Leo can ride a horse.",
+    "file": "gemini-eda0189e41596191.mp3",
+    "duration": 3.722,
+    "sha256": "1a67099111174a5efd554ab58ca6d99631bd615070568738ef54b5f64aafbbc4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can Mia swim?",
+    "file": "gemini-30a72c765d9f5bb9.mp3",
+    "duration": 2.121,
+    "sha256": "7ff3f4a98a25f399c342442006214e6007cfd92d53122040e91560be8e342d45",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "No, she can't.",
+    "file": "gemini-06dc5209f65c94fd.mp3",
+    "duration": 2.841,
+    "sha256": "6a4b6d8cbc9581db751545d57e489e48f89646e4d8d210b3c347dd8100312afc",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can Leo make a cake?",
+    "file": "gemini-df109f43ad4bfc45.mp3",
+    "duration": 3.161,
+    "sha256": "65a81aa61cc234cda5b98167ba3390ae11aa65750bc8390abd7ed32ce724819c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Yes, he can.",
+    "file": "gemini-e5e31811d2835eac.mp3",
+    "duration": 2.441,
+    "sha256": "5b47f842f4b82c2eaa90cf8370ca98b5f414325e74a9cbf7dd1d83343e5725d4",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Can you ride a horse?",
+    "file": "gemini-77eca2b80cfa23c6.mp3",
+    "duration": 2.841,
+    "sha256": "9ba41347cd6a50e914d34444f5fb0373ef99c57135790aeda7596ac3283ffe4f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "No, I can't.",
+    "file": "gemini-cd5f79df163d5037.mp3",
+    "duration": 3.041,
+    "sha256": "6051683f3ee94e0df314cb710977b5e5889f7490bd5545e37953b7a5f6d55b2b",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look at this houseboat. It's a home on the water!",
+    "file": "gemini-7cd450c9c53bde87.mp3",
+    "duration": 4.802,
+    "sha256": "a56cb912aed18935f4b3a22bdeb46b2066ae16325d712f75bcd9bfeda4d0d769",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "This home is a boat on the water.",
+    "file": "gemini-d5cbbf3e68809303.mp3",
+    "duration": 4.802,
+    "sha256": "1ab1f9160b3b1d1221cc94cde6687488a2c82c2ce479b62df04240b252467dae",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look at this flat. It's in a tall building with many windows.",
+    "file": "gemini-d29e2a8ca3c44aaf.mp3",
+    "duration": 7.922,
+    "sha256": "db36c1045feb69f3bc816fe3b7a35f7db975bcc33ae53bbd6a6b807b4e72ac62",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "This home is in a tall building with many windows.",
+    "file": "gemini-442ed93dfc128eeb.mp3",
+    "duration": 4.841,
+    "sha256": "322b3db937c2453be48879fad5707a7b67c78d403b047a6d0235b6163694fd82",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look at this house. It's got a nice garden with flowers.",
+    "file": "gemini-c48c7e753aff13a6.mp3",
+    "duration": 6.722,
+    "sha256": "d000816a4fa316985821176c1fe8f2c6748cb51350e4115d9d8f2884d4fb4f63",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "This home has got a nice garden with flowers in front of it.",
+    "file": "gemini-19aa5b3574aa192d.mp3",
+    "duration": 4.881,
+    "sha256": "f00b0a19b7f48132746038dd267e77b74622d4274f13a6e25206f1b9552862c7",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "swim",
+    "file": "gemini-30bd018a4a7a05b7.mp3",
+    "duration": 1.881,
+    "sha256": "091897d7c0eba5ebea456f415da8b1fb7d6a85350bf41cd19468bd844296980c",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "big",
+    "file": "gemini-8abb9c9b6553259f.mp3",
+    "duration": 1.241,
+    "sha256": "a0c1f0e98e1532a4e08e886c5a0ce4fc0a7eff569c7b9b6a4c8bac9bb803acdc",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "bike",
+    "file": "gemini-05fbb25d7a49d408.mp3",
+    "duration": 1.601,
+    "sha256": "460b900e5c0fe7c7f872cbd748c7dc49b4cd8fb897ef3730625ba77082a0a4ec",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "kite",
+    "file": "gemini-965905b555db8345.mp3",
+    "duration": 1.401,
+    "sha256": "8f0ad6c05d429edab98b8f06bbc5516c542ebb4de76c12281bef6aaa858c9416",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Welcome to my house! Come and play with me!",
+    "file": "gemini-2551d16d646f7087.mp3",
+    "duration": 5.121,
+    "sha256": "ab7c0660bc31b4086d06edb871c6f2eac1d1e5319a4d6a8e5e972de45196ed28",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Please put a soft rug in front of the armchair.",
+    "file": "gemini-82f45d54befb97c0.mp3",
+    "duration": 5.162,
+    "sha256": "94fc6b1e174301e7786d9380062d7e46b7db0f3674f000d2b18c24698818298e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Please put a warm lamp between the armchair and the sofa.",
+    "file": "gemini-292f2865101b6229.mp3",
+    "duration": 7.082,
+    "sha256": "7584e7e0a78a2a06c0743b84efedeb7275d429c098ff6e83b24509ef35100fdf",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a warm lamp between the armchair and the sofa.",
+    "file": "gemini-577e2684def3c931.mp3",
+    "duration": 5.121,
+    "sha256": "a7e64fdef3f741fb105533faed0768379ba02398587dd4a87b1c1338f79953d3",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Please put the pink bunny behind the armchair.",
+    "file": "gemini-1cfc1f73310ce1b9.mp3",
+    "duration": 6.081,
+    "sha256": "45dffad5507a8e059d132d5a60bcfce002058b0aba252dab42388b60a4efe924",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a clock on the wall.",
+    "file": "gemini-8d5434b8e32fc5a1.mp3",
+    "duration": 3.081,
+    "sha256": "899dc7b17bc68637cb2d7844c4194b6bb5b1567375c22079ae62d3d4b0fd8f6e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a clock under the bed.",
+    "file": "gemini-884422338dbf6085.mp3",
+    "duration": 3.881,
+    "sha256": "9f6fab3049f472d49a1e1ef1d4897c9492d6a5958e755890c977d4a186f396bb",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a bath on the wall.",
+    "file": "gemini-901d38171394b24b.mp3",
+    "duration": 3.681,
+    "sha256": "6a3bbaac88cc9460f00acc53f8426983cf482ac37ea6721d318fbc79cc0369de",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a nice painting next to the window.",
+    "file": "gemini-8322e7bd612a933d.mp3",
+    "duration": 5.282,
+    "sha256": "b4a0c9c71f78cb0aae9277213583d8f101b0c94066ae6ad23001f9076d71a1fd",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a mirror in the bath.",
+    "file": "gemini-ab0dc28069aa6dc3.mp3",
+    "duration": 3.801,
+    "sha256": "d936fa7ff24d53a810de853742422b9bd959a05fc8e8da1ac2bbc0088a38479e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a painting under the rug.",
+    "file": "gemini-d9c7622f636636d4.mp3",
+    "duration": 3.842,
+    "sha256": "ae4ae9bd487ac9e72dc765afaa923347798c8bf3b98a5b57131aed27c73ee9aa",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The phone is behind the bath.",
+    "file": "gemini-3792504bb89fda2b.mp3",
+    "duration": 3.521,
+    "sha256": "e3f5c6126d3aa040b386ee756e902cfd0f492e03a5c7919a63368d5f43826518",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The sofa is on the phone.",
+    "file": "gemini-d7d483e3ef6ed697.mp3",
+    "duration": 3.881,
+    "sha256": "6fbc80c084aff9527310ab6720aa779205c159e8f2fa2331a4a4e318092c5e58",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a mirror under the floor.",
+    "file": "gemini-5dbcfb7e8e8af8b6.mp3",
+    "duration": 3.362,
+    "sha256": "1f884ea5b4ff210208e2e9dbdf35e0e84ddc8914ac11e75d41a505165ec73025",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "There's a kitchen on the mirror.",
+    "file": "gemini-ac262f93ac7f36d5.mp3",
+    "duration": 3.561,
+    "sha256": "8cba61f7af7c9841ff753aadc799cf462e8cd4bfa18384d03806c9efa8625577",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We can make a cake in the kitchen.",
+    "file": "gemini-1c862b042aba5ed7.mp3",
+    "duration": 3.081,
+    "sha256": "3b54d10c1ccdf5fd7df0e7328a12ed7dfea573b84bed0cf32042e3e1ef044bc2",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We can play the piano in the living room.",
+    "file": "gemini-8f91625c3c7b370f.mp3",
+    "duration": 4.322,
+    "sha256": "ff4be6a836fa6f3260af1bd5f3be2930a53bf5e67cbeddfe444decb263d25294",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We can sing a happy song.",
+    "file": "gemini-011b87b8a2a04f42.mp3",
+    "duration": 2.681,
+    "sha256": "ea945c36b767e9f3aae77017803d69ff98d48dd040999c730ec9dfc33d91f11f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "We can play the guitar together.",
+    "file": "gemini-c23cfd28aed049e4.mp3",
+    "duration": 2.961,
+    "sha256": "3c67051c208184ddc3c157645b291b61f030a9c390eebf0fa5a69c68fad4d896",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Tick-tock! Look at the clock on the wall. Welcome to my house! We're playing on the rug in the living room.",
+    "file": "gemini-73396ece42a86fb6.mp3",
+    "duration": 8.882,
+    "sha256": "0a226e4ca839b2bf0fb4301d8ef8ff17d2be2d31e890f80faf5337f007498137",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Touch the clock on the wall!",
+    "file": "gemini-dd194d6404fe0037.mp3",
+    "duration": 4.121,
+    "sha256": "0a20dacf62e6a9da25255159563a3005f7f03c0e99f774e169e8da90537e5798",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Tick-tock! Oh no! Mia can't find her teddy. She's sad. Don't worry, Mia! We can help you!",
+    "file": "gemini-a7d97d93dea633a3.mp3",
+    "duration": 9.002,
+    "sha256": "9355f5fcba4840c14702773f6c43d4566356e7e028e232da9db93cf642989383",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Look behind the armchair!",
+    "file": "gemini-66d2049d1df54e60.mp3",
+    "duration": 3.521,
+    "sha256": "b4a885e88b9ff6f93db0c1cca76a88f66e3e6dac98e6ff1530130835337fc32e",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The teddy is behind the armchair!",
+    "file": "gemini-baa82563e3b39395.mp3",
+    "duration": 3.561,
+    "sha256": "b33976ec325a7091bc57148416022907d60280e614a57764f3614a738c38ab80",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "The bedroom is dark. Mia is a little scared. It's OK, Mia! Look at the lamp between the bed and the window!",
+    "file": "gemini-e525659e52e6014f.mp3",
+    "duration": 12.801,
+    "sha256": "5ac1310a9b69d9315b2d26e6110408d361d44ecd9beee01e7b49fbc1b18f2408",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Turn on the lamp between the bed and the window!",
+    "file": "gemini-2be7f7eb43a5140a.mp3",
+    "duration": 5.721,
+    "sha256": "1e2cf7141516bb0a96772d7a3a5f9c259892101f5c5f3767926adef4f4d04df5",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "It's OK! Don't worry.",
+    "file": "gemini-c5554f7f09a1a28b.mp3",
+    "duration": 3.201,
+    "sha256": "20c8be8740775cf4f5bd4a80d986c7a144ae838f6b685246cb9e678ba43901ea",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Tick-tock! The warm lamp is on. Leo can play the guitar. Mia is happy now. What a warm home!",
+    "file": "gemini-70fa13aea389f480.mp3",
+    "duration": 12.561,
+    "sha256": "ad5b04224a90adc5c180d8d37e400ab2cb7f935a8c901ede15dfbfd44e298034",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Where is Mia's teddy?",
+    "file": "gemini-11872b4d65ca4883.mp3",
+    "duration": 3.362,
+    "sha256": "c2cbce4ce2601a0b1b8ebd23514e8546fc4da76fad5446b2bdcfaae2afca047f",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "It's behind the armchair.",
+    "file": "gemini-f98be869470c9f47.mp3",
+    "duration": 2.441,
+    "sha256": "2182976af0d4561a47fc5802673fd0888db46c670f2cd4773b592418a1b69183",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "It's in the bath.",
+    "file": "gemini-b8f9a1a1533a0d6a.mp3",
+    "duration": 2.841,
+    "sha256": "a631f22fe9f26a76742fce198406ccd2a830846bc95f3d7f761c0253669a79c8",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Mia is sad and scared. What can Leo say?",
+    "file": "gemini-94bb0571b3409b47.mp3",
+    "duration": 5.241,
+    "sha256": "dae371d0b44cd51f409a9ea3dd59507376f0adfabcc81f35988f12424cc635e7",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Don't worry! It's OK.",
+    "file": "gemini-8a2b167bc0467393.mp3",
+    "duration": 3.401,
+    "sha256": "887a304432572da6f059d6c4db7290e5a91a75be186dfa9875a6cecac26acded",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "No, you can't play here.",
+    "file": "gemini-c30eeacb3913b278.mp3",
+    "duration": 3.002,
+    "sha256": "ba07c5d85b30cfc88e4a5f77a08e851bf17c9bec82c03e90b7e1b3d68c98d622",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Don't worry!",
+    "file": "gemini-6a5fc48c5e917bf7.mp3",
+    "duration": 1.922,
+    "sha256": "8b6dfec999ad8f9c6f9638dd4993132f98e933d8195ada9a072f4680fc57062b",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-lite-preview-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "It's OK! I can help you.",
+    "file": "gemini-e93ba739c2a1207e.mp3",
+    "duration": 3.041,
+    "sha256": "453218474362ba5662bf7ddf3164031402235ec50be7c42854891b6044460014",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  },
+  {
+    "lang": "en",
+    "model": "gemini-2.5-flash-tts",
+    "voice": "Sulafat",
+    "languageCode": "en-GB",
+    "text": "Welcome to my house!",
+    "file": "gemini-ee2823292bb0b7b4.mp3",
+    "duration": 3.122,
+    "sha256": "bba153d7aaed8b7604c13acc103a068a6884d1ab979233b733dadf3d7ed93b43",
+    "guardPaddingMs": {
+      "leading": 250,
+      "trailing": 300
+    }
+  }
+]
